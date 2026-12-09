@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:57:14.550091Z",
+  "message": {
+    "role": "assistant",
+    "content": "def test_login_failure(testapp):\n    # Test with incorrect password\n    response = testapp.post(\"/login\", data={\"username\": \"testuser\", \"password\": \"wrongpassword\"})\n    assert response.status_code == 200\n    assert \"Invalid credentials\" in response.text\n\n    # Test with non-existent email\n    response = testapp.post(\"/login\", data={\"username\": \"nonexistent@example.com\", \"password\": \"anypassword\"})\n    assert response.status_code == 200\n    assert \"User not found\" in response.text"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 2037700167,
+  "load_duration": 25807292,
+  "prompt_eval_count": 110,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 169871084,
+  "eval_count": 131,
+  "eval_duration": 1828592667
+}

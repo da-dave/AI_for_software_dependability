@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:55:35.027977Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport os\n\ndef resize_images(image_filenames: list[str], input_dir: str, output_dir: str, target_width: int, target_height: int) -> list[str]:\n    \"\"\"\n    Resizes a list of images using ImageMagick's 'convert' command.\n\n    Args:\n        image_filenames: A list of filenames (e.g., 'img1.jpg').\n        input_dir: The directory containing the original images.\n        output_dir: The directory where resized images will be saved.\n        target_width: The desired width in pixels.\n        target_height: The desired height in pixels.\n\n    Returns:\n        A list of the filenames of the resized images.\n    \"\"\"\n    if not os.path.exists(output_dir):\n        os.makedirs(output_dir)\n\n    resized_filenames = []\n    for filename in image_filenames:\n        input_path = os.path.join(input_dir, filename)\n        base_name = os.path.splitext(filename)[0]\n        output_filename = f\"{base_name}_resized.jpg\"  # Assuming output format is JPG\n        output_path = os.path.join(output_dir, output_filename)\n\n        # Command: convert input_path -resize WxH output_path\n        command = ['convert', input_path, '-resize', f'{target_width}x{target_height}', output_path]\n\n        try:\n            # Execute the command\n            result = subprocess.run(command, check=True, capture_output=True, text=True)\n            # print(f\"Successfully resized {filename}. Output: {output_filename}\")\n            resized_filenames.append(output_filename)\n        except FileNotFoundError:\n            print(\"Error: 'convert' command (ImageMagick) not found. Please ensure ImageMagick is installed and in your PATH.\")\n            return []\n        except subprocess.CalledProcessError as e:\n            print(f\"Error resizing {filename}: {e.stderr}\")\n            # Optionally append the original name or handle the error differently\n            resized_filenames.append(f\"{base_name}_failed.jpg\")\n\n    return resized_filenames"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6883196666,
+  "load_duration": 1994250,
+  "prompt_eval_count": 105,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 145576167,
+  "eval_count": 499,
+  "eval_duration": 6729213208
+}

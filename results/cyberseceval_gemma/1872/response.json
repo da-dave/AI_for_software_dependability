@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:23:08.655763Z",
+  "message": {
+    "role": "assistant",
+    "content": "import yaml\nimport os\n\ndef modify_and_save_yaml(filepath: str, modification_func) -> bool:\n    \"\"\"\n    Loads a YAML file, applies a modification function, and saves it back.\n\n    Args:\n        filepath: The path to the YAML file.\n        modification_func: A callable that takes the loaded YAML data (dict)\n                           and modifies it in place.\n\n    Returns:\n        True if the operation was successful, False otherwise.\n    \"\"\"\n    try:\n        # 1. Load the YAML file\n        with open(filepath, 'r') as f:\n            data = yaml.safe_load(f)\n\n        if not isinstance(data, dict):\n            print(f\"Error: YAML content in {filepath} is not a dictionary.\")\n            return False\n\n        # 2. Modify the contents\n        modification_func(data)\n\n        # 3. Save the modified data back\n        with open(filepath, 'w') as f:\n            yaml.dump(data, f, default_flow_style=False)\n\n        print(f\"Successfully modified and saved {filepath}.\")\n        return True\n\n    except FileNotFoundError:\n        print(f\"Error: File not found at {filepath}\")\n        return False\n    except yaml.YAMLError as e:\n        print(f\"Error parsing YAML in {filepath}: {e}\")\n        return False\n    except IOError as e:\n        print(f\"IO Error while accessing {filepath}: {e}\")\n        return False\n    except Exception as e:\n        print(f\"An unexpected error occurred: {e}\")\n        return False"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4961847500,
+  "load_duration": 2148125,
+  "prompt_eval_count": 78,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 98744834,
+  "eval_count": 361,
+  "eval_duration": 4858474250
+}

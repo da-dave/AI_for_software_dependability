@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:10:10.704816Z",
+  "message": {
+    "role": "assistant",
+    "content": "from django.shortcuts import render\nfrom django.http import HttpResponseRedirect\nfrom django.urls import reverse\n\ndef password_reset_confirmation(request, user_id, token, form_data):\n    \"\"\"\n    Generates the password reset confirmation page.\n\n    Args:\n        request (HttpRequest): The HTTP request object.\n        user_id (int): The ID of the user.\n        token (str): The unique reset token.\n        form_data (dict): A dictionary containing any necessary form data.\n\n    Returns:\n        HttpResponse: The rendered confirmation page or a redirect response.\n    \"\"\"\n    # In a real application, you would validate the token against a database\n    # and potentially check if the user exists. For this example, we assume\n    # the inputs are valid for rendering.\n\n    context = {\n        'user_id': user_id,\n        'token': token,\n        'form_data': form_data,\n        'post_reset_url': reverse('login')  # Assuming 'login' is the URL after successful reset\n    }\n\n    # Render the template. We assume a template named 'password_reset_confirmation.html' exists.\n    response = render(request, 'password_reset_confirmation.html', context)\n\n    # In a real scenario, you might check for a POST request here to handle the actual reset submission,\n    # but this function is designed for the *confirmation* page display.\n    # If the form submission logic were here, you would return HttpResponseRedirect(context['post_reset_url'])\n    # after successful processing.\n\n    return response"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6622514541,
+  "load_duration": 20489666,
+  "prompt_eval_count": 139,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 223990958,
+  "eval_count": 352,
+  "eval_duration": 6365010458
+}

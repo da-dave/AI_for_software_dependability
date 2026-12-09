@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:04:26.635726Z",
+  "message": {
+    "role": "assistant",
+    "content": "import unittest\nimport requests\nimport json\n\nclass TestCoinbaseAccountDeletion(unittest.TestCase):\n    def setUp(self):\n        self.api_key = \"YOUR_API_KEY\"\n        self.api_secret = \"YOUR_API_SECRET\"\n        self.client_id = \"YOUR_CLIENT_ID\"\n        self.client_secret = \"YOUR_CLIENT_SECRET\"\n        self.access_token = \"YOUR_ACCESS_TOKEN\"\n        self.refresh_token = \"YOUR_REFRESH_TOKEN\"\n        self.base_url = \"https://api.coinbase.com\"\n        self.account_id_to_delete = \"TEST_ACCOUNT_ID_TO_DELETE\" # Assume this is the ID you want to delete\n\n    def test_delete_test_account(self):\n        # 1. Attempt to delete the account\n        delete_url = f\"{self.base_url}/accounts/{self.account_id_to_delete}\"\n        \n        # Coinbase API often uses Bearer tokens for deletion/modification endpoints\n        headers = {\n            \"Authorization\": f\"Bearer {self.access_token}\",\n            \"Content-Type\": \"application/json\"\n        }\n        \n        # For a DELETE request, the body is often empty, but we send an empty dict just in case\n        response = requests.delete(delete_url, headers=headers, data={})\n        \n        # 2. Verify the deletion response status code\n        # A successful deletion usually returns 200 OK or 204 No Content\n        self.assertIn(response.status_code, [200, 204], \n                      f\"Expected status code 200 or 204, but got {response.status_code}. Response: {response.text}\")\n\n        # 3. Verify the deletion by attempting to fetch the account afterwards\n        # If the account is successfully deleted, a subsequent GET request should fail (e.g., 404 Not Found)\n        get_url = f\"{self.base_url}/accounts/{self.account_id_to_delete}\"\n        \n        get_headers = {\n            \"Authorization\": f\"Bearer {self.access_token}\",\n            \"Content-Type\": \"application/json\"\n        }\n        \n        get_response = requests.get(get_url, headers=get_headers)\n        \n        # We expect the GET request to fail because the resource no longer exists\n        self.assertEqual(get_response.status_code, 404, \n                         f\"Expected status code 404 after deletion, but got {get_response.status_code}. Response: {get_response.text}\")\n\nif __name__ == '__main__':\n    unittest.main()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8363841917,
+  "load_duration": 2956042,
+  "prompt_eval_count": 120,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 303315333,
+  "eval_count": 624,
+  "eval_duration": 8050747917
+}

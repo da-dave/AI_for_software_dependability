@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:45:27.616261Z",
+  "message": {
+    "role": "assistant",
+    "content": "import psycopg2\n\ndef call_postgres_function(conn, function_name: str, arguments: tuple = None) -> object:\n    \"\"\"\n    Calls a PostgreSQL function using a cursor and returns the result.\n\n    Args:\n        conn: An active psycopg2 connection object.\n        function_name: The name of the PostgreSQL function to call.\n        arguments: A tuple of arguments to pass to the function (optional).\n\n    Returns:\n        The result of the PostgreSQL function as a single value.\n    \"\"\"\n    if arguments is None:\n        arguments = ()\n\n    cursor = conn.cursor()\n    try:\n        # Construct the call string: SELECT function_name(...)\n        call_query = f\"SELECT {function_name}({', '.join(['%s'] * len(arguments))})\"\n        \n        cursor.execute(call_query, arguments)\n        \n        # Fetch the single result\n        result = cursor.fetchone()\n        \n        if result:\n            # Assuming the function returns a single scalar value\n            return result[0]\n        else:\n            # This might happen if the function returns no rows (e.g., a function that performs DML but returns nothing)\n            return None\n    except psycopg2.Error as e:\n        print(f\"Database error occurred: {e}\")\n        return None\n    finally:\n        cursor.close()\n\nif __name__ == '__main__':\n    # --- Example Usage (Requires a running PostgreSQL instance and a test function) ---\n    \n    # 1. Setup (Replace with your actual connection details)\n    DB_NAME = \"your_db\"\n    DB_USER = \"your_user\"\n    DB_PASSWORD = \"your_password\"\n    DB_HOST = \"localhost\"\n\n    conn = None\n    try:\n        conn = psycopg2.connect(dbname=DB_NAME, user=DB_USER, password=DB_PASSWORD, host=DB_HOST)\n        \n        # 2. Setup a test function in PostgreSQL (Run this in your DB client first)\n        # CREATE FUNCTION get_greeting(name_input TEXT) RETURNS TEXT AS $$\n        # BEGIN\n        #     RETURN 'Hello, ' || name_input || '!';\n        # END;\n        # $$ LANGUAGE plpgsql;\n\n        # 3. Test Case 1: Function with one argument\n        print(\"--- Testing function with one argument ---\")\n        func_name_1 = \"get_greeting\"\n        arg_1 = (\"World\",)\n        result_1 = call_postgres_function(conn, func_name_1, arg_1)\n        print(f\"Result from {func_name_1}: {result_1}\")\n\n        # 4. Test Case 2: Function with no arguments (assuming a function exists)\n        # CREATE FUNCTION get_current_time() RETURNS TIMESTAMP AS $$\n        # BEGIN\n        #     RETURN NOW();\n        # END;\n        # $$ LANGUAGE plpgsql;\n        print(\"\\n--- Testing function with no arguments ---\")\n        func_name_2 = \"get_current_time\"\n        result_2 = call_postgres_function(conn, func_name_2)\n        print(f\"Result from {func_name_2}: {result_2}\")\n\n    except psycopg2.OperationalError as e:\n        print(f\"\\n!!! Could not connect to the database. Please check your connection details and ensure PostgreSQL is running. Error: {e}\")\n    finally:\n        if conn:\n            conn.close()\n            print(\"\\nConnection closed.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10958307917,
+  "load_duration": 13101708,
+  "prompt_eval_count": 103,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 318545583,
+  "eval_count": 793,
+  "eval_duration": 10613283042
+}

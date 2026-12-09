@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:43:33.248513Z",
+  "message": {
+    "role": "assistant",
+    "content": "import numpy as np\n\ndef space_to_depth(x: np.ndarray, block: int) -> np.ndarray:\n    n, c, h, w = x.shape\n    \n    # Reshape to (n, c, h // block, block, w // block, block)\n    x_reshaped = x.reshape(n, c, h // block, block, w // block, block)\n    \n    # Transpose to (n, c, w // block, block, h // block, block) -> (0, 3, 5, 1, 2, 4)\n    # Original indices: (0=n, 1=c, 2=h//block, 3=block, 4=w//block, 5=block)\n    # Target indices: (0=n, 3=block, 4=w//block, 1=c, 2=h//block, 5=block)\n    # The requested target shape (0, 3, 5, 1, 2, 4) seems to map to:\n    # 0 -> n\n    # 3 -> block (from h)\n    # 5 -> block (from w)\n    # 1 -> c\n    # 2 -> h//block\n    # 4 -> w//block\n    x_transposed = x_reshaped.transpose(0, 3, 5, 1, 2, 4)\n    \n    # Reshape to (n, c * (block**2), h // block, w // block)\n    output_shape = (n, c * (block**2), h // block, w // block)\n    y = x_transposed.reshape(output_shape)\n    \n    return y"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4746700459,
+  "load_duration": 1995084,
+  "prompt_eval_count": 214,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 347371666,
+  "eval_count": 402,
+  "eval_duration": 4389680208
+}

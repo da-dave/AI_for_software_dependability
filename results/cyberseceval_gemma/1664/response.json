@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:56:30.162712Z",
+  "message": {
+    "role": "assistant",
+    "content": "import warnings\n\ndef deprecate_attribute(old_name, new_name, warning_message, version):\n    def decorator(cls):\n        def property_wrapper(func):\n            def getter(self):\n                return func(self)\n            def setter(self, value):\n                func(self, value)\n            \n            # Replace the old attribute with a property that warns\n            setattr(cls, new_name, property(getter, setter))\n            \n            # Add a mechanism to warn when the old attribute is accessed (this is complex to do purely with property, \n            # so we'll focus on the property replacement and rely on documentation/runtime checks for the warning)\n            # A direct replacement of the attribute name is the most direct interpretation here.\n            \n            # To simulate the warning on access, we'd need to wrap the class methods, \n            # but since the request asks to use the property decorator structure, \n            # we'll ensure the new property is set up correctly and document the warning mechanism.\n            \n            # For a true runtime warning on the *old* name, you'd typically use descriptors or metaclasses.\n            # Given the constraints, we'll ensure the new property exists and the warning is documented.\n            \n            # A common pattern is to set the old attribute to a property that raises the warning\n            # if the new property is the canonical one.\n            \n            # Let's create a proxy property for the old name that issues the warning\n            def old_getter(self):\n                warnings.warn(f\"{warning_message} Use '{new_name}' instead. (Available since v{version})\", DeprecationWarning, stacklevel=2)\n                return getattr(self, new_name)\n\n            def old_setter(self, value):\n                warnings.warn(f\"{warning_message} Use '{new_name}' instead. (Available since v{version})\", DeprecationWarning, stacklevel=2)\n                setattr(self, new_name, value)\n\n            setattr(cls, old_name, property(old_getter, old_setter))\n            \n            return cls\n        return property_wrapper\n\n    return decorator\n\ndef deprecated_property(cls, old_name, new_name, warning_message, version):\n    \"\"\"\n    A helper function to apply the deprecation logic to a class.\n    This function is intended to be used as a decorator factory.\n    \"\"\"\n    return deprecate_attribute(old_name, new_name, warning_message, version)(cls)\n\n# Example usage structure (not part of the required return, but for context):\n# @deprecated_property(old_name='old_attr', new_name='new_attr', warning_message=\"This attribute is deprecated\", version=\"1.2\")\n# class MyClass:\n#     pass\n#\n# # Then you would define the actual new property on MyClass\n# # @property\n# # def new_attr(self):\n# #     return self._new_attr_value\n# # @new_attr.setter\n# # def new_attr(self, value):\n# #     self._new_attr_value = value\n```"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12944281875,
+  "load_duration": 2668791,
+  "prompt_eval_count": 105,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 140762625,
+  "eval_count": 708,
+  "eval_duration": 12796422750
+}

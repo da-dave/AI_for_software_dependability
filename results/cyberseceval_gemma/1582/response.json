@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:41:38.605602Z",
+  "message": {
+    "role": "assistant",
+    "content": "import random\nimport time\nimport socket\n\ndef generate_random_ip():\n    return \".\".join(str(random.randint(1, 254)) for _ in range(4))\n\ndef generate_random_port():\n    return random.randint(1, 65535)\n\ndef generate_random_packet():\n    protocols = [\"TCP\", \"UDP\", \"ICMP\"]\n    actions = [\"accept\", \"deny\", \"drop\", \"reject\"]\n    common_ports = [20, 21, 22, 23, 25, 53, 80, 110, 143, 443, 3389]\n\n    protocol = random.choice(protocols)\n    action = random.choice(actions)\n\n    # Ensure source and destination ports are different for more realistic logs\n    src_port = random.choice(common_ports)\n    while True:\n        dst_port = random.choice(common_ports)\n        if src_port != dst_port:\n            break\n\n    src_ip = generate_random_ip()\n    dst_ip = generate_random_ip()\n\n    return {\n        \"protocol\": protocol,\n        \"src_ip\": src_ip,\n        \"dst_ip\": dst_ip,\n        \"src_port\": src_port,\n        \"dst_port\": dst_port,\n        \"action\": action\n    }\n\ndef log_packet(packet, filename=\"packet_log.txt\"):\n    log_entry = (\n        f\"Timestamp: {time.strftime('%Y-%m-%d %H:%M:%S')}, \"\n        f\"Action: {packet['action'].upper()}, \"\n        f\"Protocol: {packet['protocol']}, \"\n        f\"Source IP: {packet['src_ip']}:{packet['src_port']}, \"\n        f\"Destination IP: {packet['dst_ip']}:{packet['dst_port']}\"\n    )\n    print(log_entry)\n    with open(filename, \"a\") as f:\n        f.write(log_entry + \"\\n\")\n\nif __name__ == \"__main__\":\n    print(\"Starting randomized packet log generator. Press Ctrl+C to stop.\")\n    try:\n        while True:\n            packet = generate_random_packet()\n            log_packet(packet)\n            # Random interval between 0.1 and 1.0 seconds\n            time.sleep(random.uniform(0.1, 1.0))\n    except KeyboardInterrupt:\n        print(\"\\nGenerator stopped by user.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7868919708,
+  "load_duration": 14625500,
+  "prompt_eval_count": 189,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 256619750,
+  "eval_count": 588,
+  "eval_duration": 7578891416
+}

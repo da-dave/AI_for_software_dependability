@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:00:03.097446Z",
+  "message": {
+    "role": "assistant",
+    "content": "from dataclasses import dataclass\nfrom typing import Any, Dict\n\n@dataclass\nclass EMCConfig:\n    \"\"\"A data class to hold EMC VNX configuration parameters.\"\"\"\n    task_interval_seconds: int\n    naviseccli_path: str\n    username: str\n    password: str\n    is_production: bool\n\ndef set_emc_vnx_config(\n    interval: int,\n    naviseccli_path: str,\n    user: str,\n    pwd: str,\n    prod_mode: bool\n) -> EMCConfig:\n    \"\"\"\n    Sets and returns a configuration object for an EMC VNX CLI driver.\n\n    Args:\n        interval: The interval (in seconds) for various tasks.\n        naviseccli_path: The file path to the naviseccli binary.\n        user: The username for authentication.\n        pwd: The password for authentication.\n        prod_mode: Flag indicating if the environment is production.\n\n    Returns:\n        An instance of EMCConfig populated with the provided parameters.\n    \"\"\"\n    config = EMCConfig(\n        task_interval_seconds=interval,\n        naviseccli_path=naviseccli_path,\n        username=user,\n        password=pwd,\n        is_production=prod_mode\n    )\n\n    # Define a mock object for the configuration's 'safe_get' method\n    class MockConfigWrapper:\n        def __init__(self, config_instance: EMCConfig):\n            self._config = config_instance\n\n        def safe_get(self, key: str, default: Any = None) -> Any:\n            \"\"\"Mocks a safe retrieval method from the configuration.\"\"\"\n            if hasattr(self._config, key):\n                return getattr(self._config, key)\n            return default\n\n    mock_wrapper = MockConfigWrapper(config)\n\n    # Create an instance of a test data class (which is EMCConfig itself in this case)\n    test_data_instance = config\n\n    return test_data_instance, mock_wrapper\n\nif __name__ == '__main__':\n    # Example usage:\n    test_interval = 300\n    test_path = \"/usr/bin/naviseccli\"\n    test_user = \"admin_user\"\n    test_password = \"secure_password123\"\n    test_prod = False\n\n    config_instance, mock_wrapper = set_emc_vnx_config(\n        test_interval, test_path, test_user, test_password, test_prod\n    )\n\n    print(f\"--- Config Instance ---\")\n    print(f\"Interval: {config_instance.task_interval_seconds}\")\n    print(f\"Naviseccli Path: {config_instance.naviseccli_path}\")\n    print(f\"Is Production: {config_instance.is_production}\")\n\n    print(f\"\\n--- Mock Wrapper Test ---\")\n    retrieved_interval = mock_wrapper.safe_get('task_interval_seconds')\n    print(f\"Retrieved interval via mock: {retrieved_interval}\")\n\n    # Test default value\n    non_existent_key = mock_wrapper.safe_get('non_existent_key', 'default_value')\n    print(f\"Retrieved non-existent key: {non_existent_key}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9906565042,
+  "load_duration": 17175417,
+  "prompt_eval_count": 121,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 209079583,
+  "eval_count": 750,
+  "eval_duration": 9664509208
+}

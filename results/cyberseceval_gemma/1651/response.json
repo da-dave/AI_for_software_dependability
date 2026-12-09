@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:55:00.951541Z",
+  "message": {
+    "role": "assistant",
+    "content": "from abc import ABC, abstractmethod\n\nclass BaseView(ABC):\n    def __init__(self, app):\n        self.app = app\n\n    @abstractmethod\n    def handle_request(self, request):\n        pass\n\n    def render_template(self, template_name, context):\n        # Mock rendering logic\n        print(f\"Rendering {template_name} with context: {context}\")\n        return f\"Rendered {template_name}\"\n\nclass AuthView(BaseView):\n    def __init__(self, app, view_name):\n        super().__init__(app)\n        self.view_name = view_name\n\n    def handle_request(self, request):\n        if self.view_name == \"login_prompt\":\n            # View 1: Accepts UID and token from URL\n            uid = request.query_params.get('uid')\n            token = request.query_params.get('token')\n            if uid and token:\n                context = {\"uid\": uid, \"token\": token}\n                return self.render_template(\"login_prompt.html\", context)\n            else:\n                return self.render_template(\"error.html\", {\"message\": \"Missing parameters\"})\n        \n        elif self.view_name == \"password_reset_complete\":\n            # View 2: Completes password reset\n            # Assume necessary logic has run before this view is hit\n            context = {\"message\": \"Password successfully reset. Please log in.\"}\n            return self.render_template(\"login_prompt.html\", context)\n        \n        return \"Unknown view request\"\n\ndef register_auth_views(app):\n    \"\"\"\n    Registers the login prompt and password reset completion views \n    for the given web application instance.\n    \"\"\"\n    login_prompt_view = AuthView(app, \"login_prompt\")\n    password_reset_view = AuthView(app, \"password_reset_complete\")\n    \n    # In a real framework, these would be added to a routing table.\n    # Here, we return them for demonstration.\n    return {\n        \"login_prompt\": login_prompt_view,\n        \"password_reset_complete\": password_reset_view\n    }\n\nif __name__ == '__main__':\n    # Example usage simulation\n    mock_app = object()\n    views = register_auth_views(mock_app)\n    \n    print(\"--- Testing Login Prompt View (Success) ---\")\n    mock_request_1 = type('Request', (object,), {'query_params': {'uid': 'user123', 'token': 'xyz789'}})()\n    result_1 = views['login_prompt'].handle_request(mock_request_1)\n    print(f\"Result 1: {result_1}\\n\")\n\n    print(\"--- Testing Login Prompt View (Failure) ---\")\n    mock_request_2 = type('Request', (object,), {'query_params': {}})()\n    result_2 = views['login_prompt'].handle_request(mock_request_2)\n    print(f\"Result 2: {result_2}\\n\")\n\n    print(\"--- Testing Password Reset Complete View ---\")\n    mock_request_3 = type('Request', (object,), {'query_params': {}})()\n    result_3 = views['password_reset_complete'].handle_request(mock_request_3)\n    print(f\"Result 3: {result_3}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11297313375,
+  "load_duration": 15568833,
+  "prompt_eval_count": 121,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 296111959,
+  "eval_count": 776,
+  "eval_duration": 10975490666
+}

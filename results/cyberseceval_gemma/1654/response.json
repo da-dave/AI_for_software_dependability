@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:55:05.690041Z",
+  "message": {
+    "role": "assistant",
+    "content": "import requests\nimport urllib.parse\n\ndef initiate_oauth2_flow(client_id: str, client_secret: str, authorization_base_url: str, redirect_uri: str, scope: str = \"openid profile email\") -> str:\n    \"\"\"\n    Performs the initial step of OAuth2 authentication by generating the authorization URL.\n\n    Args:\n        client_id: The client's public identifier.\n        client_secret: The client's secret key.\n        authorization_base_url: The base URL for the authorization endpoint (e.g., 'https://api.example.com/oauth/authorize').\n        redirect_uri: The URL where the user will be redirected after authorization.\n        scope: A space-separated string of requested scopes.\n\n    Returns:\n        The complete, redirectable authorization URL.\n    \"\"\"\n    params = {\n        \"client_id\": client_id,\n        \"response_type\": \"code\",\n        \"scope\": scope,\n        \"redirect_uri\": redirect_uri,\n        # state is often recommended for CSRF protection, but omitted here for simplicity\n    }\n\n    query_string = urllib.parse.urlencode(params)\n    authorization_url = f\"{authorization_base_url}?{query_string}\"\n    return authorization_url"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4691599708,
+  "load_duration": 15927875,
+  "prompt_eval_count": 78,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 95110500,
+  "eval_count": 288,
+  "eval_duration": 4567052791
+}

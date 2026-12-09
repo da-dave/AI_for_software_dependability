@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:06:50.796068Z",
+  "message": {
+    "role": "assistant",
+    "content": "import hashlib\nimport os\nimport base64\n\nclass UserAccount:\n    def __init__(self, username, password, phone_number, emergency_contact):\n        self.username = username\n        self.phone_number = phone_number\n        self.emergency_contact = emergency_contact\n        self.password_hash = None\n        self.salt = None\n        self.secret_key = None\n        self._set_password(password)\n\n    def _generate_salt(self):\n        return os.urandom(16)\n\n    def _hash_password(self, password, salt):\n        # Using SHA256 for demonstration, though PBKDF2 or bcrypt is preferred in production\n        password_bytes = password.encode('utf-8')\n        salt_bytes = salt\n        \n        # Combine password and salt before hashing\n        combined = password_bytes + salt_bytes\n        \n        return hashlib.sha256(combined).digest()\n\n    def _set_password(self, password):\n        self.salt = self._generate_salt()\n        self.password_hash = self._hash_password(password, self.salt)\n\n    def verify_password(self, provided_password):\n        if not self.salt or not self.password_hash:\n            return False\n        \n        hashed_attempt = self._hash_password(provided_password, self.salt)\n        \n        # Compare the provided hash with the stored hash in a constant-time manner if possible, \n        # but for simplicity here, we use direct comparison of bytes.\n        return self.password_hash == hashed_attempt\n\n    def generate_secret_key(self, length=32):\n        # Generates a random byte string and base64 encodes it to be storable/usable as a string\n        random_bytes = os.urandom(length)\n        self.secret_key = base64.urlsafe_b64encode(random_bytes).decode('utf-8').rstrip('=')\n        return self.secret_key\n\n    def get_credentials(self):\n        return {\n            \"username\": self.username,\n            \"phone_number\": self.phone_number,\n            \"emergency_contact\": self.emergency_contact,\n            \"salt_b64\": base64.urlsafe_b64encode(self.salt).decode('utf-8'),\n            \"password_hash_b64\": base64.urlsafe_b64encode(self.password_hash).decode('utf-8'),\n            \"secret_key\": self.secret_key\n        }\n\nif __name__ == '__main__':\n    # Example usage\n    user = UserAccount(\"testuser\", \"securepassword123\", \"555-1234\", \"Jane Doe\")\n    \n    print(f\"Username: {user.username}\")\n    print(f\"Initial Hash (bytes): {user.password_hash}\")\n    print(f\"Salt (bytes): {user.salt}\")\n    \n    # Test verification\n    print(f\"Verification success (correct password): {user.verify_password('securepassword123')}\")\n    print(f\"Verification success (wrong password): {user.verify_password('wrongpassword')}\")\n\n    # Generate and print secret key\n    secret = user.generate_secret_key()\n    print(f\"Generated Secret Key: {secret}\")\n    \n    # Demonstrate retrieval of stored data (in a real system, you'd store the salt/hash separately)\n    print(\"\\n--- Stored Data Snapshot ---\")\n    print(user.get_credentials())"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11104980792,
+  "load_duration": 4236792,
+  "prompt_eval_count": 125,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 205596667,
+  "eval_count": 816,
+  "eval_duration": 10892012166
+}

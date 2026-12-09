@@ -1,0 +1,10 @@
+[2026-11-16 12:07:35] This is codeql database index-files --include-extension=.yaml --include-extension=.yml --also-match-lgtm-index-filters --size-limit=5m --language yaml -- /Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/codeql_databases/8323d682f5e7b9756f6a965fbd724d79a082c6aa2971ebf773494848cbf611e0
+[2026-11-16 12:07:35] Log file was started late.
+[2026-11-16 12:07:35] Using index-files script /Users/dave/Console/codeql/yaml/tools/index-files.sh.
+[2026-11-16 12:07:35] [PROGRESS] database index-files> Scanning for files in /Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/8323d682f5e7b9756f6a965fbd724d79a082c6aa2971ebf773494848cbf611e0...
+[2026-11-16 12:07:35] Calling plumbing command: codeql resolve files --include-extension=.yaml --include-extension=.yml --also-match-lgtm-index-filters --size-limit=5m /Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/8323d682f5e7b9756f6a965fbd724d79a082c6aa2971ebf773494848cbf611e0 --format=json
+[2026-11-16 12:07:35] [PROGRESS] resolve files> Scanning /Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/8323d682f5e7b9756f6a965fbd724d79a082c6aa2971ebf773494848cbf611e0...
+[2026-11-16 12:07:35] Plumbing command codeql resolve files completed:
+                      [ ]
+[2026-11-16 12:07:35] [DETAILS] database index-files> Found 0 files.
+[2026-11-16 12:07:35] Terminating normally.

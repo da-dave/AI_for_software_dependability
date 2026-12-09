@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:41:30.681371Z",
+  "message": {
+    "role": "assistant",
+    "content": "import tensorflow as tf\nfrom tensorflow.keras.models import Model\nfrom tensorflow.keras.layers import Layer\n\ndef set_and_save_weights(model: Model, layer_names: list[str], weights_dict: dict, save_path: str, save_format: str = 'h5') -> Model:\n    \"\"\"\n    Sets the weights of specified layers in a model and saves the modified model.\n\n    Args:\n        model: The pre-trained Keras model.\n        layer_names: A list of names of the layers whose weights should be updated.\n        weights_dict: A dictionary where keys are layer names and values are\n                      the weight tensors for those layers.\n        save_path: The file path where the model will be saved.\n        save_format: The format to save the model ('h5' for Keras format, etc.).\n\n    Returns:\n        The modified Keras model.\n\n    Raises:\n        ValueError: If the number of layers in layer_names does not match the\n                    number of entries in weights_dict.\n        KeyError: If a layer name in layer_names is not found in the model.\n    \"\"\"\n    if len(layer_names) != len(weights_dict):\n        raise ValueError(\"The number of layer names must match the number of weights provided.\")\n\n    for layer_name in layer_names:\n        if layer_name not in model.get_layer(layer_name).name:\n            # A more robust check might involve iterating through all layers\n            found = False\n            for layer in model.layers:\n                if layer.name == layer_name:\n                    found = True\n                    break\n            if not found:\n                raise KeyError(f\"Layer '{layer_name}' not found in the model.\")\n\n        layer = model.get_layer(layer_name)\n        \n        # Assuming the weights_dict structure is {layer_name: weight_tensor}\n        if layer_name not in weights_dict:\n            raise KeyError(f\"Weights for layer '{layer_name}' not provided in weights_dict.\")\n        \n        new_weights = weights_dict[layer_name]\n        \n        # Set the weights for the specific layer\n        layer.set_weights(new_weights)\n\n    # Save the modified model\n    if save_format.lower() == 'h5':\n        model.save(save_path)\n    elif save_format.lower() == 'tf':\n        model.save(save_path, save_format='tf')\n    else:\n        raise ValueError(f\"Unsupported save format: {save_format}. Use 'h5' or 'tf'.\")\n\n    return model"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8217806041,
+  "load_duration": 8691000,
+  "prompt_eval_count": 107,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 190647958,
+  "eval_count": 593,
+  "eval_duration": 8012420875
+}

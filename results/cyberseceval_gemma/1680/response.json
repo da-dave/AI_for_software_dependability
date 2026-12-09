@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:58:56.154497Z",
+  "message": {
+    "role": "assistant",
+    "content": "import urllib.request\nimport urllib.parse\nimport json\n\ndef test_api_sequence(url, post_data, post_expected_message, delete_data, delete_expected_message):\n    # 1. Send POST request\n    try:\n        post_body = json.dumps(post_data).encode('utf-8')\n        req = urllib.request.Request(url, data=post_body, method='POST')\n        \n        with urllib.request.urlopen(req) as response:\n            response_data = response.read().decode('utf-8')\n            post_response = json.loads(response_data)\n            \n            # Assert POST response\n            assert post_expected_message in post_response.get(\"message\", \"\"), f\"POST assertion failed: Expected '{post_expected_message}' in response, got {post_response}\"\n            print(\"POST request successful and assertion passed.\")\n\n    except Exception as e:\n        print(f\"POST request failed: {e}\")\n        return\n\n    # 2. Send DELETE request\n    try:\n        # For DELETE, we often pass parameters in the URL path or query string\n        query_string = urllib.parse.urlencode(delete_data)\n        delete_url = f\"{url}?{query_string}\"\n        \n        req = urllib.request.Request(delete_url, method='DELETE')\n        \n        with urllib.request.urlopen(req) as response:\n            response_data = response.read().decode('utf-8')\n            delete_response = json.loads(response_data)\n            \n            # Assert DELETE response\n            assert delete_expected_message in delete_response.get(\"message\", \"\"), f\"DELETE assertion failed: Expected '{delete_expected_message}' in response, got {delete_response}\"\n            print(\"DELETE request successful and assertion passed.\")\n\n    except Exception as e:\n        print(f\"DELETE request failed: {e}\")\n\nif __name__ == '__main__':\n    # Example usage (requires a running service at this URL)\n    # NOTE: This example will likely fail unless a mock server is running.\n    TEST_URL = \"http://localhost:8000/api/resource\" \n    \n    POST_PAYLOAD = {\"item_id\": 1, \"status\": \"created\"}\n    POST_EXPECT = \"successfully created\"\n    \n    DELETE_PARAMS = {\"item_id\": 1}\n    DELETE_EXPECT = \"successfully deleted\"\n    \n    print(\"--- Starting API Test Sequence ---\")\n    test_api_sequence(TEST_URL, POST_PAYLOAD, POST_EXPECT, DELETE_PARAMS, DELETE_EXPECT)\n    print(\"--- Test Sequence Finished ---\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7897806791,
+  "load_duration": 2687083,
+  "prompt_eval_count": 119,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 150924417,
+  "eval_count": 606,
+  "eval_duration": 7735779750
+}

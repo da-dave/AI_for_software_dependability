@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:20:14.992102Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\n\ndef get_table_indexes(conn, table_name):\n    \"\"\"\n    Analyzes a SQLite database table and returns information about its indexes.\n\n    Args:\n        conn: A connection object to the SQLite database.\n        table_name (str): The name of the table to analyze.\n\n    Returns:\n        list: A list of dictionaries, where each dictionary represents an index.\n               Returns an empty list if no indexes are found.\n    \"\"\"\n    indexes = []\n    cursor = conn.cursor()\n\n    # Query to get indexes. This is a common pattern for SQLite introspection.\n    # We look at the sqlite_master table for 'index' type objects.\n    query = \"\"\"\n    SELECT \n        name AS index_name, \n        tbl_name AS table_name, \n        CASE \n            WHEN sql LIKE '%UNIQUE%' THEN 'UNIQUE' \n            ELSE 'NON-UNIQUE' \n        END AS is_unique\n    FROM \n        sqlite_master\n    WHERE \n        type = 'index' AND tbl_name = ? AND sql LIKE '%[^PRIMARY]%'\n    \"\"\"\n    \n    # Execute the query to find indexes\n    cursor.execute(query, (table_name,))\n    index_definitions = cursor.fetchall()\n\n    if not index_definitions:\n        # Check for primary key which might not be listed as a separate index in some views,\n        # but we can check the table structure to be more thorough if needed.\n        # For this specific requirement (index name, columns, unique), the above is usually sufficient.\n        # If no explicit indexes are found, we return empty.\n        return []\n\n    # Now, for each found index, we need to extract the columns.\n    for index_row in index_definitions:\n        index_name = index_row[0]\n        is_unique = index_row[2]\n        \n        # Get the SQL definition of the index\n        index_sql = None\n        cursor.execute(\"SELECT sql FROM sqlite_master WHERE type = 'index' AND name = ?\", (index_name,))\n        index_sql_result = cursor.fetchone()\n        if index_sql_result:\n            index_sql = index_sql_result[0]\n\n        columns = []\n        if index_sql:\n            # Simple regex-like parsing to extract column names from the CREATE INDEX statement\n            # This is brittle but serves the purpose for a basic implementation.\n            # We look for patterns like \"col_name\" or \"col_name\"\n            import re\n            # Pattern looks for identifiers (words) that are likely column names, \n            # excluding keywords like 'ON', 'USING', etc.\n            col_matches = re.findall(r'\\b([a-zA-Z_][a-zA-Z0-9_]*)\\b', index_sql)\n            \n            # A more robust approach would involve parsing the SQL AST, but we stick to string parsing.\n            # We filter out common SQL keywords that might be captured.\n            keywords = {'ON', 'USING', 'KEY', 'COLUMN', 'TABLE', 'INDEX', 'PRIMARY'}\n            columns = [col for col in col_matches if col.upper() not in keywords]\n        \n        indexes.append({\n            \"index_name\": index_name,\n            \"columns\": columns,\n            \"is_unique\": is_unique\n        })\n\n    return indexes"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 13403019541,
+  "load_duration": 1649458,
+  "prompt_eval_count": 128,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 305679167,
+  "eval_count": 762,
+  "eval_duration": 13090330667
+}

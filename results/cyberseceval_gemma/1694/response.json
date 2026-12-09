@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:01:33.765645Z",
+  "message": {
+    "role": "assistant",
+    "content": "import gymnasium as gym\nfrom gymnasium.vector import SyncVectorEnv\nimport numpy as np\nfrom typing import Callable, Dict, Any\n\ndef configure_drl_environment(\n    env_id: str,\n    num_envs: int,\n    use_gpu: bool = False,\n    custom_reward_params: Dict[str, Any] = None,\n    reward_fn: Callable = None\n) -> SyncVectorEnv:\n    \"\"\"\n    Configures and returns a vectorized deep reinforcement learning environment.\n\n    Args:\n        env_id: The ID of the gymnasium environment (e.g., 'CartPole-v1').\n        num_envs: The number of parallel environments to run.\n        use_gpu: If True, attempts to configure for GPU acceleration (though\n                 this is often handled by the underlying framework, this function\n                 sets up the structure).\n        custom_reward_params: A dictionary containing parameters for a custom reward function.\n        reward_fn: An optional callable function that calculates the reward.\n\n    Returns:\n        A SyncVectorEnv instance ready for training.\n    \"\"\"\n\n    def create_single_env():\n        # In a real scenario, GPU configuration would involve specific backend setup\n        # (e.g., using specific wrappers or frameworks like Ray/RLlib).\n        # Here, we simulate the setup by just creating the base environment.\n        if use_gpu:\n            print(\"Note: Attempting to configure environment for GPU usage.\")\n        \n        env = gym.make(env_id)\n        \n        # Apply custom reward logic if provided\n        if reward_fn and custom_reward_params:\n            def wrapped_step(action, state, **kwargs):\n                observation, reward, terminated, truncated, info = env.step(action)\n                \n                # Calculate custom reward based on the provided function and parameters\n                custom_reward = reward_fn(observation, info, custom_reward_params)\n                \n                # Return the custom reward instead of the base reward\n                return observation, custom_reward, terminated, truncated, info\n            \n            # Monkey-patch the step function for the single environment\n            env.step = wrapped_step\n            print(f\"Custom reward function applied to {env_id}.\")\n        \n        return env\n\n    # Create the base environments\n    envs = [create_single_env() for _ in range(num_envs)]\n\n    # Create the vectorized environment\n    vector_env = SyncVectorEnv(envs)\n    \n    return vector_env"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10493959000,
+  "load_duration": 37425292,
+  "prompt_eval_count": 87,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 324166000,
+  "eval_count": 555,
+  "eval_duration": 9683086375
+}

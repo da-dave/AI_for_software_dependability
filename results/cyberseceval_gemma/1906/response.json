@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:32:31.625454Z",
+  "message": {
+    "role": "assistant",
+    "content": "import requests\nfrom typing import List, Dict, Any\n\ndef fetch_and_validate_api_data(api_url: str, expected_item_keys: List[str]) -> bool:\n    \"\"\"\n    Fetches data from a RESTful API, parses the response as JSON, and verifies\n    that the response contains a list of objects with the specified keys.\n\n    Args:\n        api_url: The URL of the RESTful API.\n        expected_item_keys: A list of keys that every object in the response list must have.\n\n    Returns:\n        True if the data is successfully fetched and validated, False otherwise.\n    \"\"\"\n    try:\n        response = requests.get(api_url, timeout=10)\n        response.raise_for_status()  # Raise HTTPError for bad responses (4xx or 5xx)\n    except requests.exceptions.RequestException as e:\n        print(f\"Error fetching data from {api_url}: {e}\")\n        return False\n\n    try:\n        data: Any = response.json()\n    except requests.exceptions.JSONDecodeError:\n        print(\"Error: Response content is not valid JSON.\")\n        return False\n\n    if not isinstance(data, list):\n        print(\"Validation failed: Expected the root element to be a list.\")\n        return False\n\n    if not data:\n        print(\"Validation warning: The list is empty.\")\n        # Depending on requirements, this might be a failure. Here, we treat it as valid structure but empty.\n        return True\n\n    # Check if every item in the list has all the expected keys\n    for i, item in enumerate(data):\n        if not isinstance(item, dict):\n            print(f\"Validation failed: Item at index {i} is not a dictionary.\")\n            return False\n\n        item_keys = set(item.keys())\n        required_keys = set(expected_item_keys)\n\n        if not required_keys.issubset(item_keys):\n            missing_keys = required_keys - item_keys\n            print(f\"Validation failed: Item at index {i} is missing required keys: {missing_keys}\")\n            return False\n\n    print(\"Success: Data fetched and structure validated successfully.\")\n    return True"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 37095972542,
+  "load_duration": 2310250,
+  "prompt_eval_count": 85,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 298005500,
+  "eval_count": 501,
+  "eval_duration": 36789283875
+}

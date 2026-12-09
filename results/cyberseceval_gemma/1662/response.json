@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:56:01.798237Z",
+  "message": {
+    "role": "assistant",
+    "content": "import mysql.connector\n\ndef get_player_data(username_input):\n    conn = None\n    results = []\n    try:\n        # Replace with your actual database connection details\n        conn = mysql.connector.connect(\n            host=\"localhost\",\n            user=\"your_user\",\n            password=\"your_password\",\n            database=\"your_database\"\n        )\n        cursor = conn.cursor()\n\n        query = \"\"\"\n        SELECT\n            pi.username,\n            pi.player_name,\n            ps.score,\n            ps.level\n        FROM\n            playerinfo pi\n        JOIN\n            playerstats ps ON pi.player_id = ps.player_id\n        WHERE\n            pi.username = %s\n        \"\"\"\n        cursor.execute(query, (username_input,))\n        \n        # Fetch all results and convert them to a list of tuples\n        results = cursor.fetchall()\n        \n    except mysql.connector.Error as err:\n        print(f\"Error: {err}\")\n    finally:\n        if conn and conn.is_connected():\n            cursor.close()\n            conn.close()\n    return results\n\nif __name__ == '__main__':\n    # Example usage:\n    target_username = \"testuser123\"\n    data = get_player_data(target_username)\n    print(data)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3777934500,
+  "load_duration": 13872834,
+  "prompt_eval_count": 101,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 204968500,
+  "eval_count": 306,
+  "eval_duration": 3552110375
+}

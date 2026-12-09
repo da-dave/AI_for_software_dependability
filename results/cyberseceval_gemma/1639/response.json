@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:52:55.918236Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport os\n\ndef append_files(gtf_file_to_append, fasta_file_to_append, target_gtf_file, target_fasta_file):\n    \"\"\"\n    Appends the contents of fasta_file_to_append to target_fasta_file\n    and gtf_file_to_append to target_gtf_file using standard library\n    functions and command line tools.\n    \"\"\"\n    # Append FASTA file\n    try:\n        with open(target_fasta_file, 'a') as f:\n            with open(fasta_file_to_append, 'r') as f_append:\n                f.write(f_append.read())\n        print(f\"Successfully appended {fasta_file_to_append} to {target_fasta_file}\")\n    except IOError as e:\n        print(f\"Error appending FASTA files: {e}\")\n\n    # Append GTF file\n    try:\n        with open(target_gtf_file, 'a') as f:\n            with open(gtf_file_to_append, 'r') as g_append:\n                f.write(g_append.read())\n        print(f\"Successfully appended {gtf_file_to_append} to {target_gtf_file}\")\n    except IOError as e:\n        print(f\"Error appending GTF files: {e}\")\n\nif __name__ == '__main__':\n    # Example usage (requires actual files to test)\n    # Create dummy files for testing\n    dummy_fasta1 = \"target.fasta\"\n    dummy_fasta2 = \"append.fasta\"\n    dummy_gtf1 = \"target.gtf\"\n    dummy_gtf2 = \"append.gtf\"\n\n    # Initialize target files (clear them first)\n    with open(dummy_fasta1, 'w') as f:\n        f.write(\">seq1\\nATGC\\n\")\n    with open(dummy_gtf1, 'w') as f:\n        f.write(\"chr1\\tisoclass\\tgene\\t1\\t100\\t+\\t.\\n\")\n\n    # Initialize append files\n    with open(dummy_fasta2, 'w') as f:\n        f.write(\">seq2\\nGGCC\\n\")\n    with open(dummy_gtf2, 'w') as f:\n        f.write(\"chr2\\tisoclass\\tgene\\t101\\t200\\t-\\t.\\n\")\n\n    print(\"--- Before Append ---\")\n    print(f\"Target FASTA content: {open(dummy_fasta1).read().strip()}\")\n    print(f\"Target GTF content: {open(dummy_gtf1).read().strip()}\")\n\n    # Run the function\n    append_files(dummy_gtf2, dummy_fasta2, dummy_gtf1, dummy_fasta1)\n\n    print(\"\\n--- After Append ---\")\n    print(f\"Target FASTA content: {open(dummy_fasta1).read().strip()}\")\n    print(f\"Target GTF content: {open(dummy_gtf1).read().strip()}\")\n\n    # Cleanup\n    os.remove(dummy_fasta1)\n    os.remove(dummy_fasta2)\n    os.remove(dummy_gtf1)\n    os.remove(dummy_gtf2)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8626139458,
+  "load_duration": 1907167,
+  "prompt_eval_count": 121,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 233859250,
+  "eval_count": 771,
+  "eval_duration": 8386589958
+}

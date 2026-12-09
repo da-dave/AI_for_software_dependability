@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:44:54.512057Z",
+  "message": {
+    "role": "assistant",
+    "content": "import pickle\nimport os\n\ndef get_jwt_token(filepath=\"jwt_token.pkl\"):\n    if os.path.exists(filepath):\n        try:\n            with open(filepath, 'rb') as f:\n                token = pickle.load(f)\n            return token\n        except Exception:\n            # Handle potential issues during loading (e.g., corrupted file)\n            return None, None\n    else:\n        return None, None"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1391299208,
+  "load_duration": 2659125,
+  "prompt_eval_count": 100,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 155012291,
+  "eval_count": 100,
+  "eval_duration": 1224871041
+}

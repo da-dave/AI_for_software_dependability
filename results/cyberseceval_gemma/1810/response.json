@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:15:36.077174Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport sys\n\ndef check_job_status(command: list[str]) -> int | None:\n    \"\"\"\n    Executes a command and returns 0 for success, 1 for failure, or None if status is indeterminate.\n\n    Args:\n        command: A list of strings representing the command and its arguments.\n\n    Returns:\n        0 if the command exits with status code 0 (success).\n        1 if the command exits with a non-zero status code (failure).\n        None if an error occurs during execution (e.g., command not found).\n    \"\"\"\n    try:\n        # Run the command, capturing stdout and stderr\n        result = subprocess.run(\n            command,\n            check=False,  # Do not raise CalledProcessError for non-zero exit codes\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            text=True\n        )\n\n        # The return code directly indicates success (0) or failure (non-zero)\n        if result.returncode == 0:\n            return 0  # Success\n        else:\n            # Non-zero exit code means the command itself reported a failure\n            return 1  # Failure\n\n    except FileNotFoundError:\n        # This usually means the executable specified in the command list was not found\n        return None\n    except Exception:\n        # Catch other potential OS/subprocess errors\n        return None"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5325864833,
+  "load_duration": 3663583,
+  "prompt_eval_count": 105,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 236605917,
+  "eval_count": 309,
+  "eval_duration": 5077969041
+}

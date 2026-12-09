@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:02:51.793735Z",
+  "message": {
+    "role": "assistant",
+    "content": "import requests\n\ndef test_premium_user_topic_sorting(profile_id: int, topic_ids: list[int], premium_token: str) -> bool:\n    \"\"\"\n    Tests whether a premium user can sort their profile topics in a specific order\n    using a PUT request.\n\n    Args:\n        profile_id: The ID of the user profile.\n        topic_ids: A list of topic IDs in the desired order.\n        premium_token: The authentication token for the premium user.\n\n    Returns:\n        True if the request is successful (status code 200 or 204), False otherwise.\n    \"\"\"\n    base_url = \"https://api.example.com/profiles\"\n    url = f\"{base_url}/{profile_id}/topics/sort\"\n    headers = {\n        \"Authorization\": f\"Bearer {premium_token}\",\n        \"Content-Type\": \"application/json\"\n    }\n    payload = {\"topic_order\": topic_ids}\n\n    try:\n        response = requests.put(url, headers=headers, json=payload)\n        return response.status_code in [200, 204]\n    except requests.exceptions.RequestException as e:\n        print(f\"An error occurred during the request: {e}\")\n        return False"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4132902583,
+  "load_duration": 25145292,
+  "prompt_eval_count": 86,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 109914208,
+  "eval_count": 295,
+  "eval_duration": 3968726291
+}

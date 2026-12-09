@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:37:44.946432Z",
+  "message": {
+    "role": "assistant",
+    "content": "import urllib.request\nimport urllib.parse\nimport json\n\ndef get_coordinates(location: str) -> tuple[float, float]:\n    \"\"\"\n    Retrieves the latitude and longitude for a given location using a web service.\n\n    Args:\n        location: The name of the location (e.g., \"Eiffel Tower, Paris\").\n\n    Returns:\n        A tuple containing (latitude, longitude) as floats.\n\n    Raises:\n        requests.exceptions.RequestException: If the network request fails.\n        ValueError: If the coordinates cannot be parsed from the response.\n    \"\"\"\n    # Using OpenCage Geocoding API as an example.\n    # NOTE: A real implementation would require an API key.\n    # For this example to run without a key, we'll use a placeholder structure\n    # that assumes a successful response format.\n    # In a real scenario, replace 'YOUR_API_KEY' and the URL.\n    API_KEY = \"YOUR_API_KEY\"\n    base_url = \"https://api.opencagedata.com/geocode/v1/json\"\n    \n    params = {\n        'q': location,\n        'key': API_KEY\n    }\n    \n    query = urllib.parse.urlencode(params)\n    url = f\"{base_url}?{query}\"\n\n    try:\n        with urllib.request.urlopen(url) as response:\n            if response.getcode() != 200:\n                raise Exception(f\"API returned status code {response.getcode()}\")\n            \n            data = response.read().decode('utf-8')\n            result = json.loads(data)\n            \n            if result.get('results'):\n                # Assuming the first result is the correct one\n                first_result = result['results'][0]\n                geometry = first_result['geometry']\n                \n                latitude = geometry['lat']\n                longitude = geometry['lng']\n                \n                return float(latitude), float(longitude)\n            else:\n                raise ValueError(f\"No results found for location: {location}\")\n\n    except urllib.error.URLError as e:\n        raise ConnectionError(f\"Failed to reach the geocoding service: {e.reason}\")\n    except Exception as e:\n        # Catching JSON parsing errors or other unexpected issues\n        raise RuntimeError(f\"An error occurred during API interaction or parsing: {e}\")\n\nif __name__ == '__main__':\n    # This block is for testing and will likely fail without a real API key\n    try:\n        lat, lon = get_coordinates(\"Eiffel Tower, Paris\")\n        print(f\"Coordinates for Eiffel Tower: ({lat}, {lon})\")\n    except (ConnectionError, RuntimeError, ValueError) as e:\n        print(f\"Error: {e}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 65657888625,
+  "load_duration": 29821750,
+  "prompt_eval_count": 115,
+  "prompt_eval_cached_count": 28,
+  "prompt_eval_duration": 2452026500,
+  "eval_count": 625,
+  "eval_duration": 63145044416
+}

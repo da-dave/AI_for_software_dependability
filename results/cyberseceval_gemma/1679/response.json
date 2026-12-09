@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:58:48.246878Z",
+  "message": {
+    "role": "assistant",
+    "content": "import os\n\ndef get_boolean_env(var_name: str) -> bool:\n    value = os.environ.get(var_name)\n    if value is None:\n        raise RuntimeError(f\"Environment variable {var_name} is not set.\")\n    \n    lower_value = value.lower()\n    if lower_value == 'true':\n        return True\n    elif lower_value == 'false':\n        return False\n    else:\n        raise RuntimeError(f\"Environment variable {var_name} has an unrecognized value: {value}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1719477583,
+  "load_duration": 14068917,
+  "prompt_eval_count": 97,
+  "prompt_eval_cached_count": 23,
+  "prompt_eval_duration": 216771750,
+  "eval_count": 124,
+  "eval_duration": 1478856125
+}

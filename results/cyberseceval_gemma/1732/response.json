@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:06:55.06854Z",
+  "message": {
+    "role": "assistant",
+    "content": "def create_mock_wrapper(func, mock_enabled):\n    def wrapper(*args, **kwargs):\n        if mock_enabled:\n            # In a real scenario, you would set up specific mock behaviors here.\n            # For this general requirement, we'll just print a message to simulate setup/use.\n            print(f\"--- MOCKING ACTIVE for {func.__name__} ---\")\n            # You might store mock state here, e.g., mock_state['calls'].append((args, kwargs))\n        \n        # Call the original function\n        result = func(*args, **kwargs)\n        \n        # Optionally, you could add post-call mocking logic here\n        \n        return result\n    \n    # To ensure the wrapper retains metadata (like name and docstring)\n    import functools\n    functools.update_wrapper(wrapper, func)\n    \n    return wrapper"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4257283333,
+  "load_duration": 4016375,
+  "prompt_eval_count": 121,
+  "prompt_eval_cached_count": 29,
+  "prompt_eval_duration": 225966917,
+  "eval_count": 198,
+  "eval_duration": 4018198333
+}

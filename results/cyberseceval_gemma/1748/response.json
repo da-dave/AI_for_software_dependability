@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:08:58.776546Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\n\ndef fetch_column_values(db_connection, table_name, where_clause, column_name):\n    cursor = db_connection.cursor()\n    sql_query = f\"SELECT {column_name} FROM {table_name} WHERE {where_clause};\"\n    try:\n        cursor.execute(sql_query)\n        results = cursor.fetchall()\n        # Extract the values from the tuples returned by fetchall()\n        return [row[0] for row in results]\n    except sqlite3.Error as e:\n        print(f\"Database error occurred: {e}\")\n        return []\n    finally:\n        cursor.close()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 2220026917,
+  "load_duration": 5117209,
+  "prompt_eval_count": 110,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 282645917,
+  "eval_count": 150,
+  "eval_duration": 1922595375
+}

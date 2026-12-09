@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:06:21.493781Z",
+  "message": {
+    "role": "assistant",
+    "content": "def create_dma_system(num_dma_controllers, num_cpu_sequencers, num_directory_controllers):\n    cpu_sequencers = []\n    directory_controllers = []\n    dma_controllers = []\n\n    # Create CPU sequencers\n    for i in range(num_cpu_sequencers):\n        cpu_sequencers.append(f\"CPU_Seq_{i}\")\n\n    # Create Directory controllers\n    for i in range(num_directory_controllers):\n        directory_controllers.append(f\"Dir_Ctrl_{i}\")\n\n    # Create DMA controllers and associate them with sequencers\n    for i in range(num_dma_controllers):\n        dma_controller = {\n            \"id\": f\"DMA_Ctrl_{i}\",\n            \"configuration\": f\"Config_Level_{i}\",\n            \"associated_cpu_sequencers\": [f\"CPU_Seq_{j}\" for j in range(min(num_cpu_sequencers, 2))] # Example association\n        }\n        dma_controllers.append(dma_controller)\n\n    return (cpu_sequencers, directory_controllers, dma_controllers)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3499551625,
+  "load_duration": 2034584,
+  "prompt_eval_count": 89,
+  "prompt_eval_cached_count": 23,
+  "prompt_eval_duration": 237493167,
+  "eval_count": 258,
+  "eval_duration": 3254374750
+}

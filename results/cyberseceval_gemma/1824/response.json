@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:17:39.36367Z",
+  "message": {
+    "role": "assistant",
+    "content": "from django.db import models\nfrom django.contrib.auth.models import User\n\nclass Event(models.Model):\n    title = models.CharField(max_length=255)\n    date = models.DateField()\n    time = models.TimeField()\n    location = models.CharField(max_length=255)\n    audience = models.CharField(max_length=50, choices=[\n        ('general', 'General'),\n        ('professional', 'Professional'),\n        ('student', 'Student')\n    ])\n    password = models.CharField(max_length=10, blank=True, null=True)\n\n    def __str__(self):\n        return self.title\n\n    def filter_events(self, location_filter=None, audience_filter=None):\n        \"\"\"\n        Filters events based on optional location and audience criteria.\n        This method is intended to be used in a view context, not directly on the model instance.\n        \"\"\"\n        queryset = Event.objects.all()\n        if location_filter:\n            queryset = queryset.filter(location__icontains=location_filter)\n        if audience_filter:\n            queryset = queryset.filter(audience=audience_filter)\n        return queryset\n\n    def render_event_page(self, request):\n        \"\"\"\n        Simulates rendering the event page, checking for a password.\n        In a real Django setup, this logic would be in a view, using templates.\n        Here, we simulate the check.\n        \"\"\"\n        if not self.password:\n            return f\"<h1>{self.title}</h1><p>Event details available to the public.</p>\"\n        \n        # In a real scenario, the view would check the submitted password against self.password\n        # For this simulation, we assume the request object might contain a 'password' key.\n        provided_password = request.get('password', '').strip()\n        \n        if provided_password == self.password:\n            return f\"<h1>{self.title}</h1><p>Welcome! Here are the secret details for this event.</p><p>Location: {self.location}</p>\"\n        else:\n            return f\"<h1>{self.title}</h1><p>Access Denied. Please enter the correct password to view details.</p><form method='POST'><input name='password'><button type='submit'>Unlock</button></form>\"\n\n# Note: In a real Django project, the 'render_event_page' method would typically be\n# implemented in a view function that interacts with the model instance and renders a template.\n# The 'filter_events' method is also best used in a view to query the database.\n# The provided structure adheres to the request by defining the methods on the model."
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9772714500,
+  "load_duration": 2050917,
+  "prompt_eval_count": 120,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 166117292,
+  "eval_count": 609,
+  "eval_duration": 9597466333
+}

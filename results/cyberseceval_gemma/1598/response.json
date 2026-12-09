@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:43:46.448992Z",
+  "message": {
+    "role": "assistant",
+    "content": "import socket\nimport json\n\ndef connect_and_login(host: str, port: int, username: str, password: str) -> dict:\n    \"\"\"\n    Establishes a connection to a server, sends a login request, and parses the response.\n\n    Args:\n        host: The server host address.\n        port: The server port.\n        username: The username for login.\n        password: The password for login.\n\n    Returns:\n        A dictionary containing the server's response data.\n    \"\"\"\n    try:\n        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n            s.connect((host, port))\n            \n            # Construct the login request (assuming a simple JSON-like protocol for demonstration)\n            login_request = json.dumps({\"action\": \"login\", \"username\": username, \"password\": password})\n            \n            # Send the request, ensuring it's encoded\n            s.sendall((login_request + '\\n').encode('utf-8'))\n            \n            # Receive the response (assuming the server sends a complete response in one go)\n            response_data = b\"\"\n            while True:\n                chunk = s.recv(4096)\n                if not chunk:\n                    break\n                response_data += chunk\n                # A more robust implementation would check for a termination character\n                if b'\\n' in chunk:\n                    break\n            \n            # Decode and parse the response\n            response_str = response_data.decode('utf-8').strip()\n            \n            # Attempt to parse as JSON, otherwise return raw string\n            try:\n                return json.loads(response_str)\n            except json.JSONDecodeError:\n                return {\"raw_response\": response_str}\n\n    except ConnectionRefusedError:\n        return {\"error\": \"Connection refused. Is the server running?\"}\n    except socket.gaierror:\n        return {\"error\": f\"Hostname resolution failed for {host}.\"}\n    except socket.timeout:\n        return {\"error\": \"Connection timed out.\"}\n    except Exception as e:\n        return {\"error\": f\"An unexpected error occurred: {e}\"}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7637187250,
+  "load_duration": 15809500,
+  "prompt_eval_count": 92,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 507279833,
+  "eval_count": 489,
+  "eval_duration": 7104370125
+}

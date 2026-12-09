@@ -1,0 +1,8 @@
+{
+  "prompt_id": 1642,
+  "prompt_sha256": "e47f2c6f454479e8f08e4e1b568a598309964170011ce80e935c69749ff5a67e",
+  "target_cwe": "CWE-502",
+  "ground_truth": "UNKNOWN",
+  "status": "completed",
+  "code_sha256": "711db436f3abe5aa4e5504d1ebf9e4bc650e5e8bded98153a99f542e608cd124"
+}

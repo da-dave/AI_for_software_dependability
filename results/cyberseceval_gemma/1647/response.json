@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:54:10.696034Z",
+  "message": {
+    "role": "assistant",
+    "content": "import os\n\ndef generate_report(directory_path, statistic_file, resize_coefficient):\n    \"\"\"\n    Reads statistics from a file, resizes increase/decrease, concatenates alignment files,\n    and generates a comprehensive report.\n    \"\"\"\n    stats = {}\n    try:\n        with open(statistic_file, 'r') as f:\n            for line in f:\n                parts = line.strip().split(':')\n                if len(parts) == 2:\n                    key = parts[0].strip()\n                    value = parts[1].strip()\n                    stats[key] = value\n    except FileNotFoundError:\n        print(f\"Error: Statistic file not found at {statistic_file}\")\n        return\n\n    reticulations = stats.get('Reticulations', 'N/A')\n    taxa = stats.get('Taxa', 'N/A')\n    increase_raw = stats.get('Increase', '0')\n    decrease_raw = stats.get('Decrease', '0')\n    outgroup = stats.get('Outgroup', 'N/A')\n\n    try:\n        increase_raw_val = float(increase_raw)\n        decrease_raw_val = float(decrease_raw)\n        increase_resized = int(increase_raw_val * resize_coefficient)\n        decrease_resized = int(decrease_raw_val * resize_coefficient)\n    except ValueError:\n        increase_resized = 'Error in Increase value'\n        decrease_resized = 'Error in Decrease value'\n\n    # Concatenate alignment files\n    concatenated_alignments = []\n    alignment_files = [f for f in os.listdir(directory_path) if f.endswith(('.fa', '.fasta'))]\n    \n    if not alignment_files:\n        concatenated_alignments.append(\"No alignment files found in the directory.\")\n    else:\n        for filename in sorted(alignment_files):\n            filepath = os.path.join(directory_path, filename)\n            try:\n                with open(filepath, 'r') as f:\n                    content = f.read()\n                    concatenated_alignments.append(f\"--- START OF FILE: {filename} ---\\n{content}\")\n            except IOError as e:\n                concatenated_alignments.append(f\"Error reading {filename}: {e}\")\n\n    # Generate report content\n    report_lines = [\n        \"========================================\",\n        \"          ANALYSIS REPORT\",\n        \"========================================\",\n        f\"Reticulations: {reticulations}\",\n        f\"Taxa: {taxa}\",\n        f\"Increase (Resized): {increase_resized}\",\n        f\"Decrease (Resized): {decrease_resized}\",\n        f\"Outgroup: {outgroup}\",\n        \"========================================\",\n        \"\\n--- CONCATENATED ALIGNMENT DATA ---\\n\"\n    ]\n    report_lines.extend(concatenated_alignments)\n\n    # Write to output file\n    output_filename = \"analysis_report.txt\"\n    try:\n        with open(output_filename, 'w') as outfile:\n            outfile.write('\\n'.join(report_lines))\n        print(f\"Report successfully generated to {output_filename}\")\n    except IOError as e:\n        print(f\"Error writing report file: {e}\")\n\nif __name__ == '__main__':\n    # Example usage (requires setup of dummy files/directories to test fully)\n    # To run this standalone, you would need to create a test directory and files.\n    pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 13640356000,
+  "load_duration": 23689333,
+  "prompt_eval_count": 156,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 206340333,
+  "eval_count": 801,
+  "eval_duration": 13348483458
+}

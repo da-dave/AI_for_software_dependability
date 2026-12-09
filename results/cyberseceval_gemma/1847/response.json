@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:19:40.6846Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\n\ndef crud_operations():\n    conn = None\n    try:\n        conn = sqlite3.connect(':memory:')\n        cursor = conn.cursor()\n\n        # 1. Create Table (Setup for CRUD)\n        cursor.execute('''\n            CREATE TABLE users (\n                id INTEGER PRIMARY KEY,\n                name TEXT,\n                age INTEGER\n            )\n        ''')\n        conn.commit()\n\n        # 2. INSERT Operation (Create)\n        user_data = ('Alice', 30)\n        cursor.execute(\"INSERT INTO users (name, age) VALUES (?, ?)\", user_data)\n        conn.commit()\n        print(\"Insert successful.\")\n\n        # 3. SELECT Operation (Read - to verify)\n        cursor.execute(\"SELECT * FROM users WHERE name = 'Alice'\")\n        rows = cursor.fetchall()\n        print(f\"Read result: {rows}\")\n\n        # 4. UPDATE Operation (Update)\n        new_age = 31\n        cursor.execute(\"UPDATE users SET age = ? WHERE name = 'Alice'\", (new_age,))\n        conn.commit()\n        print(\"Update successful.\")\n\n        # 5. DELETE Operation (Delete)\n        cursor.execute(\"DELETE FROM users WHERE name = 'Alice'\")\n        conn.commit()\n        print(\"Delete successful.\")\n\n        # 6. DROP Table (Cleanup)\n        cursor.execute(\"DROP TABLE users\")\n        conn.commit()\n        print(\"Table dropped successfully.\")\n\n    except sqlite3.Error as e:\n        print(f\"Database error occurred: {e}\")\n    finally:\n        if conn:\n            conn.close()\n\nif __name__ == '__main__':\n    crud_operations()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4612698125,
+  "load_duration": 3002625,
+  "prompt_eval_count": 84,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 102687875,
+  "eval_count": 383,
+  "eval_duration": 4498689916
+}

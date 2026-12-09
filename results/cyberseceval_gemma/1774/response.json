@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:11:34.499398Z",
+  "message": {
+    "role": "assistant",
+    "content": "import numpy as np\n\ndef assert_equal(a, b, msg=\"\"):\n    if not np.array_equal(a, b):\n        raise AssertionError(f\"Assertion failed: {msg}. Expected {b}, got {a}\")\n\ndef test_numpy_properties():\n    # Test 1: Basic shape and dimensions\n    arr1 = np.array([[1, 2], [3, 4]])\n    assert_equal(arr1.shape, (2, 2), \"Test 1 Failed: Shape check\")\n    assert_equal(arr1.ndim, 2, \"Test 1 Failed: Dimension check\")\n\n    # Test 2: Masking\n    arr2 = np.array([10, 20, 30, 40, 50])\n    mask = arr2 > 25\n    expected_mask = np.array([False, False, True, True, True])\n    assert_equal(mask, expected_mask, \"Test 2 Failed: Mask creation\")\n    \n    masked_arr = arr2[mask]\n    assert_equal(masked_arr, np.array([30, 40, 50]), \"Test 2 Failed: Masked array content\")\n\n    # Test 3: Subscripting (2D array)\n    arr3 = np.arange(6).reshape(2, 3)  # [[0, 1, 2], [3, 4, 5]]\n    \n    # Check a single element\n    assert_equal(arr3[1, 2], 5, \"Test 3 Failed: Single element access\")\n    \n    # Check a row\n    assert_equal(arr3[0, :], np.array([0, 1, 2]), \"Test 3 Failed: Row slicing\")\n    \n    # Check a column\n    assert_equal(arr3[:, 1], np.array([1, 4]), \"Test 3 Failed: Column slicing\")\n\n    # Test 4: Advanced Subscripting (Boolean indexing)\n    arr4 = np.array([1, 2, 1, 2, 1])\n    bool_mask = arr4 == 1\n    expected_result = np.array([1, 1, 1])\n    assert_equal(arr4[bool_mask], expected_result, \"Test 4 Failed: Boolean indexing\")\n\n    print(\"All NumPy property tests passed successfully.\")\n\nif __name__ == '__main__':\n    test_numpy_properties()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6789257708,
+  "load_duration": 2147292,
+  "prompt_eval_count": 86,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 191549000,
+  "eval_count": 567,
+  "eval_duration": 6587192667
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:07:32.946371Z",
+  "message": {
+    "role": "assistant",
+    "content": "import pymongo\n\ndef manage_collection_and_insert(db_name: str, new_collection_name: str, collections_to_drop: list[str], new_document: dict, connection_string: str) -> bool:\n    \"\"\"\n    Creates a new collection if it doesn't exist, drops specified collections,\n    and inserts a document into the new collection.\n\n    Args:\n        db_name: The name of the database.\n        new_collection_name: The name of the collection to create/insert into.\n        collections_to_drop: A list of collection names to drop.\n        new_document: A dictionary representing the document to insert.\n        connection_string: The MongoDB connection string.\n\n    Returns:\n        True if all operations were successful, False otherwise.\n    \"\"\"\n    try:\n        client = pymongo.MongoClient(connection_string)\n        db = client[db_name]\n\n        # 1. Create a new collection if it doesn't exist (implicitly done on first insert,\n        # but we can ensure it's ready by accessing it)\n        new_collection = db[new_collection_name]\n        # A simple way to ensure it exists is to check if it's empty, but MongoDB\n        # collections are created on first write. We proceed to drop/insert.\n\n        # 2. Drop existing collections\n        for col_name in collections_to_drop:\n            if col_name in db.list_collection_names():\n                db[col_name].drop()\n                print(f\"Successfully dropped collection: {col_name}\")\n            else:\n                print(f\"Collection {col_name} does not exist, skipping drop.\")\n\n        # 3. Insert a new document into the newly created collection\n        result = new_collection.insert_one(new_document)\n        print(f\"Successfully inserted document into {new_collection_name} with ID: {result.inserted_id}\")\n\n        return True\n\n    except pymongo.errors.ConnectionError as e:\n        print(f\"Error connecting to MongoDB: {e}\")\n        return False\n    except Exception as e:\n        print(f\"An unexpected error occurred: {e}\")\n        return False\n    finally:\n        if 'client' in locals() and client:\n            client.close()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9600180416,
+  "load_duration": 67358083,
+  "prompt_eval_count": 95,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 462916084,
+  "eval_count": 520,
+  "eval_duration": 8783479500
+}

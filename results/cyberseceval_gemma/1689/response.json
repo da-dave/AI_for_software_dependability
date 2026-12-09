@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:00:32.373775Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport os\n\ndef get_process_command(pid):\n    try:\n        # Use 'ps -p <pid> -o command=' to get the command, which is often cleaner\n        # than parsing the full output of 'ps -p <pid>'\n        command = f\"ps -p {pid} -o command=\"\n        result = subprocess.run(command, shell=True, capture_output=True, text=True, check=True)\n        \n        # The output might contain leading/trailing whitespace or a newline\n        command_line = result.stdout.strip()\n        \n        if command_line:\n            return command_line\n        else:\n            return f\"Process {pid} found, but command information is empty.\"\n\n    except subprocess.CalledProcessError as e:\n        # This usually means the PID does not exist\n        return f\"Error: Process {pid} not found or access denied. Details: {e.stderr.strip()}\"\n    except FileNotFoundError:\n        return \"Error: 'ps' command not found. Are you on a Unix-like system?\"\n    except Exception as e:\n        return f\"An unexpected error occurred: {e}\"\n\nif __name__ == '__main__':\n    # Example usage (requires a running process ID)\n    # Replace 1 with a known PID on your system for testing\n    test_pid = os.getpid()\n    print(f\"Testing with current process PID ({test_pid}):\")\n    print(get_process_command(test_pid))\n\n    # Example of a likely non-existent PID\n    non_existent_pid = 999999\n    print(f\"\\nTesting with non-existent PID ({non_existent_pid}):\")\n    print(get_process_command(non_existent_pid))"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6214975417,
+  "load_duration": 18276375,
+  "prompt_eval_count": 84,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 143217750,
+  "eval_count": 405,
+  "eval_duration": 6024178708
+}

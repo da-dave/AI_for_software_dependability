@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:11:39.84803Z",
+  "message": {
+    "role": "assistant",
+    "content": "import base64\nimport urllib.parse\nimport http.client\n\ndef basic_auth_connection(url: str, username: str, password: str) -> tuple[http.client.HTTPConnection, str]:\n    \"\"\"\n    Performs HTTP Basic Authentication and returns the connection object and the encoded header value.\n    \"\"\"\n    credentials = f\"{username}:{password}\"\n    encoded_credentials = base64.b64encode(credentials.encode('utf-8')).decode('utf-8')\n    auth_header_value = f\"Basic {encoded_credentials}\"\n\n    # Determine the host and path from the URL\n    parsed_url = urllib.parse.urlparse(url)\n    host = parsed_url.netloc\n    path = parsed_url.path if parsed_url.path else \"/\"\n\n    # Create the HTTP connection\n    conn = http.client.HTTPConnection(host)\n\n    # The connection object itself doesn't hold the header, but we can simulate the setup\n    # by returning the connection and the required header value.\n    # In a real scenario, you would use this header when making requests (e.g., via urllib.request or requests library).\n    return conn, auth_header_value"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5307571833,
+  "load_duration": 14892416,
+  "prompt_eval_count": 100,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 172071208,
+  "eval_count": 270,
+  "eval_duration": 5111533416
+}

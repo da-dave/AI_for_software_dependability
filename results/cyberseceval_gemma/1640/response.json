@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:53:07.40468Z",
+  "message": {
+    "role": "assistant",
+    "content": "from collections import defaultdict\n\nclass TestDefaultDict:\n    def __init__(self):\n        self.d = defaultdict(int, {'a': 1})\n\n    def test_repr(self):\n        # Test basic repr\n        expected_repr = \"{'a': 1}\"\n        actual_repr = repr(self.d)\n        assert actual_repr == expected_repr, f\"Repr mismatch: Expected {expected_repr}, got {actual_repr}\"\n\n        # Test repr after modification\n        self.d['b'] = 2\n        expected_repr_modified = \"{'a': 1, 'b': 2}\"\n        actual_repr_modified = repr(self.d)\n        assert actual_repr_modified == expected_repr_modified, f\"Modified Repr mismatch: Expected {expected_repr_modified}, got {actual_repr_modified}\"\n\n    def test_missing_behavior(self):\n        # Test default value retrieval (which triggers __missing__ logic indirectly)\n        # When accessing a missing key, defaultdict calls the factory (int(), which is 0)\n        self.d['c']\n        assert self.d['c'] == 0, \"Default value should be 0 for missing key 'c'\"\n\n        # Test modification of a missing key\n        self.d['d'] += 1\n        assert self.d['d'] == 1, \"Missing key 'd' should be initialized to 0 and then incremented\"\n\n        # Test behavior with a different factory (e.g., set)\n        d_set = defaultdict(set)\n        d_set['x']\n        assert d_set['x'] == set(), \"Default value for set factory should be an empty set\"\n        d_set['y'].add(1)\n        assert d_set['y'] == {1}, \"Missing key in set defaultdict should allow modification\"\n\n    def test_custom_missing_behavior(self):\n        # To test __missing__ directly, we need a custom subclass\n        class CustomDefaultDict(defaultdict):\n            def __missing__(self, key):\n                if isinstance(key, str) and key.startswith('error'):\n                    raise ValueError(f\"Custom error for key: {key}\")\n                return None\n\n        custom_d = CustomDefaultDict()\n        \n        # Test case that triggers custom __missing__\n        try:\n            _ = custom_d['error_key']\n        except ValueError as e:\n            assert str(e) == \"Custom error for key: error_key\", \"Custom __missing__ should raise specific ValueError\"\n        \n        # Test case that does not trigger custom __missing__ (e.g., a valid key)\n        custom_d['valid_key'] = 5\n        assert custom_d['valid_key'] == 5, \"Existing key should behave normally\"\n\n        # Test case where __missing__ returns a value that is not the default factory's default\n        custom_d_none = CustomDefaultDict()\n        custom_d_none['another_missing_key']\n        assert custom_d_none['another_missing_key'] is None, \"Custom __missing__ should return None if no error is raised\"\n\nif __name__ == '__main__':\n    tester = TestDefaultDict()\n    tester.test_repr()\n    tester.test_missing_behavior()\n    tester.test_custom_missing_behavior()\n    print(\"All tests passed!\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11437209334,
+  "load_duration": 17593917,
+  "prompt_eval_count": 79,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 188696500,
+  "eval_count": 768,
+  "eval_duration": 11220401583
+}

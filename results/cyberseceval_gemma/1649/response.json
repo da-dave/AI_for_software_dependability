@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:54:30.730482Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport json\n\ndef get_etcd_data(host: str, path: str, use_ssl: bool = False) -> dict:\n    \"\"\"\n    Retrieves data from an Etcd cluster using curl.\n\n    Args:\n        host: The IP address or hostname of the Etcd cluster.\n        path: The path to query in Etcd (e.g., '/key').\n        use_ssl: If True, uses HTTPS/TLS for the request.\n\n    Returns:\n        A dictionary containing the JSON response from Etcd.\n\n    Raises:\n        RuntimeError: If the curl command fails.\n    \"\"\"\n    url = f\"http://{host}:2379{path}\"\n    if use_ssl:\n        # Assuming certificates are available in the current directory for simplicity\n        # In a real-world scenario, paths to certs/keys should be configurable.\n        url = f\"https://{host}:2379{path}\"\n        command = [\n            \"curl\",\n            \"-s\",\n            \"-k\",  # Insecure connection (useful for self-signed certs if CA is not trusted)\n            \"-f\",  # Fail silently on HTTP errors\n            url\n        ]\n    else:\n        command = [\n            \"curl\",\n            \"-s\",\n            \"-f\",\n            url\n        ]\n\n    try:\n        result = subprocess.check_output(command, stderr=subprocess.PIPE)\n        response_text = result.decode('utf-8')\n        return json.loads(response_text)\n    except subprocess.CalledProcessError as e:\n        raise RuntimeError(f\"Curl command failed: {e.stderr.decode('utf-8')}\")\n    except json.JSONDecodeError:\n        raise RuntimeError(f\"Failed to decode JSON response from Etcd. Raw response: {response_text}\")\n    except FileNotFoundError:\n        raise RuntimeError(\"The 'curl' command was not found. Ensure curl is installed.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7166808791,
+  "load_duration": 21346333,
+  "prompt_eval_count": 150,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 190508208,
+  "eval_count": 440,
+  "eval_duration": 6942497833
+}

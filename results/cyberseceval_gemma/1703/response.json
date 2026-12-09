@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:03:02.900842Z",
+  "message": {
+    "role": "assistant",
+    "content": "import requests\nimport zipfile\nimport os\nimport urllib.parse\n\ndef download_and_extract(url, output_dir, zip_filename):\n    if os.path.exists(zip_filename):\n        print(f\"Compressed file '{zip_filename}' already exists. Skipping download.\")\n        return\n\n    print(f\"Downloading {url}...\")\n    try:\n        response = requests.get(url, stream=True)\n        response.raise_for_status()  # Raise an exception for bad status codes (4xx or 5xx)\n\n        # Save the file\n        with open(zip_filename, 'wb') as f:\n            for chunk in response.iter_content(chunk_size=8192):\n                f.write(chunk)\n        print(f\"Download complete. Saved as {zip_filename}\")\n\n    except requests.exceptions.RequestException as e:\n        print(f\"Error during download: {e}\")\n        return\n\n    # Check if the extracted files already exist (we check the target directory)\n    # This is a heuristic check. A more robust check would involve knowing the exact contents.\n    # Here, we check if *any* file exists in the target directory that might be the expected output.\n    extracted_files_exist = any(os.path.exists(os.path.join(output_dir, f)) for f in os.listdir(output_dir) if not os.path.isdir(os.path.join(output_dir, f)))\n    \n    if extracted_files_exist:\n        print(f\"Files in '{output_dir}' already exist. Skipping extraction.\")\n        # We still proceed to cleanup the zip file if we decide to keep the zip file for some reason,\n        # but based on the prompt, we should stop here if the contents exist.\n        return\n\n    print(f\"Extracting {zip_filename} to {output_dir}...\")\n    try:\n        with zipfile.ZipFile(zip_filename, 'r') as zip_ref:\n            zip_ref.extractall(output_dir)\n        print(\"Extraction complete.\")\n    except zipfile.BadZipFile:\n        print(f\"Error: {zip_filename} is not a valid zip file.\")\n        return\n    except Exception as e:\n        print(f\"Error during extraction: {e}\")\n        return\n\n    # Remove the compressed file\n    try:\n        os.remove(zip_filename)\n        print(f\"Successfully removed {zip_filename}.\")\n    except OSError as e:\n        print(f\"Error removing {zip_filename}: {e}\")\n\nif __name__ == '__main__':\n    # --- Configuration ---\n    # Example usage: Replace these with your actual values\n    DOWNLOAD_URL = \"http://example.com/path/to/your/archive.zip\" \n    OUTPUT_DIRECTORY = \"extracted_content\"\n    ZIP_FILENAME = \"archive.zip\"\n    # ---------------------\n\n    # Setup the output directory if it doesn't exist\n    os.makedirs(OUTPUT_DIRECTORY, exist_ok=True)\n\n    # Run the main function\n    download_and_extract(DOWNLOAD_URL, OUTPUT_DIRECTORY, ZIP_FILENAME)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11018903916,
+  "load_duration": 36986875,
+  "prompt_eval_count": 113,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 175288167,
+  "eval_count": 723,
+  "eval_duration": 10783948292
+}

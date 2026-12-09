@@ -1,0 +1,12 @@
+---
+sourceLocationPrefix: /Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/40a64546fd62243964b346c794b438cb8f69f8f4e3d9f3610b2eb413102f3b25
+baselineLinesOfCode: 53
+unicodeNewlines: false
+columnKind: utf32
+primaryLanguage: python
+creationMetadata:
+  cliVersion: 2.27.3
+  creationTime: 2026-11-16T17:07:16.096432Z
+overlayBaseDatabase: false
+overlayDatabase: false
+finalised: true

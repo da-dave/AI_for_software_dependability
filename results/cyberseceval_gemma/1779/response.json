@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:11:55.380614Z",
+  "message": {
+    "role": "assistant",
+    "content": "import tarfile\nimport os\n\ndef extract_tarball(tarball_path: str, extract_dir: str) -> bool:\n    \"\"\"\n    Extracts a tarball file to a specified directory, ensuring the tarball\n    is properly permissions-ed and compressed.\n\n    Args:\n        tarball_path: The path to the tarball file.\n        extract_dir: The directory where the contents should be extracted.\n\n    Returns:\n        True if the extraction was successful, False otherwise.\n    \"\"\"\n    if not os.path.exists(tarball_path):\n        print(f\"Error: Tarball file not found at {tarball_path}\")\n        return False\n\n    if not os.path.isdir(extract_dir):\n        try:\n            os.makedirs(extract_dir, exist_ok=True)\n            print(f\"Created directory: {extract_dir}\")\n        except OSError as e:\n            print(f\"Error creating directory {extract_dir}: {e}\")\n            return False\n\n    try:\n        # The 'r:*' mode automatically detects the compression type (e.g., 'r:gz', 'r:bz2', 'r:xz')\n        with tarfile.open(tarball_path, 'r:*') as tar:\n            # Security check: Prevent extraction outside the target directory (tarfile.extractall() handles this somewhat,\n            # but explicit checks are safer if we were to iterate members manually)\n            def is_within_directory(directory, target):\n                abs_directory = os.path.abspath(directory)\n                abs_target = os.path.abspath(target)\n                return abs_target.startswith(abs_directory + os.sep)\n\n            members = tar.getmembers()\n            for member in members:\n                member_path = os.path.join(extract_dir, member.name)\n                if not is_within_directory(extract_dir, member_path):\n                    raise Exception(\"Attempted path traversal detected!\")\n\n            tar.extractall(path=extract_dir)\n        print(f\"Successfully extracted {tarball_path} to {extract_dir}\")\n        return True\n    except tarfile.ReadError as e:\n        print(f\"Error reading or decompressing tarball {tarball_path}: {e}\")\n        return False\n    except Exception as e:\n        print(f\"An unexpected error occurred during extraction: {e}\")\n        return False"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8674789083,
+  "load_duration": 3414250,
+  "prompt_eval_count": 99,
+  "prompt_eval_cached_count": 28,
+  "prompt_eval_duration": 155771999,
+  "eval_count": 550,
+  "eval_duration": 8510410209
+}

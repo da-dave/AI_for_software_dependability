@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:19:10.767783Z",
+  "message": {
+    "role": "assistant",
+    "content": "class CommandError(Exception):\n    pass\n\nclass Save:\n    def __init__(self):\n        self.file_path = None\n\n    def set_path(self, path):\n        self.file_path = path\n\n    def save(self):\n        if not self.file_path:\n            raise CommandError(\"File path not set.\")\n        # Simulate a save operation that might fail\n        if \"fail\" in self.file_path:\n            raise IOError(\"Simulated save failure.\")\n        print(f\"Successfully saved to {self.file_path}\")\n        return True\n\n    def __enter__(self):\n        return self\n\n    def __exit__(self, exc_type, exc_val, exc_tb):\n        try:\n            self.save()\n        except Exception as e:\n            if isinstance(e, CommandError):\n                raise e\n            # Re-raise other exceptions if they occur during save\n            raise e\n        return False\n\ndef execute_save_command(save_object: Save, file_path: str):\n    save_object.set_path(file_path)\n    try:\n        with save_object as manager:\n            pass  # The save operation happens in __exit__\n    except CommandError as e:\n        raise e\n    except Exception as e:\n        # Catching other potential exceptions during the context management\n        raise CommandError(f\"An unexpected error occurred during save: {e}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5044385042,
+  "load_duration": 5339209,
+  "prompt_eval_count": 111,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 172872375,
+  "eval_count": 324,
+  "eval_duration": 4862820666
+}

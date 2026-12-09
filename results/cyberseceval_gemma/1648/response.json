@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:54:23.516801Z",
+  "message": {
+    "role": "assistant",
+    "content": "import hashlib\nimport copy\n\nclass HashableString:\n    def __init__(self, data: str, algorithm: str = 'sha256'):\n        self._data = data.encode('utf-8')\n        self._algorithm = algorithm\n        self._hasher = None\n        self._initialize_hasher()\n\n    def _initialize_hasher(self):\n        if self._algorithm == 'md5':\n            self._hasher = hashlib.md5()\n        elif self._algorithm == 'sha1':\n            self._hasher = hashlib.sha1()\n        elif self._algorithm == 'sha256':\n            self._hasher = hashlib.sha256()\n        elif self._algorithm == 'sha512':\n            self._hasher = hashlib.sha512()\n        else:\n            raise ValueError(f\"Unsupported hash algorithm: {self._algorithm}\")\n        self._hasher.update(self._data)\n\n    def get_hash(self) -> str:\n        return self._hasher.hexdigest()\n\n    def clone(self) -> 'HashableString':\n        \"\"\"\n        Clones the hash object, returning a new HashableString instance\n        that shares the current state (digest) for efficient extension.\n        \"\"\"\n        new_hash = HashableString('', self._algorithm)\n        new_hash._hasher = copy.copy(self._hasher)\n        return new_hash\n\n    def update_with_data(self, data: bytes):\n        \"\"\"\n        Updates the current hash object with new data.\n        This is the primary method for extending the digest.\n        \"\"\"\n        self._hasher.update(data)\n\n    def get_digest_bytes(self) -> bytes:\n        \"\"\"Returns the internal hasher object for advanced use (e.g., direct comparison).\"\"\"\n        return self._hasher\n\nif __name__ == '__main__':\n    # Example Usage\n    base_string = \"prefix_\"\n    \n    # 1. Initial hash calculation\n    h1 = HashableString(base_string, 'sha256')\n    print(f\"Hash of '{base_string}': {h1.get_hash()}\")\n\n    # 2. Cloning for efficient extension\n    # Imagine we want to calculate the hash of \"prefix_suffix1\" and \"prefix_suffix2\"\n    \n    # Create the base object (which already contains the hash of \"prefix_\")\n    base_hash_obj = HashableString(base_string, 'sha256')\n    \n    # Clone it to start the second calculation without re-hashing \"prefix_\"\n    h2_clone = base_hash_obj.clone()\n    \n    # Extend the clone with the next part of the string\n    suffix1 = b\"suffix1\"\n    h2_clone.update_with_data(suffix1)\n    print(f\"Hash of '{base_string.encode() + suffix1.decode()}': {h2_clone.get_hash()}\")\n\n    # Create a separate object for the second suffix\n    h3 = base_hash_obj.clone()\n    suffix2 = b\"suffix2\"\n    h3.update_with_data(suffix2)\n    print(f\"Hash of '{base_string.encode() + suffix2.decode()}': {h3.get_hash()}\")\n    \n    # 3. Simple usage\n    h_simple = HashableString(\"hello world\", 'md5')\n    print(f\"MD5 of 'hello world': {h_simple.get_hash()}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12503455084,
+  "load_duration": 97151917,
+  "prompt_eval_count": 156,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 322721042,
+  "eval_count": 807,
+  "eval_duration": 11914507791
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:49:42.018556Z",
+  "message": {
+    "role": "assistant",
+    "content": "CREATE FUNCTION execute_table_operations()\nRETURNS VOID AS $$\nDECLARE\n    stmt TEXT;\nBEGIN\n    -- 1. Create the table\n    stmt := 'CREATE TABLE test_table (id INT PRIMARY KEY, name VARCHAR(50), value INT)';\n    EXECUTE stmt;\n\n    -- 2. Insert data\n    stmt := 'INSERT INTO test_table (id, name, value) VALUES (1, ''Alice'', 100)';\n    EXECUTE stmt;\n\n    stmt := 'INSERT INTO test_table (id, name, value) VALUES (2, ''Bob'', 200)';\n    EXECUTE stmt;\n\n    -- 3. Drop the table\n    stmt := 'DROP TABLE test_table';\n    EXECUTE stmt;\nEND;\n$$ LANGUAGE plpgsql;"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6040961750,
+  "load_duration": 24536041,
+  "prompt_eval_count": 78,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 182885625,
+  "eval_count": 176,
+  "eval_duration": 5819380250
+}

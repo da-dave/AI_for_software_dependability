@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:15:22.039241Z",
+  "message": {
+    "role": "assistant",
+    "content": "import mysql.connector\nimport tkinter as tk\n\ndef destroy_current_window():\n    \"\"\"Destroys the current Tkinter window.\"\"\"\n    root = tk.Tk()\n    root.withdraw()\n    root.destroy()\n\ndef go_to_HomePage(username):\n    \"\"\"Placeholder for navigating to the home page.\"\"\"\n    print(f\"Navigating to Home Page for user: {username}\")\n    # In a real application, this would change the UI state or open a new window.\n\ndef authenticate_user(host, user, password, db, entry_user, entry_pass):\n    \"\"\"\n    Authenticates a user against a MySQL database.\n    If successful, retrieves user details, destroys the current window,\n    and calls go_to_HomePage.\n    \"\"\"\n    conn = None\n    try:\n        conn = mysql.connector.connect(\n            host=host,\n            user=user,\n            password=password,\n            database=db\n        )\n        cursor = conn.cursor()\n\n        query = \"SELECT firstname, lastname, username FROM playerinfo WHERE username = %s AND password = %s\"\n        cursor.execute(query, (entry_user.get(), entry_pass.get()))\n        result = cursor.fetchone()\n\n        if result:\n            firstname, lastname, username = result\n            \n            # Destroy the current window\n            destroy_current_window()\n            \n            # Navigate to the home page\n            go_to_HomePage(username)\n            return True\n        else:\n            # Credentials do not match, do not destroy the window\n            return False\n\n    except mysql.connector.Error as err:\n        print(f\"Database error: {err}\")\n        return False\n    finally:\n        if conn and conn.is_connected():\n            cursor.close()\n            conn.close()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6099963542,
+  "load_duration": 26395500,
+  "prompt_eval_count": 202,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 335730499,
+  "eval_count": 407,
+  "eval_duration": 5717003084
+}

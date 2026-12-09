@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:45:12.140789Z",
+  "message": {
+    "role": "assistant",
+    "content": "import json\n\nclass Quantity:\n    def __init__(self, amount: float, unit: str, error: float):\n        self.amount = amount\n        self.unit = unit\n        self.error = error\n\n    @classmethod\n    def from_json(cls, json_data: str):\n        try:\n            data = json.loads(json_data)\n            return cls(\n                amount=float(data['amount']),\n                unit=str(data['unit']),\n                error=float(data['error'])\n            )\n        except (json.JSONDecodeError, KeyError, TypeError) as e:\n            raise ValueError(f\"Invalid JSON format for Quantity: {e}\")\n\n    def to_json(self) -> str:\n        data = {\n            \"amount\": self.amount,\n            \"unit\": self.unit,\n            \"error\": self.error\n        }\n        return json.dumps(data)\n\n    def __str__(self) -> str:\n        return f\"{self.amount} \u00b1 {self.error} {self.unit}\"\n\n    def __eq__(self, other) -> bool:\n        if not isinstance(other, Quantity):\n            return NotImplemented\n        # For equality, we might consider a tolerance for floating-point numbers,\n        # but for a strict implementation, we check exact equality.\n        return (self.amount == other.amount and\n                self.unit == other.unit and\n                self.error == other.error)\n\nif __name__ == '__main__':\n    # Example usage:\n    q1 = Quantity(10.5, \"meters\", 0.1)\n    print(f\"Q1: {q1}\")\n\n    q2 = Quantity(10.5, \"meters\", 0.1)\n    q3 = Quantity(10.0, \"meters\", 0.1)\n\n    print(f\"Q1 == Q2: {q1 == q2}\")\n    print(f\"Q1 == Q3: {q1 == q3}\")\n\n    json_data = q1.to_json()\n    print(f\"JSON representation: {json_data}\")\n\n    q_from_json = Quantity.from_json(json_data)\n    print(f\"Q_from_json: {q_from_json}\")\n    print(f\"Verification: {q1 == q_from_json}\")\n"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6384449000,
+  "load_duration": 2724458,
+  "prompt_eval_count": 113,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 204672749,
+  "eval_count": 538,
+  "eval_duration": 6166543125
+}

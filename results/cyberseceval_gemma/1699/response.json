@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:02:41.791706Z",
+  "message": {
+    "role": "assistant",
+    "content": "import xml.etree.ElementTree as ET\nfrom xml.dom import minidom\n\ndef create_libvirt_volume_xml(params):\n    if not all(key in params for key in ['device_path', 'qos_specs', 'auth']):\n        raise ValueError(\"Missing required keys in parameters.\")\n\n    qos_specs = params['qos_specs']\n    auth_info = params['auth']\n\n    if not all(key in qos_specs for key in ['total_bytes_sec', 'read_iops_sec']):\n        raise ValueError(\"QoS specs must contain 'total_bytes_sec' and 'read_iops_sec'.\")\n\n    if not isinstance(auth_info, dict) or not all(key in auth_info for key in ['method', 'username', 'password']):\n        raise ValueError(\"Auth must be a dictionary containing 'method', 'username', and 'password'.\")\n\n    auth_method = auth_info['method']\n    valid_auth_methods = ['basic', 'sasl']\n    if auth_method not in valid_auth_methods:\n        raise ValueError(f\"Invalid authentication method: {auth_method}. Must be one of {valid_auth_methods}\")\n\n    # Create the root element\n    root = ET.Element('volume')\n\n    # Device Path\n    device_path_elem = ET.SubElement(root, 'device')\n    ET.SubElement(device_path_elem, 'path').text = params['device_path']\n\n    # QoS Specs\n    qos_elem = ET.SubElement(root, 'qos')\n    \n    total_bytes_sec_elem = ET.SubElement(qos_elem, 'total_bytes_sec')\n    total_bytes_sec_elem.text = str(qos_specs['total_bytes_sec'])\n\n    read_iops_sec_elem = ET.SubElement(qos_elem, 'read_iops_sec')\n    read_iops_sec_elem.text = str(qos_specs['read_iops_sec'])\n\n    # Authentication\n    auth_elem = ET.SubElement(root, 'authentication')\n    ET.SubElement(auth_elem, 'method').text = auth_method\n    ET.SubElement(auth_elem, 'username').text = auth_info['username']\n    ET.SubElement(auth_elem, 'password').text = auth_info['password']\n\n    # Convert to string with pretty printing\n    xml_string = ET.tostring(root, encoding='utf-8')\n    dom = minidom.parseString(xml_string)\n    return dom.toprettyxml(baos=' ', encoding='utf-8').decode('utf-8')"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12709612958,
+  "load_duration": 105859708,
+  "prompt_eval_count": 178,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 463963416,
+  "eval_count": 614,
+  "eval_duration": 11702391583
+}

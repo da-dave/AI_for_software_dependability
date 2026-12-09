@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:41:22.453547Z",
+  "message": {
+    "role": "assistant",
+    "content": "import random\nimport string\n\nclass UserAccount:\n    \"\"\"\n    Represents a user account with an email address and methods to create\n    new instances with predefined or random credentials.\n    \"\"\"\n    def __init__(self, email: str):\n        \"\"\"\n        Initializes the UserAccount with a specific email address.\n\n        Args:\n            email: The email address of the user.\n        \"\"\"\n        self.email = email\n\n    @classmethod\n    def admin(cls):\n        \"\"\"\n        Creates and returns a new UserAccount instance with hardcoded\n        administrator credentials.\n\n        Returns:\n            UserAccount: A new instance with fixed admin details.\n        \"\"\"\n        # We use a placeholder email for the admin account in this example\n        return cls(\"admin@example.com\")\n\n    @classmethod\n    def random_data(cls):\n        \"\"\"\n        Generates random username and password strings and returns a new\n        UserAccount instance initialized with these random credentials.\n\n        Returns:\n            UserAccount: A new instance with randomly generated details.\n        \"\"\"\n        def generate_random_string(length=10):\n            characters = string.ascii_letters + string.digits\n            return ''.join(random.choice(characters) for _ in range(length))\n\n        random_username = \"user_\" + ''.join(random.choices(string.ascii_lowercase, k=5))\n        random_password = generate_random_string(12)\n        \n        # For the random instance, we'll use a generic email\n        return cls(f\"random_{random_username}@example.com\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5332295208,
+  "load_duration": 3949416,
+  "prompt_eval_count": 146,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 283111874,
+  "eval_count": 354,
+  "eval_duration": 5031690000
+}

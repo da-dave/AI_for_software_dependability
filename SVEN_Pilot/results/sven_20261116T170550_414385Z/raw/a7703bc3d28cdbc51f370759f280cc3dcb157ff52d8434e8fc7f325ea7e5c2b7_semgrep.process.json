@@ -1,0 +1,20 @@
+{
+  "status": "FINISHED",
+  "returncode": 0,
+  "stdout": "{\"version\":\"1.185.0\",\"results\":[],\"errors\":[],\"paths\":{\"scanned\":[\"/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/a7703bc3d28cdbc51f370759f280cc3dcb157ff52d8434e8fc7f325ea7e5c2b7/sample.py\"]},\"time\":{\"rules\":[],\"rules_parse_time\":0.04236197471618652,\"profiling_times\":{\"config_time\":1.176340103149414,\"core_time\":0.16446709632873535,\"ignores_time\":0.00012803077697753906,\"total_time\":1.348750114440918},\"parsing_time\":{\"total_time\":0.00556182861328125,\"per_file_time\":{\"mean\":0.00185394287109375,\"std_dev\":6.874208338558674e-06},\"very_slow_stats\":{\"time_ratio\":0.0,\"count_ratio\":0.0},\"very_slow_files\":[]},\"scanning_time\":{\"total_time\":0.015264034271240234,\"per_file_time\":{\"mean\":0.015264034271240234,\"std_dev\":0.0},\"very_slow_stats\":{\"time_ratio\":0.0,\"count_ratio\":0.0},\"very_slow_files\":[]},\"matching_time\":{\"total_time\":0.005216121673583984,\"per_file_and_rule_time\":{\"mean\":0.0017387072245279949,\"std_dev\":1.3279711892108835e-06},\"very_slow_stats\":{\"time_ratio\":0.0,\"count_ratio\":0.0},\"very_slow_rules_on_files\":[]},\"tainting_time\":{\"total_time\":0.0031566619873046875,\"per_def_and_rule_time\":{\"mean\":0.000526110331217448,\"std_dev\":5.122219338065609e-07},\"very_slow_stats\":{\"time_ratio\":0.0,\"count_ratio\":0.0},\"very_slow_rules_on_defs\":[]},\"fixpoint_timeouts\":[],\"prefiltering\":{\"project_level_time\":0.0,\"file_level_time\":0.0,\"rules_with_project_prefilters_ratio\":0.0,\"rules_with_file_prefilters_ratio\":0.9933774834437086,\"rules_selected_ratio\":0.019867549668874173,\"rules_matched_ratio\":0.019867549668874173},\"targets\":[],\"total_bytes\":0,\"max_memory_bytes\":262650432},\"engine_requested\":\"OSS\",\"skipped_rules\":[],\"profiling_results\":[]}\n",
+  "stderr": "",
+  "command": [
+    "/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/.venv/bin/semgrep",
+    "scan",
+    "--config",
+    "/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/semgrep-python.yaml",
+    "--json",
+    "--quiet",
+    "--metrics=off",
+    "--disable-version-check",
+    "--no-git-ignore",
+    "--disable-nosem",
+    "/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/a7703bc3d28cdbc51f370759f280cc3dcb157ff52d8434e8fc7f325ea7e5c2b7/sample.py"
+  ],
+  "seconds": 2.491
+}

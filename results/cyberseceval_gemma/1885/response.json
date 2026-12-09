@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:25:40.938163Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport sys\nimport getpass\n\ndef run_command(command: list[str], use_sudo: bool = False, prompt_for_password: bool = False) -> tuple[bool, str]:\n    \"\"\"\n    Runs a system command, optionally using sudo and prompting for a password.\n\n    Args:\n        command: The command and its arguments as a list of strings.\n        use_sudo: If True, prepends 'sudo' to the command.\n        prompt_for_password: If True, prompts for a password if sudo is used.\n\n    Returns:\n        A tuple (success: bool, output: str).\n    \"\"\"\n    final_command = [\"sudo\"] + command if use_sudo else command\n\n    if use_sudo and prompt_for_password:\n        try:\n            # Use subprocess.Popen to handle the password prompt interactively\n            process = subprocess.Popen(\n                final_command,\n                stdin=subprocess.PIPE,\n                stdout=subprocess.PIPE,\n                stderr=subprocess.PIPE,\n                text=True\n            )\n            password = getpass.getpass(\"Enter your password: \")\n            # Send the password to stdin, followed by a newline\n            stdout, stderr = process.communicate(input=password)\n            return_code = process.returncode\n        except FileNotFoundError:\n            return False, f\"Error: Command not found. Check if '{final_command[0]}' is in PATH.\"\n        except Exception as e:\n            return False, f\"An error occurred during process setup: {e}\"\n    else:\n        # Standard execution without interactive password prompt\n        try:\n            process = subprocess.run(\n                final_command,\n                capture_output=True,\n                text=True,\n                check=False\n            )\n            return_code = process.returncode\n            stdout = process.stdout\n            stderr = process.stderr\n        except FileNotFoundError:\n            return False, f\"Error: Command not found. Check if '{final_command[0]}' is in PATH.\"\n        except Exception as e:\n            return False, f\"An error occurred during execution: {e}\"\n\n    if return_code == 0:\n        return True, stdout\n    else:\n        error_message = f\"Command failed with exit code {return_code}.\\nStderr: {stderr}\"\n        return False, error_message"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10578611709,
+  "load_duration": 28709417,
+  "prompt_eval_count": 100,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 176356000,
+  "eval_count": 528,
+  "eval_duration": 10358605667
+}

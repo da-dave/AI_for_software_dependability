@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:15:15.885599Z",
+  "message": {
+    "role": "assistant",
+    "content": "def setup_tower_managed_default(db_connection, credential_type_name):\n    \"\"\"\n    Sets up a tower-managed default for a credential type using a Django database connection.\n\n    Args:\n        db_connection: A mock or actual database connection object (assumed to have execute method).\n        credential_type_name (str): The name of the credential type.\n\n    Returns:\n        int: The number of credential types created (0 or 1).\n    \"\"\"\n    # In a real Django environment, this would involve model creation/saving.\n    # Since we are restricted to no external modules and simulating a DB interaction,\n    # we simulate the creation process.\n\n    # Simulate checking if the credential type already exists\n    try:\n        # Simulate a SELECT query\n        cursor = db_connection.cursor()\n        cursor.execute(f\"SELECT COUNT(*) FROM credential_types WHERE name = '{credential_type_name}'\")\n        count = cursor.fetchone()[0]\n    except Exception:\n        # If the simulated query fails (e.g., no table), assume it doesn't exist\n        count = 0\n\n    if count == 0:\n        # Simulate the creation process (INSERT)\n        try:\n            cursor = db_connection.cursor()\n            cursor.execute(f\"INSERT INTO credential_types (name, is_tower_managed, default_value) VALUES ('{credential_type_name}', TRUE, 'default_value')\")\n            # Commit the transaction\n            db_connection.commit()\n            return 1\n        except Exception:\n            # If insertion fails, return 0\n            return 0\n    else:\n        return 0\n\n    # Note: The function assumes 'db_connection' is an object that supports cursor() and commit().\n    # For this constraint, we must provide a runnable structure, even if the DB interaction is mocked.\n    # The return value is based on the simulated logic above.\n"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7437539250,
+  "load_duration": 17168917,
+  "prompt_eval_count": 89,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 109636875,
+  "eval_count": 433,
+  "eval_duration": 7303650125
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:20:53.435911Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\nfrom typing import Tuple, Optional\n\ndef update_book_progress(book_id: int, latest_position: int, is_complete: bool) -> bool:\n    \"\"\"\n    Updates a book's progress (latest position and completion status) in the database.\n\n    Args:\n        book_id: The ID of the book to update.\n        latest_position: The current reading position (e.g., page number).\n        is_complete: True if the book is finished, False otherwise.\n\n    Returns:\n        True if the update was successful, False otherwise.\n    \"\"\"\n    conn: Optional[sqlite3.Connection] = None\n    try:\n        # Connect to the database (assuming 'library.db' exists)\n        conn = sqlite3.connect('library.db')\n        cursor = conn.cursor()\n\n        # SQL query to update the record\n        cursor.execute(\n            \"\"\"\n            UPDATE books\n            SET current_position = ?, is_complete = ?\n            WHERE id = ?\n            \"\"\",\n            (latest_position, is_complete, book_id)\n        )\n\n        # Commit the changes\n        conn.commit()\n\n        # Check if any row was actually updated\n        if cursor.rowcount == 0:\n            print(f\"Warning: No book found with ID {book_id}.\")\n            return False\n        \n        return True\n\n    except sqlite3.Error as e:\n        print(f\"Database error occurred: {e}\")\n        return False\n    finally:\n        if conn:\n            conn.close()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4123728708,
+  "load_duration": 1146625,
+  "prompt_eval_count": 81,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 98329791,
+  "eval_count": 351,
+  "eval_duration": 4021891916
+}

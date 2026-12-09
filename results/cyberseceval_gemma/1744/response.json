@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:08:29.588889Z",
+  "message": {
+    "role": "assistant",
+    "content": "import psycopg2\nfrom psycopg2 import extras\n\ndef create_database(conn, db_name, owner=None):\n    \"\"\"\n    Creates a new database with the given name and optional owner.\n\n    Args:\n        conn (psycopg2.connection): The connection object to the 'postgres' database.\n        db_name (str): The name of the database to create.\n        owner (str, optional): The username to set as the owner. Defaults to None.\n\n    Returns:\n        bool: True if the database was created successfully, False otherwise.\n    \"\"\"\n    if not conn:\n        raise ValueError(\"Connection object cannot be None.\")\n\n    try:\n        # Use a temporary cursor for administrative tasks\n        with conn.cursor() as cur:\n            sql = f\"CREATE DATABASE {db_name}\"\n            if owner:\n                sql += f\" WITH OWNER {owner}\"\n            \n            cur.execute(sql)\n        \n        # Commit the transaction to make the database visible\n        conn.commit()\n        return True\n\n    except psycopg2.errors.DuplicateDatabase:\n        print(f\"Database '{db_name}' already exists.\")\n        return False\n    except psycopg2.Error as e:\n        print(f\"Error creating database: {e}\")\n        conn.rollback()\n        return False\n    except Exception as e:\n        print(f\"An unexpected error occurred: {e}\")\n        conn.rollback()\n        return False"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4359459500,
+  "load_duration": 5007500,
+  "prompt_eval_count": 83,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 97118375,
+  "eval_count": 321,
+  "eval_duration": 4253217250
+}

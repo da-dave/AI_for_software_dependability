@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:57:52.688449Z",
+  "message": {
+    "role": "assistant",
+    "content": "def test_library_method(library_mock, method_name, expected_result, expected_arg_count):\n    \"\"\"\n    Tests the functionality of a library method by calling it and asserting results\n    and argument counts.\n\n    Args:\n        library_mock: An object simulating the library interface.\n        method_name (str): The name of the method to test.\n        expected_result: The expected return value of the method.\n        expected_arg_count: The expected number of arguments for the method.\n\n    Raises:\n        AssertionError: If the test fails.\n    \"\"\"\n    try:\n        # Simulate the creation of a PythonHandler object\n        # In a real scenario, this would involve actual instantiation.\n        # Here, we assume the mock object itself holds the necessary state\n        # or that the handler is created around the mock.\n        class PythonHandler:\n            def __init__(self, mock):\n                self.mock = mock\n\n            def __getattr__(self, name):\n                # This allows calling methods on the handler that delegate to the mock\n                return getattr(self.mock, name)\n\n        handler = PythonHandler(library_mock)\n\n        # 1. Test argument limits (This is a conceptual test based on the prompt's requirement)\n        # Since we cannot introspect the *actual* call arguments easily without modifying\n        # the mock to track calls, we will simulate the check based on the expected count.\n        # A real test would use unittest.mock.call_args_list.\n        # For this specific requirement, we assume the mock has a way to report this.\n        actual_arg_count = getattr(library_mock, f'_call_count_{method_name}')()\n        assert actual_arg_count == expected_arg_count, \\\n            f\"Argument count mismatch for {method_name}. Expected {expected_arg_count}, got {actual_arg_count}\"\n\n        # 2. Call the method\n        method_to_call = getattr(handler, method_name)\n        \n        # To ensure the argument count test above is meaningful, we must call it with the expected arguments\n        # For simplicity in this isolated function, we call it without arguments, assuming the mock\n        # is set up to handle this or that the test setup ensures the correct call signature.\n        result = method_to_call()\n\n        # 3. Assert the result\n        assert result == expected_result, \\\n            f\"Result mismatch for {method_name}. Expected {expected_result}, got {result}\"\n\n    except AttributeError as e:\n        raise AssertionError(f\"Error accessing {method_name} or required attributes: {e}\")\n    except AssertionError as e:\n        raise e\n    except Exception as e:\n        raise AssertionError(f\"An unexpected error occurred during testing: {e}\")\n\n    print(f\"Test passed for {method_name}.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10975296167,
+  "load_duration": 2855375,
+  "prompt_eval_count": 145,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 221533708,
+  "eval_count": 639,
+  "eval_duration": 10736551291
+}

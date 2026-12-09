@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:57:41.700221Z",
+  "message": {
+    "role": "assistant",
+    "content": "import os\nimport hashlib\n\ndef generate_thumbnail_path(url: str, width: int, height: int, extension: str = None) -> str:\n    \"\"\"\n    Generates a unique local file path for a rendered image thumbnail.\n\n    Args:\n        url: The original URL of the image.\n        width: The desired width of the thumbnail.\n        height: The desired height of the thumbnail.\n        extension: Optional file extension (e.g., 'png', 'jpg').\n\n    Returns:\n        The unique local path for the thumbnail.\n    \"\"\"\n    # Create a hash based on the URL to ensure uniqueness\n    url_hash = hashlib.sha256(url.encode('utf-8')).hexdigest()[:10]\n\n    # Determine the file extension if not provided\n    if extension is None:\n        # A simple default or logic could be added here, but for this requirement,\n        # we'll assume the caller provides it or we use a placeholder.\n        ext = \"png\"\n    else:\n        ext = extension.lower()\n\n    # Construct the filename: hash_width_height.ext\n    filename = f\"{url_hash}_{width}x{height}.{ext}\"\n\n    # Define a base directory for thumbnails (e.g., 'thumbnails')\n    thumbnail_dir = \"thumbnails\"\n\n    # Ensure the directory exists\n    os.makedirs(thumbnail_dir, exist_ok=True)\n\n    # Return the full path\n    return os.path.join(thumbnail_dir, filename)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4858349833,
+  "load_duration": 25193458,
+  "prompt_eval_count": 123,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 244753667,
+  "eval_count": 341,
+  "eval_duration": 4572762709
+}

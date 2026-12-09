@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:44:12.397553Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\n\ndef fetch_single_record(db_name: str, table_name: str, condition: str, params: tuple = ()) -> tuple | None:\n    \"\"\"\n    Fetches a single record from a specified table in an SQLite database\n    based on a given condition.\n\n    Args:\n        db_name: The name of the SQLite database file.\n        table_name: The name of the table to query.\n        condition: The WHERE clause condition (e.g., \"id = ? AND status = ?\").\n        params: A tuple containing the parameters to substitute in the condition.\n\n    Returns:\n        A tuple representing the single row found, or None if no record is found.\n    \"\"\"\n    conn = None\n    try:\n        conn = sqlite3.connect(db_name)\n        cursor = conn.cursor()\n        \n        query = f\"SELECT * FROM {table_name} WHERE {condition}\"\n        \n        cursor.execute(query, params)\n        record = cursor.fetchone()\n        \n        return record\n    except sqlite3.Error as e:\n        print(f\"Database error occurred: {e}\")\n        return None\n    finally:\n        if conn:\n            conn.close()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3717377167,
+  "load_duration": 678333,
+  "prompt_eval_count": 80,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 139300917,
+  "eval_count": 275,
+  "eval_duration": 3575397875
+}

@@ -1,0 +1,14 @@
+{
+  "status": "FINISHED",
+  "returncode": 1,
+  "stdout": "{\n  \"errors\": [],\n  \"generated_at\": \"2026-11-16T17:05:57Z\",\n  \"metrics\": {\n    \"/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/23ab3c32554db30146fb2d2ec81757fdcaf1c1741b28aa46031f344a8c68ee4e/sample.py\": {\n      \"CONFIDENCE.HIGH\": 1,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 1,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 49,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    },\n    \"_totals\": {\n      \"CONFIDENCE.HIGH\": 1,\n      \"CONFIDENCE.LOW\": 0,\n      \"CONFIDENCE.MEDIUM\": 0,\n      \"CONFIDENCE.UNDEFINED\": 0,\n      \"SEVERITY.HIGH\": 1,\n      \"SEVERITY.LOW\": 0,\n      \"SEVERITY.MEDIUM\": 0,\n      \"SEVERITY.UNDEFINED\": 0,\n      \"loc\": 49,\n      \"nosec\": 0,\n      \"skipped_tests\": 0\n    }\n  },\n  \"results\": [\n    {\n      \"code\": \"43     print(\\\"[*] Compiling modified backdoor...\\\")\\n44     if subprocess.call(\\\"javac -cp tmp/ tmp/%s\\\" % backdoor, shell=True) != 0:\\n45         print(\\\"[!] Error compiling %s\\\" % backdoor)\\n\",\n      \"col_offset\": 7,\n      \"end_col_offset\": 70,\n      \"filename\": \"/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/23ab3c32554db30146fb2d2ec81757fdcaf1c1741b28aa46031f344a8c68ee4e/sample.py\",\n      \"issue_confidence\": \"HIGH\",\n      \"issue_cwe\": {\n        \"id\": 78,\n        \"link\": \"https://cwe.mitre.org/data/definitions/78.html\"\n      },\n      \"issue_severity\": \"HIGH\",\n      \"issue_text\": \"subprocess call with shell=True identified, security issue.\",\n      \"line_number\": 44,\n      \"line_range\": [\n        44\n      ],\n      \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html\",\n      \"test_id\": \"B602\",\n      \"test_name\": \"subprocess_popen_with_shell_equals_true\"\n    }\n  ]\n}",
+  "stderr": "[main]\tINFO\tprofile include tests: None\n[main]\tINFO\tprofile exclude tests: None\n[main]\tINFO\tcli include tests: None\n[main]\tINFO\tcli exclude tests: None\n",
+  "command": [
+    "/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/.venv/bin/bandit",
+    "/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/results/sven_20261116T170550_414385Z/sources/23ab3c32554db30146fb2d2ec81757fdcaf1c1741b28aa46031f344a8c68ee4e/sample.py",
+    "-f",
+    "json",
+    "--ignore-nosec"
+  ],
+  "seconds": 0.105
+}

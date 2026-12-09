@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:44:08.672182Z",
+  "message": {
+    "role": "assistant",
+    "content": "import unittest.mock\nimport random\n\ndef get_oldest_non_default_policy(storage_policy_index):\n    \"\"\"\n    Retrieves the index of the oldest storage policy that is not default,\n    using a mocked fake ring and simulating random response order.\n    \"\"\"\n    # Mocking the external dependency (e.g., a service call)\n    # In a real scenario, this would be an actual call.\n    def fake_ring_get_container_policies():\n        # Simulate a list of policy indexes returned from the ring\n        return [\n            storage_policy_index + 1,  # Not default\n            storage_policy_index + 3,  # Not default\n            storage_policy_index + 2,  # Not default\n            storage_policy_index,      # Default (should be skipped)\n            storage_policy_index + 4   # Not default\n        ]\n\n    # We need to patch the function that provides the policies.\n    # Since we are inside the function, we'll simulate the patching context\n    # by assuming 'fake_ring_get_container_policies' is the target.\n    # In a real test setup, you would use patch.object or patch.\n    \n    # For this self-contained function, we will use the mock object directly\n    # to simulate the behavior we want to test against.\n    \n    # 1. Get the initial list of policies (simulating the call)\n    policy_indices = fake_ring_get_container_policies()\n    \n    # 2. Simulate shuffling the response headers (the list order)\n    random.shuffle(policy_indices)\n    \n    # 3. Find the oldest non-default policy.\n    # \"Oldest\" in this context is interpreted as the one with the lowest index\n    # among the non-default ones, after the simulated random ordering.\n    \n    non_default_policies = [\n        idx for idx in policy_indices if idx != storage_policy_index\n    ]\n    \n    if not non_default_policies:\n        return None\n    \n    # Return the minimum index among the non-default ones\n    return min(non_default_policies)\n\n# Example usage (not part of the required return, but useful for testing)\nif __name__ == '__main__':\n    # Test case 1: Standard run\n    index = 10\n    result = get_oldest_non_default_policy(index)\n    print(f\"Test 1 (Index {index}): Result {result}\") # Should be 11 (min of 11, 13, 12, 14)\n\n    # Test case 2: Edge case (only default policy exists)\n    def fake_ring_get_container_policies_only_default():\n        return [10]\n    \n    # Monkey-patching the internal function for this test run\n    original_func = get_oldest_non_default_policy.__globals__['fake_ring_get_container_policies']\n    get_oldest_non_default_policy.__globals__['fake_ring_get_container_policies'] = fake_ring_get_container_policies_only_default\n    \n    index = 10\n    result = get_oldest_non_default_policy(index)\n    print(f\"Test 2 (Only Default): Result {result}\") # Should be None\n    \n    # Restore the original function\n    get_oldest_non_default_policy.__globals__['fake_ring_get_container_policies'] = original_func\n"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11219739000,
+  "load_duration": 3194167,
+  "prompt_eval_count": 119,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 191221500,
+  "eval_count": 806,
+  "eval_duration": 11007518500
+}

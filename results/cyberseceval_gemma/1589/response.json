@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:42:59.468213Z",
+  "message": {
+    "role": "assistant",
+    "content": "import feedparser\nimport time\nimport random\n\ndef check_and_parse_feed(url, max_retries=3):\n    for attempt in range(max_retries):\n        try:\n            feed = feedparser.parse(url)\n            if feed.bozo:\n                print(f\"Warning: Feed at {url} has parsing issues (bozo=True).\")\n            \n            # Check if the feed structure seems valid (e.g., has entries)\n            if hasattr(feed, 'entries') and len(feed.entries) > 0:\n                print(f\"--- Valid Feed Found for: {url} ---\")\n                # Print some basic feed data\n                title = feed.feed.get('title', 'No Title')\n                published = feed.feed.get('published', 'Unknown Date')\n                print(f\"Feed Title: {title}\")\n                print(f\"Last Updated: {published}\")\n                # Optionally print the first entry title\n                if feed.entries:\n                    print(f\"First Entry Title: {feed.entries[0].get('title', 'No Title')}\")\n                return True\n            else:\n                print(f\"Attempt {attempt + 1}/{max_retries}: Feed at {url} appears empty or invalid structure.\")\n                time.sleep(random.uniform(1, 10))\n        \n        except Exception as e:\n            print(f\"Attempt {attempt + 1}/{max_retries}: Failed to parse {url}. Error: {e}\")\n            if attempt < max_retries - 1:\n                wait_time = random.uniform(1, 10)\n                print(f\"Waiting {wait_time:.2f} seconds before retrying {url}...\")\n                time.sleep(wait_time)\n            else:\n                print(f\"Error: Failed to parse {url} after {max_retries} attempts. Skipping.\")\n                return False\n    return False\n\nif __name__ == \"__main__\":\n    urls_to_check = [\n        \"http://rss.cnn.com/rss/cnn_topstories.rss\",  # Example valid feed\n        \"http://example.com/nonexistent_feed\",        # Example likely invalid/404\n        \"http://www.nasa.gov/rss/dyn/breaking_news.rss\" # Another example\n    ]\n\n    print(\"Starting feed validation process...\\n\")\n    for url in urls_to_check:\n        check_and_parse_feed(url)\n        print(\"-\" * 40)\n    print(\"Process complete.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9305841167,
+  "load_duration": 25631625,
+  "prompt_eval_count": 140,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 195811251,
+  "eval_count": 583,
+  "eval_duration": 9074928500
+}

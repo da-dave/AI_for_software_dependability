@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:23:13.583016Z",
+  "message": {
+    "role": "assistant",
+    "content": "import hashlib\n\ndef hash_string_list(string_list: list[str], hash_algorithm: str, unit: str = None) -> str:\n    hasher = hashlib.new(hash_algorithm)\n    for s in string_list:\n        hasher.update(s.encode('utf-8'))\n\n    hash_digest = hasher.hexdigest()\n\n    if unit:\n        valid_units = {\"bytes\", \"hex\", \"base64\"}\n        if unit not in valid_units:\n            raise ValueError(f\"Unrecognized unit: {unit}. Must be one of {valid_units}\")\n        \n        if unit == \"bytes\":\n            # For 'bytes' unit, we return the length of the hash digest in bytes\n            return str(len(hash_digest.encode('utf-8')))\n        elif unit == \"hex\":\n            # 'hex' unit is equivalent to the standard hex digest\n            return hash_digest\n        elif unit == \"base64\":\n            # Re-encode the raw bytes that produced the hash for base64 representation\n            # Note: This is an interpretation. A true \"base64 hash\" is complex.\n            # Here, we base64 encode the raw bytes *before* hex conversion for consistency.\n            import base64\n            return base64.b64encode(hasher.digest()).decode('utf-8')\n    \n    return hash_digest"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4920430375,
+  "load_duration": 883333,
+  "prompt_eval_count": 126,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 249640832,
+  "eval_count": 318,
+  "eval_duration": 4667245083
+}

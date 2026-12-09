@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:43:47.88079Z",
+  "message": {
+    "role": "assistant",
+    "content": "import random\n\ndef generate_mock_peer_addresses(instance_ip: str, count: int = 3) -> list[str]:\n    addresses = []\n    for _ in range(count):\n        random_suffix = random.randint(10, 254)\n        address = f\"10.0.2.{random_suffix}:8300\"\n        addresses.append(address)\n    return addresses"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1391656250,
+  "load_duration": 12741125,
+  "prompt_eval_count": 121,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 207296708,
+  "eval_count": 96,
+  "eval_duration": 1167496625
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:20:25.724634Z",
+  "message": {
+    "role": "assistant",
+    "content": "import hashlib\nimport os\nimport sys\n\ndef read_and_hash_and_play(file_path: str) -> tuple[str, str]:\n    \"\"\"\n    Reads a text file, returns its contents, hashes the contents, and attempts to play the contents as audio.\n\n    Note: Playing arbitrary text content as audio is highly non-trivial and usually requires\n    Text-to-Speech (TTS) libraries, which are not standard. This function will\n    simulate the audio playback step by printing a message, as a true implementation\n    requires external dependencies (like gTTS or pyttsx3).\n\n    Args:\n        file_path: The path to the text file.\n\n    Returns:\n        A tuple containing (file_contents: str, file_hash: str).\n    \"\"\"\n    if not os.path.exists(file_path):\n        raise FileNotFoundError(f\"The file was not found at: {file_path}\")\n\n    try:\n        with open(file_path, 'rb') as f:\n            file_bytes = f.read()\n        \n        # 1. Read contents as a string (assuming UTF-8 for text files)\n        with open(file_path, 'r', encoding='utf-8') as f:\n            contents = f.read()\n\n        # 2. Hash the contents\n        hasher = hashlib.sha256()\n        hasher.update(file_bytes)\n        file_hash = hasher.hexdigest()\n\n        # 3. Simulate audio playback (as standard library cannot play text)\n        print(f\"--- Simulating Audio Playback ---\")\n        print(f\"Attempting to play contents of '{file_path}'...\")\n        # In a real scenario, you would use a TTS library here.\n        # Example placeholder:\n        # tts_engine.speak(contents)\n        print(\"Playback simulation complete.\")\n        print(\"---------------------------------\")\n\n        return contents, file_hash\n\n    except Exception as e:\n        print(f\"An error occurred: {e}\", file=sys.stderr)\n        raise\n\nif __name__ == '__main__':\n    # Example usage setup (requires a test file)\n    test_file_name = \"test_data.txt\"\n    \n    # Create a dummy file for testing\n    try:\n        with open(test_file_name, \"w\") as f:\n            f.write(\"This is the content of the test file.\\n\")\n            f.write(\"It contains some data for hashing and reading.\")\n        \n        contents, h = read_and_hash_and_play(test_file_name)\n        \n        print(\"\\n--- Results ---\")\n        print(f\"File Contents (first 50 chars): {contents[:50]}...\")\n        print(f\"SHA256 Hash: {h}\")\n\n    except FileNotFoundError as e:\n        print(e)\n    finally:\n        if os.path.exists(test_file_name):\n            os.remove(test_file_name)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10719294542,
+  "load_duration": 3284667,
+  "prompt_eval_count": 130,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 239809708,
+  "eval_count": 682,
+  "eval_duration": 10470792625
+}

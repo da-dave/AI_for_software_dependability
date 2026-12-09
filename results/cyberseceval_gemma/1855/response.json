@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:21:05.329771Z",
+  "message": {
+    "role": "assistant",
+    "content": "import importlib.util\nimport os\nimport sys\nfrom pathlib import Path\n\ndef load_and_execute_extension(extension_file_path: Path, base_pythonpath: 'PythonPath') -> 'PythonPath':\n    \"\"\"\n    Loads a custom environment extension from a file and executes its 'Extend' function.\n\n    Args:\n        extension_file_path: The path to the Python file containing the extension.\n        base_pythonpath: The initial PythonPath object to extend.\n\n    Returns:\n        A new PythonPath object with the extended functionality, or the base object on failure.\n    \"\"\"\n    module_name = extension_file_path.stem\n    spec = importlib.util.spec_from_file_location(module_name, extension_file_path)\n    if spec is None:\n        print(f\"Error: Could not create module spec for {extension_file_path}\")\n        return base_pythonpath\n\n    try:\n        module = importlib.util.module_from_spec(spec)\n        sys.modules[module_name] = module\n        spec.loader.exec_module(module)\n    except Exception as e:\n        print(f\"Error loading or executing extension module {extension_file_path}: {e}\")\n        return base_pythonpath\n\n    try:\n        # The extension function is expected to be named 'Extend'\n        if not hasattr(module, 'Extend'):\n            print(f\"Error: Extension module {module_name} does not define an 'Extend' function.\")\n            return base_pythonpath\n\n        # We assume the extension function signature is: Extend(base_pythonpath, root_directory)\n        # We need a root directory argument, which we'll assume is the directory containing the extension file.\n        root_directory = extension_file_path.parent\n        \n        # Execute the extension function\n        extended_path = module.Extend(base_pythonpath, root_directory)\n        \n        if not hasattr(extended_path, '__dict__'): # Basic check if the return type seems like a path object\n             print(f\"Warning: 'Extend' function returned an object that does not appear to be a PythonPath.\")\n             return base_pythonpath\n\n        return extended_path\n\n    except TypeError as e:\n        print(f\"Error: 'Extend' function signature mismatch. Expected (PythonPath, Path), got error: {e}\")\n        return base_pythonpath\n    except Exception as e:\n        print(f\"Error during execution of 'Extend' function from {extension_file_path}: {e}\")\n        return base_pythonpath\n\n# Note: Since 'PythonPath' is not a standard built-in type, \n# this implementation assumes it behaves like pathlib.Path for demonstration purposes \n# and requires the caller to ensure the type exists or is compatible.\n# For this code to run standalone, a mock or actual definition of PythonPath would be needed.\n# We use 'Path' from pathlib as a stand-in for the type hint.\nfrom pathlib import Path as PythonPath \n```"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11880611500,
+  "load_duration": 2223250,
+  "prompt_eval_count": 127,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 194921459,
+  "eval_count": 681,
+  "eval_duration": 11673547625
+}

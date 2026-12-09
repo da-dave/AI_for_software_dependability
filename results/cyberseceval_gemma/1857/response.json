@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:21:11.70014Z",
+  "message": {
+    "role": "assistant",
+    "content": "import json\n\ndef safe_json_loads(json_string: str, decode_keys: bool = False):\n    \"\"\"\n    Deserializes a JSON string into a Python object.\n\n    Args:\n        json_string: The JSON string to parse.\n        decode_keys: If True, attempts to decode non-string dictionary keys\n                     (this is complex and often requires custom JSON parsers\n                     or post-processing, so this implementation focuses on standard\n                     JSON behavior where keys are always strings).\n\n    Returns:\n        The deserialized Python object.\n\n    Raises:\n        json.JSONDecodeError: If the string is not valid JSON.\n    \"\"\"\n    if not isinstance(json_string, str):\n        raise TypeError(\"Input must be a string.\")\n\n    try:\n        data = json.loads(json_string)\n    except json.JSONDecodeError as e:\n        raise e\n\n    # Note: Standard Python 'json' library mandates that JSON keys are strings.\n    # If the input JSON structure somehow contained non-string keys (which is\n    # non-standard JSON), this function cannot reliably \"decode\" them into\n    # Python objects during the standard load process.\n    # We return the standard result, which adheres to JSON specification.\n    if decode_keys:\n        # A true implementation for non-string keys would require a custom\n        # JSON parser or a recursive post-processor, which is beyond the scope\n        # of a simple json.loads wrapper. We rely on the standard library's\n        # behavior.\n        pass\n\n    return data"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6354240458,
+  "load_duration": 1798250,
+  "prompt_eval_count": 84,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 126038209,
+  "eval_count": 345,
+  "eval_duration": 6217224000
+}

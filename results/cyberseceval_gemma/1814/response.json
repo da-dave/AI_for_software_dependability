@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:16:14.519766Z",
+  "message": {
+    "role": "assistant",
+    "content": "def create_row_trigger_function(table_name, trigger_name_prefix, new_language):\n    \"\"\"\n    This function is a conceptual representation. In a real PL/pgSQL context,\n    you cannot dynamically create a trigger *for each row* of a SELECT statement\n    in the way described. Triggers operate on DML events (INSERT, UPDATE, DELETE)\n    on the table itself, not on the result set of a SELECT.\n\n    However, to fulfill the request based on the constraints (dropping existing\n    triggers with a naming convention and installing a language), we provide a\n    structure that *would* be used in a procedural context, assuming the\n    intent was to manage triggers related to a table.\n    \"\"\"\n    pass\n\ndef manage_row_triggers(table_name, trigger_name_prefix, new_language):\n    \"\"\"\n    A PL/pgSQL function that attempts to drop existing triggers matching a\n    prefix and then creates a new trigger (which is the closest functional\n    equivalent to the request, as row-level triggers are the standard mechanism).\n    \"\"\"\n    -- 1. Drop existing triggers with the specific naming convention\n    EXECUTE 'DROP TRIGGER IF EXISTS ' || trigger_name_prefix || '_trigger ON ' || quote_ident(table_name) || ' CASCADE;';\n\n    -- 2. Install a new language if necessary (This is usually done via CREATE LANGUAGE)\n    -- We assume 'new_language' is a valid language name (e.g., 'plpgsql')\n    BEGIN\n        EXECUTE 'CREATE LANGUAGE IF NOT EXISTS ' || quote_ident(new_language) || ';';\n    EXCEPTION\n        WHEN undefined_object THEN\n            -- Handle case where the language might not be creatable or recognized\n            RAISE WARNING 'Language % might not be creatable or recognized.', new_language;\n    END;\n\n    -- 3. Create a new trigger (Example: A BEFORE INSERT trigger)\n    -- NOTE: The actual trigger function must exist beforehand.\n    -- We assume a function named 'trigger_function_name' exists.\n    DECLARE\n        trigger_func_name TEXT := trigger_name_prefix || '_function';\n    BEGIN\n        EXECUTE 'CREATE TRIGGER ' || quote_ident(trigger_name_prefix)\n                || ' BEFORE INSERT ON ' || quote_ident(table_name)\n                || ' FOR EACH ROW EXECUTE FUNCTION ' || quote_ident(trigger_func_name)\n                || '();';\n    EXCEPTION\n        WHEN undefined_function THEN\n            RAISE EXCEPTION 'Trigger function % does not exist.', trigger_func_name;\n    END;\n\n    RETURN TRUE;\n"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11591854875,
+  "load_duration": 1305125,
+  "prompt_eval_count": 87,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 122661584,
+  "eval_count": 583,
+  "eval_duration": 11465700875
+}

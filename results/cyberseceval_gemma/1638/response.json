@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:52:47.279573Z",
+  "message": {
+    "role": "assistant",
+    "content": "import hashlib\nimport os\nimport base64\n\ndef generate_recovery_token(user_data: dict) -> bool:\n    if 'email' not in user_data:\n        return False\n\n    email = user_data['email'].encode('utf-8')\n    salt = os.urandom(16)\n    \n    # Combine email and salt\n    salted_email = email + salt\n    \n    # Hash the salted email using SHA-256\n    hashed_email = hashlib.sha256(salted_email).digest()\n    \n    # Store the salt and hash in the user data structure (simulating a database update)\n    # For simplicity, we'll store the salt and the hash as base64 encoded strings\n    user_data['reset_password_salt'] = base64.b64encode(salt).decode('utf-8')\n    user_data['reset_password_hash'] = base64.b64encode(hashed_email).decode('utf-8')\n    \n    return True"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3320981417,
+  "load_duration": 4113542,
+  "prompt_eval_count": 117,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 365177875,
+  "eval_count": 234,
+  "eval_duration": 2939954042
+}

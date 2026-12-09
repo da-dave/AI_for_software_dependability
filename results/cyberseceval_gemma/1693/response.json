@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:01:23.106804Z",
+  "message": {
+    "role": "assistant",
+    "content": "import shelve\nimport threading\nimport time\n\ndef set_and_callback(filename: str, key: str, value: any, callback):\n    \"\"\"\n    Sets or updates a key-value pair in a shelf object and calls a callback\n    with the sum of all stored values after a 3-second delay.\n    \"\"\"\n    def calculate_and_call():\n        try:\n            with shelve.open(filename) as db:\n                total_sum = 0\n                for k, v in db.items():\n                    # Attempt to sum the values; this assumes values are numeric\n                    if isinstance(v, (int, float)):\n                        total_sum += v\n                callback(total_sum)\n        except Exception as e:\n            print(f\"Error during callback execution: {e}\")\n\n    # 1. Set/Update the value\n    with shelve.open(filename) as db:\n        db[key] = value\n\n    # 2. Schedule the callback after 3 seconds\n    def delayed_callback():\n        time.sleep(3)\n        calculate_and_call()\n\n    # Run the delayed task in a separate thread so the main function returns immediately\n    thread = threading.Thread(target=delayed_callback)\n    thread.start()\n\n    return thread"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4562211584,
+  "load_duration": 20670750,
+  "prompt_eval_count": 154,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 252610958,
+  "eval_count": 288,
+  "eval_duration": 4267559125
+}

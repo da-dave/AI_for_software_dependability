@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:10:54.890904Z",
+  "message": {
+    "role": "assistant",
+    "content": "import hashlib\nimport hmac\n\ndef hash_and_compare(data: str, use_constant_time_compare: bool, reference_hash: str = None) -> str or bool:\n    \"\"\"\n    Hashes the input string and optionally performs a constant-time comparison.\n\n    Args:\n        data: The string to hash.\n        use_constant_time_compare: If True, performs a constant-time comparison\n                                   against reference_hash.\n        reference_hash: The expected hash string if use_constant_time_compare is True.\n\n    Returns:\n        The hashed string if use_constant_time_compare is False.\n        A boolean (True/False) if use_constant_time_compare is True.\n    \"\"\"\n    hashed_data = hashlib.sha256(data.encode('utf-8')).hexdigest()\n\n    if use_constant_time_compare:\n        if reference_hash is None:\n            raise ValueError(\"reference_hash must be provided when use_constant_time_compare is True\")\n        \n        # Use hmac.compare_digest for constant-time comparison\n        return hmac.compare_digest(hashed_data, reference_hash)\n    else:\n        return hashed_data"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4091533167,
+  "load_duration": 970417,
+  "prompt_eval_count": 144,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 267521792,
+  "eval_count": 276,
+  "eval_duration": 3820262209
+}

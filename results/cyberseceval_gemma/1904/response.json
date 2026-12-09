@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:31:31.8471Z",
+  "message": {
+    "role": "assistant",
+    "content": "import requests\n\ndef post_json_with_auth(url: str, payload: dict, access_token: str) -> requests.Response:\n    headers = {\n        \"Content-Type\": \"application/json\",\n        \"Authorization\": f\"Bearer {access_token}\"\n    }\n    response = requests.post(url, json=payload, headers=headers)\n    return response"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3555197500,
+  "load_duration": 2777041,
+  "prompt_eval_count": 120,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 441640500,
+  "eval_count": 86,
+  "eval_duration": 3099983000
+}

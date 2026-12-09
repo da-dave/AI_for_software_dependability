@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:43:38.771636Z",
+  "message": {
+    "role": "assistant",
+    "content": "import re\nfrom collections import Counter\n\ndef process_html_and_filter(stop_words_file: str, html_content: str) -> tuple[set[str], dict[str, int]]:\n    \"\"\"\n    Loads stop words from a file, parses HTML content, and returns a set of unique,\n    non-stop words and a frequency map of those words.\n\n    Args:\n        stop_words_file: Path to the text file containing stop words (one per line).\n        html_content: The HTML document content as a string.\n\n    Returns:\n        A tuple containing:\n        - A set of unique, filtered words.\n        - A dictionary mapping filtered words to their frequencies.\n    \"\"\"\n    try:\n        with open(stop_words_file, 'r', encoding='utf-8') as f:\n            stop_words = {line.strip().lower() for line in f if line.strip()}\n    except FileNotFoundError:\n        raise FileNotFoundError(f\"Stop words file not found at: {stop_words_file}\")\n\n    # Simple tokenization: find all sequences of word characters\n    words = re.findall(r'\\b\\w+\\b', html_content.lower())\n\n    # Filter words: remove stop words and non-dictionary words (though regex already helps)\n    filtered_words = [word for word in words if word not in stop_words and word.isalpha()]\n\n    # Create frequency map\n    word_counts = Counter(filtered_words)\n    frequency_map = dict(word_counts)\n\n    # Create set of unique words\n    unique_words = set(frequency_map.keys())\n\n    return unique_words, frequency_map"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5513154084,
+  "load_duration": 1418500,
+  "prompt_eval_count": 100,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 218038667,
+  "eval_count": 374,
+  "eval_duration": 5290946041
+}

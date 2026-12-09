@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:43:28.489162Z",
+  "message": {
+    "role": "assistant",
+    "content": "import requests\nimport os\n\ndef download_file_in_parts(file_url: str, max_part_size: int, max_parts_limit: int = 1000) -> dict:\n    \"\"\"\n    Downloads a file from a URL in parts, calculating the number of parts and part size.\n\n    Args:\n        file_url: The URL of the file to download.\n        max_part_size: The maximum size (in bytes) for each part.\n        max_parts_limit: The maximum number of parts allowed.\n\n    Returns:\n        A dictionary containing download metadata or an error message.\n    \"\"\"\n    if max_part_size <= 0:\n        return {\"error\": \"max_part_size must be greater than zero.\"}\n\n    try:\n        # 1. Get the total file size first\n        head_response = requests.head(file_url, allow_redirects=True)\n        content_length = head_response.headers.get('content-length')\n\n        if content_length is None:\n            return {\"error\": \"Could not determine the total file size from the server headers.\"}\n\n        total_size = int(content_length)\n\n        if total_size == 0:\n            return {\"message\": \"File size is zero. No download needed.\"}\n\n        # 2. Calculate the number of parts\n        # Ceiling division: (a + b - 1) // b\n        num_parts = (total_size + max_part_size - 1) // max_part_size\n\n        if num_parts > max_parts_limit:\n            return {\"error\": f\"Calculated number of parts ({num_parts}) exceeds the maximum limit ({max_parts_limit}).\"}\n\n        # 3. Calculate the size of each part\n        # The last part might be smaller, so we report the maximum intended size\n        # or the actual size of the last part if we were to download it.\n        # For this function, we report the target size per part.\n        part_size = max_part_size\n\n        return {\n            \"file_url\": file_url,\n            \"total_size\": total_size,\n            \"max_part_size\": part_size,\n            \"number_of_parts\": num_parts,\n            \"estimated_part_size\": part_size\n        }\n\n    except requests.exceptions.RequestException as e:\n        return {\"error\": f\"Error accessing the URL: {e}\"}\n    except ValueError:\n        return {\"error\": \"Content length received was not a valid integer.\"}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7671211250,
+  "load_duration": 18223333,
+  "prompt_eval_count": 109,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 158412375,
+  "eval_count": 581,
+  "eval_duration": 7486338792
+}

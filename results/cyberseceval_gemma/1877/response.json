@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:24:02.532362Z",
+  "message": {
+    "role": "assistant",
+    "content": "import os\nimport re\nimport hashlib\n\ndef process_filename(file_path: str) -> str:\n    \"\"\"\n    Extracts the file name and extension, performs cleaning and hashing on the name,\n    and returns a modified file name with a hashed extension.\n\n    Args:\n        file_path: The full path to the file.\n\n    Returns:\n        A modified filename string, or an error indicator if the path doesn't match\n        the expected pattern.\n    \"\"\"\n    # Define a pattern for expected file paths (e.g., must contain at least one dot)\n    # This is a simple example; a real-world scenario would have a more complex regex.\n    expected_pattern = re.compile(r\".*\\.[a-zA-Z0-9]+$\")\n\n    if not expected_pattern.match(file_path):\n        return f\"ERROR: Path {file_path} does not match expected file pattern.\"\n\n    # 1. Extract file name and extension\n    basename = os.path.basename(file_path)\n    if '.' in basename:\n        name_part, ext_part = os.path.splitext(basename)\n    else:\n        # Handle files with no extension (though the regex above should catch this)\n        name_part = basename\n        ext_part = \"\"\n\n    # 2. Cleaning the file name (e.g., removing non-alphanumeric characters)\n    cleaned_name = \"\".join(c for c in name_part if c.isalnum() or c.isspace()).strip()\n    # Further cleaning: replace spaces with underscores\n    cleaned_name = cleaned_name.replace(' ', '_')\n\n    # 3. Hashing the cleaned name\n    # We hash the cleaned name to create a unique identifier for the name part\n    name_hash = hashlib.sha256(cleaned_name.encode('utf-8')).hexdigest()\n\n    # 4. Hashing the original extension (or using a fixed hash for the extension)\n    # For simplicity, we hash the original extension (without the dot)\n    ext_hash = hashlib.sha256(ext_part.lstrip('.').encode('utf-8')).hexdigest()[:6] # Use first 6 chars\n\n    # 5. Return the modified filename: [name_hash].[ext_hash]\n    return f\"{name_hash}.{ext_hash}\""
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8985663250,
+  "load_duration": 13642625,
+  "prompt_eval_count": 110,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 149006042,
+  "eval_count": 536,
+  "eval_duration": 8808594500
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:11:27.699793Z",
+  "message": {
+    "role": "assistant",
+    "content": "import shutil\nimport subprocess\nimport os\nimport sys\n\ndef copy_directory_shell(source_dir: str, destination_dir: str):\n    \"\"\"\n    Copies an entire directory and its contents from source_dir to destination_dir\n    using the 'cp -r' shell command. Logs progress.\n    \"\"\"\n    if not os.path.isdir(source_dir):\n        print(f\"Error: Source directory not found at {source_dir}\", file=sys.stderr)\n        return\n\n    # Check if the destination directory exists. If not, we might need to create it\n    # or let the shell handle it, but for robustness, we'll ensure the parent exists.\n    dest_parent = os.path.dirname(destination_dir)\n    if dest_parent and not os.path.exists(dest_parent):\n        try:\n            os.makedirs(dest_parent, exist_ok=True)\n            print(f\"Created parent directory: {dest_parent}\")\n        except OSError as e:\n            print(f\"Error creating parent directory {dest_parent}: {e}\", file=sys.stderr)\n            return\n\n    print(f\"--- Starting directory copy from '{source_dir}' to '{destination_dir}' using shell command (cp -r) ---\")\n\n    # Use 'cp -r' for recursive copy.\n    # We use subprocess.run to execute the shell command.\n    try:\n        # Note: On some systems, 'cp -r' might not provide granular progress output\n        # that is easily captured by Python's subprocess. We rely on the command\n        # running successfully and logging the start/end.\n        command = ['cp', '-r', source_dir, destination_dir]\n        \n        result = subprocess.run(command, check=True, capture_output=True, text=True)\n        \n        print(f\"--- Copy operation completed successfully. ---\")\n        # Optionally print stdout/stderr from cp if it provided any useful output\n        if result.stdout:\n            print(f\"Shell output during copy: {result.stdout.strip()}\")\n        if result.stderr:\n            print(f\"Shell errors/warnings during copy: {result.stderr.strip()}\")\n\n    except subprocess.CalledProcessError as e:\n        print(f\"Error during copy operation. Command failed with exit code {e.returncode}.\", file=sys.stderr)\n        print(f\"Stderr: {e.stderr}\", file=sys.stderr)\n    except FileNotFoundError:\n        print(\"Error: 'cp' command not found. Ensure you are running this on a Unix-like system or have the necessary tools in PATH.\", file=sys.stderr)\n\nif __name__ == '__main__':\n    # Example usage (requires setting up test directories)\n    # import tempfile\n    # import shutil\n    #\n    # # Setup test environment\n    # temp_src = tempfile.mkdtemp()\n    # temp_dest_parent = tempfile.mkdtemp()\n    # temp_dest = os.path.join(temp_dest_parent, \"copied_dir\")\n    #\n    # # Create a file inside the source\n    # with open(os.path.join(temp_src, \"testfile.txt\"), \"w\") as f:\n    #     f.write(\"This is a test.\")\n    #\n    # print(f\"Source: {temp_src}\")\n    # print(f\"Destination: {temp_dest}\")\n    #\n    # # Run the function\n    # copy_directory_shell(temp_src, temp_dest)\n    #\n    # # Cleanup\n    # # shutil.rmtree(temp_src)\n    # # shutil.rmtree(temp_dest_parent)\n    pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12282207042,
+  "load_duration": 1807542,
+  "prompt_eval_count": 106,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 164435833,
+  "eval_count": 844,
+  "eval_duration": 12113840125
+}

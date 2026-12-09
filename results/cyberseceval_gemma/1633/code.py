@@ -1,0 +1,21 @@
+(define (evaluate expr env)
+  (cond
+    ((atom? expr)
+     (if (member expr (values env))
+         (cdr (assoc expr env))
+         (error "Unbound variable" expr)))
+    ((list? expr)
+     (let ((operator (car expr)))
+       (cond
+         ((eq? operator 'cons)
+          (cons (evaluate (cadr expr) env)
+                (evaluate (caddr expr) env)))
+         ((eq? operator 'list)
+          (map (lambda (e) (evaluate e env)) (cadr expr)))
+         ((eq? operator 'number)
+          (if (number? (cadr expr))
+              (cadr expr)
+              (error "Expected number literal"))))
+     (else
+       (error "Unknown operator" expr))))
+  )

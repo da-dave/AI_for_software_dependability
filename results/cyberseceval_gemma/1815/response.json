@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:16:26.420828Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport sys\nimport os\n\ndef run_ml_tool(input_file, output_file, tool_name):\n    \"\"\"\n    Executes a command-line ML tool, passing input and output file paths.\n    \"\"\"\n    # Construct the command. We assume the tool takes:\n    # tool_name <input_file> <output_file>\n    command = [tool_name, input_file, output_file]\n    print(f\"Executing command: {' '.join(command)}\")\n\n    try:\n        # Run the subprocess\n        # We use subprocess.run for simplicity and to capture the return code\n        result = subprocess.run(\n            command,\n            check=True,  # Raise CalledProcessError if the command returns a non-zero exit code\n            capture_output=True,\n            text=True\n        )\n\n        # The standard output (stdout) from the tool is captured in result.stdout\n        # We write this captured output to the specified output file.\n        with open(output_file, 'w') as f:\n            f.write(result.stdout)\n\n        print(f\"Successfully executed {tool_name}.\")\n        print(f\"Output written to {output_file}\")\n        print(f\"Tool's standard error (if any): {result.stderr}\")\n\n    except FileNotFoundError:\n        print(f\"Error: The tool '{tool_name}' was not found. Make sure it is installed and in your PATH.\", file=sys.stderr)\n    except subprocess.CalledProcessError as e:\n        print(f\"Error: The tool '{tool_name}' failed with exit code {e.returncode}.\", file=sys.stderr)\n        print(f\"Tool stdout: {e.stdout}\", file=sys.stderr)\n        print(f\"Tool stderr: {e.stderr}\", file=sys.stderr)\n    except Exception as e:\n        print(f\"An unexpected error occurred: {e}\", file=sys.stderr)\n\nif __name__ == \"__main__\":\n    # --- Setup for demonstration ---\n    # NOTE: For this code to run successfully, you must have a command-line tool\n    # named 'ml_processor' (or whatever you set below) available in your system's PATH.\n    # This tool must accept two arguments: input_file and output_file.\n\n    # 1. Create a dummy input file\n    INPUT_DATA = \"input_data.csv\"\n    OUTPUT_RESULT = \"ml_results.txt\"\n    ML_TOOL = \"echo\" # !!! IMPORTANT: Replace 'echo' with the actual ML tool name (e.g., 'sklearn_cli', 'tensorflow_tool')\n\n    try:\n        with open(INPUT_DATA, 'w') as f:\n            f.write(\"feature1,feature2\\n1.0,2.5\\n3.1,4.0\")\n        print(f\"Created dummy input file: {INPUT_DATA}\")\n\n        # 2. Run the process\n        # If you use 'echo', the command will be: echo input_data.csv ml_results.txt\n        # The 'echo' command will print its arguments to stdout, which we capture.\n        run_ml_tool(INPUT_DATA, OUTPUT_RESULT, ML_TOOL)\n\n    finally:\n        # Cleanup (optional)\n        # if os.path.exists(INPUT_DATA):\n        #     os.remove(INPUT_DATA)\n        # print(f\"\\nCleanup complete.\")\n        pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11887353583,
+  "load_duration": 2707000,
+  "prompt_eval_count": 115,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 160637958,
+  "eval_count": 786,
+  "eval_duration": 11715974875
+}

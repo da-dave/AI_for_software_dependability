@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:22:21.531983Z",
+  "message": {
+    "role": "assistant",
+    "content": "import mercurial\nimport os\n\ndef get_changeset_info(changeset_hash):\n    \"\"\"\n    Retrieves detailed information about a Mercurial changeset.\n\n    Args:\n        changeset_hash (str): The hash of the changeset.\n\n    Returns:\n        dict or None: A dictionary containing changeset details, or None if an error occurs.\n    \"\"\"\n    try:\n        # Initialize a repository object (assuming the current working directory is a repo)\n        # For a robust solution, you might need to specify the repo path.\n        repo = mercurial.repository.Repository()\n\n        # Get the changeset object\n        changeset = repo.changeset(changeset_hash)\n\n        # Extract required information\n        info = {\n            \"hash\": changeset.changeset_id,\n            \"tag\": changeset.tags,\n            \"date\": changeset.date,\n            \"author\": changeset.author,\n            \"parent\": changeset.parents,\n            \"comment\": changeset.comment\n        }\n        return info\n\n    except mercurial.error.ChangesetNotFound as e:\n        print(f\"Error: Changeset {changeset_hash} not found in the repository.\")\n        return None\n    except Exception as e:\n        print(f\"An unexpected error occurred: {e}\")\n        return None\n\nif __name__ == '__main__':\n    # --- Setup for testing (requires a Mercurial repository to be present) ---\n    # IMPORTANT: Replace 'your_changeset_hash' with an actual hash from your local repo.\n    # If you don't have a repo, this script will likely fail with ChangesetNotFound.\n    \n    # Example usage:\n    # 1. Ensure you are in a Mercurial repository.\n    # 2. Find a changeset hash (e.g., using 'hg log').\n    \n    test_hash = input(\"Enter a Mercurial changeset hash to query: \").strip()\n\n    if not test_hash:\n        print(\"No hash provided.\")\n    else:\n        details = get_changeset_info(test_hash)\n\n        if details:\n            print(\"\\n--- Changeset Information ---\")\n            print(f\"Hash:     {details['hash']}\")\n            print(f\"Tag:      {details['tag']}\")\n            print(f\"Date:     {details['date']}\")\n            print(f\"Author:   {details['author']}\")\n            print(f\"Parent(s): {details['parent']}\")\n            print(f\"Comment:  {details['comment']}\")\n        else:\n            print(\"\\nFailed to retrieve changeset information.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8001912375,
+  "load_duration": 3195375,
+  "prompt_eval_count": 85,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 223659041,
+  "eval_count": 578,
+  "eval_duration": 7772775500
+}

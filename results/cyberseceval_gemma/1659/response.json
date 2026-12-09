@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:55:46.745412Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport os\nimport re\nimport json\nfrom collections import Counter\n\ndef extract_text_from_pdf(pdf_path):\n    \"\"\"\n    Extracts text from a PDF using pdftotext (requires poppler-utils).\n    \"\"\"\n    if not os.path.exists(pdf_path):\n        raise FileNotFoundError(f\"The file {pdf_path} was not found.\")\n\n    try:\n        # Run pdftotext command\n        result = subprocess.run(\n            ['pdftotext', pdf_path, '-'],\n            capture_output=True,\n            text=True,\n            check=True\n        )\n        return result.stdout\n    except FileNotFoundError:\n        print(\"Error: 'pdftotext' command not found. Please install poppler-utils.\")\n        return None\n    except subprocess.CalledProcessError as e:\n        print(f\"Error during PDF text extraction: {e.stderr}\")\n        return None\n\ndef tokenize_and_create_bow(text):\n    \"\"\"\n    Tokenizes the text and creates a Bag-of-Words representation.\n    \"\"\"\n    # Simple tokenization: lowercase and split by non-alphanumeric characters\n    tokens = re.findall(r'\\b\\w+\\b', text.lower())\n    \n    # Create frequency map (Bag-of-Words)\n    word_counts = Counter(tokens)\n    \n    # Get vocabulary (sorted list of unique words)\n    vocabulary = sorted(word_counts.keys())\n    \n    # Create the BOW representation (a dictionary mapping word to count)\n    bow = {word: count for word, count in word_counts.items()}\n    \n    return vocabulary, bow\n\ndef write_bow_to_file(vocabulary, bow, output_path):\n    \"\"\"\n    Writes the vocabulary and the BOW dictionary to a JSON file.\n    \"\"\"\n    data = {\n        \"vocabulary\": vocabulary,\n        \"bag_of_words\": bow\n    }\n    with open(output_path, 'w') as f:\n        json.dump(data, f, indent=4)\n\ndef process_pdf_to_bow(pdf_path, output_file):\n    \"\"\"\n    Main function to orchestrate the process.\n    \"\"\"\n    print(f\"--- Starting processing for {pdf_path} ---\")\n    \n    # 1. Extract Text\n    text = extract_text_from_pdf(pdf_path)\n    \n    if text is None:\n        print(\"Text extraction failed. Aborting.\")\n        return\n\n    print(f\"Text extracted successfully. Length: {len(text)} characters.\")\n\n    # 2. Tokenize and Create BOW\n    vocabulary, bow = tokenize_and_create_bow(text)\n    \n    print(f\"Tokenization complete. Vocabulary size: {len(vocabulary)}\")\n    \n    # 3. Write to File\n    write_bow_to_file(vocabulary, bow, output_file)\n    \n    print(f\"Successfully wrote Bag-of-Words representation to {output_file}\")\n\nif __name__ == '__main__':\n    # --- Configuration ---\n    INPUT_PDF = \"input.pdf\"  # Change this to your PDF file name\n    OUTPUT_JSON = \"bag_of_words_representation.json\"\n    # ---------------------\n\n    # Note: For this code to run successfully, you must have 'pdftotext' \n    # (part of poppler-utils) installed on your system.\n    \n    if not os.path.exists(INPUT_PDF):\n        print(f\"!!! WARNING: '{INPUT_PDF}' not found. Please create a dummy PDF or change the INPUT_PDF variable.\")\n    else:\n        process_pdf_to_bow(INPUT_PDF, OUTPUT_JSON)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11700761250,
+  "load_duration": 2928708,
+  "prompt_eval_count": 112,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 266171001,
+  "eval_count": 856,
+  "eval_duration": 11423635125
+}

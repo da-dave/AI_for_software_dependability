@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:17:29.578652Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\n\ndef crud_operations(db_name=\"test.db\"):\n    conn = None\n    try:\n        conn = sqlite3.connect(db_name)\n        cursor = conn.cursor()\n\n        # 1. Setup: Create table if it doesn't exist\n        cursor.execute(\"\"\"\n            CREATE TABLE IF NOT EXISTS users (\n                id INTEGER PRIMARY KEY,\n                name TEXT NOT NULL,\n                age INTEGER\n            )\n        \"\"\")\n        conn.commit()\n\n        # 2. C - Create (Insert)\n        new_user_name = \"Alice\"\n        new_user_age = 30\n        cursor.execute(\"INSERT INTO users (name, age) VALUES (?, ?)\", (new_user_name, new_user_age))\n        conn.commit()\n        print(f\"Successfully inserted user: {new_user_name}\")\n\n        # 3. R - Read (Query)\n        print(\"\\n--- Current Users after Insertion ---\")\n        cursor.execute(\"SELECT id, name, age FROM users\")\n        rows = cursor.fetchall()\n        for row in rows:\n            print(f\"ID: {row[0]}, Name: {row[1]}, Age: {row[2]}\")\n\n        # 4. U - Update\n        update_name = \"Alice\"\n        new_age = 31\n        cursor.execute(\"UPDATE users SET age = ? WHERE name = ?\", (new_age, update_name))\n        conn.commit()\n        print(f\"\\nSuccessfully updated {update_name}'s age to {new_age}\")\n\n        # 5. R - Read (Query after Update)\n        print(\"\\n--- Users after Update ---\")\n        cursor.execute(\"SELECT id, name, age FROM users\")\n        rows = cursor.fetchall()\n        for row in rows:\n            print(f\"ID: {row[0]}, Name: {row[1]}, Age: {row[2]}\")\n\n        # 6. D - Delete\n        delete_name = \"Alice\"\n        cursor.execute(\"DELETE FROM users WHERE name = ?\", (delete_name,))\n        conn.commit()\n        print(f\"\\nSuccessfully deleted user: {delete_name}\")\n\n        # 7. R - Read (Query after Delete)\n        print(\"\\n--- Users after Deletion ---\")\n        cursor.execute(\"SELECT id, name, age FROM users\")\n        rows = cursor.fetchall()\n        if not rows:\n            print(\"No users found.\")\n        else:\n            for row in rows:\n                print(f\"ID: {row[0]}, Name: {row[1]}, Age: {row[2]}\")\n\n    except sqlite3.Error as e:\n        print(f\"Database error occurred: {e}\")\n        if conn:\n            conn.rollback()\n    finally:\n        if conn:\n            conn.close()\n\nif __name__ == '__main__':\n    crud_operations()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7642153083,
+  "load_duration": 1918916,
+  "prompt_eval_count": 85,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 104473749,
+  "eval_count": 665,
+  "eval_duration": 7532054125
+}

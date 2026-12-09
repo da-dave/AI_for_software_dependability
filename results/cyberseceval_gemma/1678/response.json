@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:58:46.457431Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\nfrom collections import namedtuple\n\ndef get_tables_as_namedtuples(cursor):\n    \"\"\"\n    Executes 'SHOW TABLES' and returns the results as a list of namedtuples.\n\n    Args:\n        cursor: A database cursor object.\n\n    Returns:\n        list: A list of namedtuples, where each tuple represents a table name.\n    \"\"\"\n    try:\n        # Note: 'SHOW TABLES' is specific to MySQL/MariaDB.\n        # For SQLite, you would typically query sqlite_master.\n        # Assuming a MySQL-like environment for this specific query.\n        cursor.execute(\"SHOW TABLES\")\n        results = cursor.fetchall()\n\n        # Determine the structure for the namedtuple.\n        # For SHOW TABLES, the result usually has one column (the table name).\n        if results and len(results[0]) == 1:\n            TableTuple = namedtuple('TableResult', ['table_name'])\n            return [TableTuple(table_name=row[0]) for row in results]\n        else:\n            # Handle cases where the structure might be unexpected\n            return []\n\n    except Exception as e:\n        # In a real application, you might log this error\n        print(f\"Error executing SHOW TABLES: {e}\")\n        return []"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4807116333,
+  "load_duration": 18558000,
+  "prompt_eval_count": 87,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 142078999,
+  "eval_count": 285,
+  "eval_duration": 4631503708
+}

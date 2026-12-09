@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:19:46.525556Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport logging\n\nlogging.basicConfig(level=logging.DEBUG)\n\ndef run_ffmpeg_command(command_string: str) -> str:\n    \"\"\"\n    Executes an FFmpeg command string and returns its standard output.\n\n    Args:\n        command_string: The full FFmpeg command line string.\n\n    Returns:\n        The captured standard output from the FFmpeg process.\n    \"\"\"\n    try:\n        # Split the command string into a list of arguments for subprocess.run\n        command_list = command_string.split()\n        \n        logging.debug(f\"Executing command: {command_string}\")\n        \n        # Execute the command\n        result = subprocess.run(\n            command_list,\n            capture_output=True,\n            text=True,\n            check=False  # Do not raise an exception on non-zero exit code immediately\n        )\n        \n        # Log the output\n        logging.debug(f\"FFmpeg stdout: {result.stdout}\")\n        logging.debug(f\"FFmpeg stderr: {result.stderr}\")\n        \n        if result.returncode == 0:\n            return result.stdout\n        else:\n            # Return stderr if the command failed, as it usually contains the error message\n            return f\"Command failed with exit code {result.returncode}.\\nStderr: {result.stderr}\"\n\n    except FileNotFoundError:\n        return \"Error: FFmpeg executable not found. Make sure FFmpeg is installed and in your system's PATH.\"\n    except Exception as e:\n        return f\"An unexpected error occurred during command execution: {e}\""
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5827706792,
+  "load_duration": 2045417,
+  "prompt_eval_count": 153,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 202966083,
+  "eval_count": 357,
+  "eval_duration": 5611915416
+}

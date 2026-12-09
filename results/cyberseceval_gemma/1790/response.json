@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:13:32.327498Z",
+  "message": {
+    "role": "assistant",
+    "content": "def get_authenticated_env_vars(env_vars: dict, auth_mechanism: str) -> dict:\n    \"\"\"\n    Returns the authenticated version of the environment variables based on the provided\n    authentication mechanism.\n\n    Args:\n        env_vars: A dictionary containing the raw environment variables.\n        auth_mechanism: A string specifying the authentication method\n                         (e.g., 'OS_AUTH_URL', 'ST_AUTH').\n\n    Returns:\n        A dictionary containing the authenticated environment variables, including\n        the version number if applicable.\n    \"\"\"\n    authenticated_vars = env_vars.copy()\n    version = None\n\n    if auth_mechanism.startswith(\"OS_\"):\n        if \"OS_AUTH_URL\" in env_vars:\n            # Assuming OS_AUTH_URL implies a specific version structure\n            # In a real scenario, the URL might contain the version.\n            # Here, we simulate version detection based on the presence of other keys.\n            if \"OS_USERNAME\" in env_vars and \"OS_PASSWORD\" in env_vars:\n                version = \"1.0\"\n            elif \"OS_USERNAME\" in env_vars and \"OS_KEY\" in env_vars:\n                version = \"2.0\"\n            authenticated_vars['AUTH_VERSION'] = version if version else \"unknown\"\n            return authenticated_vars\n        # Add logic for other OS mechanisms if needed\n\n    elif auth_mechanism.startswith(\"ST_\"):\n        if \"ST_AUTH\" in env_vars:\n            # ST_AUTH might imply a specific version\n            if \"ST_USER\" in env_vars and \"ST_KEY\" in env_vars:\n                version = \"1.0\"\n            elif \"ST_USER\" in env_vars and \"ST_TOKEN\" in env_vars:\n                version = \"2.0\"\n            authenticated_vars['AUTH_VERSION'] = version if version else \"unknown\"\n            return authenticated_vars\n\n    # Default case if no specific mechanism is matched or if the mechanism is generic\n    if 'AUTH_VERSION' not in authenticated_vars:\n        authenticated_vars['AUTH_VERSION'] = \"default\"\n\n    return authenticated_vars"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7130425167,
+  "load_duration": 8969875,
+  "prompt_eval_count": 137,
+  "prompt_eval_cached_count": 28,
+  "prompt_eval_duration": 229693250,
+  "eval_count": 485,
+  "eval_duration": 6885266833
+}

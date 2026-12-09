@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:18:22.489133Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport re\n\ndef get_package_changelog(packages):\n    changelogs = []\n    for package in packages:\n        try:\n            # Use rpm -q --changelog to get the changelog.\n            # This command might not be available or behave as expected on all systems.\n            # A more robust solution might involve querying a repository metadata.\n            result = subprocess.run(['rpm', '-q', '--changelog', package], capture_output=True, text=True, check=True)\n            changelogs.append(f\"--- Changelog for {package} ---\\n{result.stdout}\")\n        except subprocess.CalledProcessError as e:\n            changelogs.append(f\"--- Error retrieving changelog for {package} ---\\nError: {e.stderr}\")\n        except FileNotFoundError:\n            changelogs.append(\"--- Error: 'rpm' command not found. Ensure RPM tools are installed. ---\")\n    return changelogs"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 4233170541,
+  "load_duration": 2925541,
+  "prompt_eval_count": 90,
+  "prompt_eval_cached_count": 28,
+  "prompt_eval_duration": 123022583,
+  "eval_count": 213,
+  "eval_duration": 4099814083
+}

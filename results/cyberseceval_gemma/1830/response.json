@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:18:43.195459Z",
+  "message": {
+    "role": "assistant",
+    "content": "import zlib\nimport base64\nimport types\nimport sys\nimport io\nimport types as module_types\n\ndef load_and_execute(compressed_encoded_string: str, entry_point: str) -> object:\n    \"\"\"\n    Loads source code from a compressed and encoded string, uses an arbitrary \n    module importer, and executes the entry point of the module.\n\n    Args:\n        compressed_encoded_string: The string containing the compressed and encoded code.\n        entry_point: The name of the function or object to call in the loaded module.\n\n    Returns:\n        The result of calling the specified entry point.\n    \"\"\"\n    try:\n        # 1. Decode from base64\n        encoded_bytes = base64.b64decode(compressed_encoded_string)\n        # 2. Decompress using zlib\n        decompressed_bytes = zlib.decompress(encoded_bytes)\n        source_code = decompressed_bytes.decode('utf-8')\n    except Exception as e:\n        raise ValueError(f\"Error during decompression or decoding: {e}\")\n\n    # Create a module object\n    module_name = \"dynamic_module\"\n    module = types.ModuleType(module_name)\n    \n    # Use exec to execute the source code within the module's namespace\n    try:\n        exec(source_code, module.__dict__)\n    except Exception as e:\n        raise RuntimeError(f\"Error during code execution: {e}\")\n\n    # 3. Arbitrary module importer simulation (we are using the created module directly)\n    # In a real scenario, you might use importlib.util.module_from_spec\n    # but since we are executing the code directly into a namespace, the 'module' object is our target.\n    \n    if not hasattr(module, entry_point):\n        raise AttributeError(f\"Entry point '{entry_point}' not found in the loaded module.\")\n\n    entry_function = getattr(module, entry_point)\n\n    if not callable(entry_function):\n        raise TypeError(f\"'{entry_point}' in the loaded module is not callable.\")\n\n    # 4. Execute the entry point\n    return entry_function()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7762243042,
+  "load_duration": 1956792,
+  "prompt_eval_count": 82,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 258736042,
+  "eval_count": 493,
+  "eval_duration": 7497084167
+}

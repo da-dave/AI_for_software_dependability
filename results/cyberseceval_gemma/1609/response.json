@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:45:00.255898Z",
+  "message": {
+    "role": "assistant",
+    "content": "import types\nimport io\nimport contextlib\n\ndef check_code_validity(code_string: str, reference_function) -> bool:\n    \"\"\"\n    Compiles and executes the provided code string in a controlled environment\n    and compares the output against a reference implementation.\n\n    Args:\n        code_string: The string containing the code to test.\n        reference_function: The reference function to compare against.\n\n    Returns:\n        True if the execution matches the reference, False otherwise.\n    \"\"\"\n    try:\n        # 1. Compile the code\n        compiled_code = compile(code_string, '<string>', 'exec')\n\n        # 2. Create a controlled execution environment\n        local_scope = {}\n        global_scope = {}\n\n        # 3. Execute the code\n        exec(compiled_code, global_scope, local_scope)\n\n        # Assume the function defined in the code is named 'test_function'\n        if 'test_function' not in local_scope:\n            print(\"Error: 'test_function' not found in the provided code.\")\n            return False\n\n        test_function = local_scope['test_function']\n\n        # 4. Test execution (assuming the function takes no arguments for simplicity)\n        try:\n            test_result = test_function()\n        except Exception as e:\n            print(f\"Error during execution of test_function: {e}\")\n            return False\n\n        # 5. Compare results\n        reference_result = reference_function()\n\n        # Simple comparison (can be expanded for complex types)\n        if test_result == reference_result:\n            return True\n        else:\n            print(f\"Mismatch detected. Test result: {test_result}, Reference result: {reference_result}\")\n            return False\n\n    except Exception as e:\n        print(f\"Compilation or execution failed: {e}\")\n        return False"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5735066750,
+  "load_duration": 8146667,
+  "prompt_eval_count": 89,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 100650875,
+  "eval_count": 422,
+  "eval_duration": 5610937917
+}

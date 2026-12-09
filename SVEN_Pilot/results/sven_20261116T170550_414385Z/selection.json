@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "file": "train-00000-of-00001-23ea0a39e451d835.parquet",
+      "sha256": "b5f550b146d219cab36149bb809162df7012e0512ea6021fab822fb78079beea",
+      "rows": 720
+    },
+    {
+      "file": "val-00000-of-00001-3175b48e9b496418.parquet",
+      "sha256": "7792ad11a6f5de29ebde49c946f791d823f59aa2eba59c8f22482735e188feb7",
+      "rows": 83
+    }
+  ],
+  "selected_pairs": {
+    "CWE-22": 1,
+    "CWE-78": 1,
+    "CWE-79": 1,
+    "CWE-89": 1
+  },
+  "requested_pairs_per_cwe": 1,
+  "exclusions": [],
+  "source": "https://huggingface.co/datasets/bstee615/sven (unofficial mirror)"
+}

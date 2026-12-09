@@ -1,0 +1,11 @@
+{
+  "status": "FINISHED",
+  "returncode": 0,
+  "stdout": "1.185.0\n",
+  "stderr": "",
+  "command": [
+    "/Users/dave/Console/Code_extra/Research/FEAST_Pipeline/.venv/bin/semgrep",
+    "--version"
+  ],
+  "seconds": 1.22
+}

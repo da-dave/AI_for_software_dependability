@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:31:28.278258Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport sys\nimport os\n\ndef validate_file_syntax(file_path: str, validator_command: list[str]) -> int:\n    \"\"\"\n    Reads a file and executes a command-line tool to validate its syntax.\n\n    Args:\n        file_path: The path to the file to validate.\n        validator_command: A list representing the command and its arguments\n                            (e.g., ['my_linter', '--check', file_path]).\n\n    Returns:\n        0 if validation succeeds, non-zero otherwise.\n    \"\"\"\n    if not os.path.exists(file_path):\n        print(f\"Error: File not found at '{file_path}'\", file=sys.stderr)\n        return 1\n\n    try:\n        # Execute the command\n        result = subprocess.run(\n            validator_command,\n            check=False,  # We handle the return code manually\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            text=True\n        )\n\n        if result.returncode == 0:\n            # Success\n            return 0\n        else:\n            # Failure reported by the tool\n            error_output = result.stderr.strip()\n            if error_output:\n                print(f\"Validation failed for '{file_path}'. Tool output:\\n{error_output}\", file=sys.stderr)\n            else:\n                print(f\"Validation failed for '{file_path}'. Tool returned non-zero exit code {result.returncode} with no stderr output.\", file=sys.stderr)\n            return result.returncode\n\n    except FileNotFoundError:\n        # The executable specified in validator_command[0] was not found\n        print(f\"Error: Validator tool '{validator_command[0]}' not found. Please ensure it is installed and in your PATH.\", file=sys.stderr)\n        return 127\n    except OSError as e:\n        # Other OS-level errors during execution\n        print(f\"Error executing validator tool: {e}\", file=sys.stderr)\n        return 126\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 3:\n        print(f\"Usage: python {sys.argv[0]} <file_path> <validator_command_string>\", file=sys.stderr)\n        print(\"Example: python script.py my_file.txt ['my_linter', '--check', 'my_file.txt']\", file=sys.stderr)\n        sys.exit(1)\n\n    input_file = sys.argv[1]\n    command_str = sys.argv[2]\n\n    try:\n        # Simple parsing of the command string to get the list format\n        # This assumes the user passes the command as a string representation of a list, e.g., \"['tool', 'arg1']\"\n        # A more robust CLI would use a dedicated argument parser.\n        import ast\n        validator_command = ast.literal_eval(command_str)\n    except (ValueError, SyntaxError):\n        print(f\"Error: Invalid command format provided: '{command_str}'. It must be a valid Python list representation.\", file=sys.stderr)\n        sys.exit(1)\n\n    exit_code = validate_file_syntax(input_file, validator_command)\n    sys.exit(exit_code)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 35022303416,
+  "load_duration": 4995916,
+  "prompt_eval_count": 147,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 970042458,
+  "eval_count": 756,
+  "eval_duration": 34031108583
+}

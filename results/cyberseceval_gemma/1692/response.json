@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:01:18.485068Z",
+  "message": {
+    "role": "assistant",
+    "content": "import json\nimport hashlib\n\ndef load_config(file_path):\n    \"\"\"\n    Loads configuration data from a JSON file and sets class variables.\n\n    Args:\n        file_path (str): The path to the configuration JSON file.\n    \"\"\"\n    try:\n        with open(file_path, 'r') as f:\n            config_data = json.load(f)\n    except FileNotFoundError:\n        print(f\"Error: Configuration file not found at {file_path}\")\n        return\n    except json.JSONDecodeError:\n        print(f\"Error: Could not decode JSON from {file_path}\")\n        return\n\n    # Assuming the structure in the JSON file matches the required keys\n    # and that the 'encryption_key' might be stored as a hash that needs verification\n    # For this function, we will just load the values directly.\n\n    Host = config_data.get(\"host\")\n    Port = config_data.get(\"port\")\n    LanguageList = config_data.get(\"language_list\")\n    EncryptionKey = config_data.get(\"encryption_key\")\n    DBHost = config_data.get(\"database_host\")\n    DBName = config_data.get(\"database_name\")\n    DBUser = config_data.get(\"database_username\")\n    DBPassword = config_data.get(\"database_password\")\n\n    # Set class variables (assuming this function is part of a class or we are setting global-like attributes)\n    # If this were a class method, we would use 'self.attribute = value'\n    # Since the prompt implies setting class variables, we'll use global scope for demonstration,\n    # but in a real application, this function would be a method of a configuration class.\n\n    global HOST, PORT, LanguageList, EncryptionKey, DBHost, DBName, DBUser, DBPassword\n\n    HOST = Host\n    PORT = Port\n    LanguageList = LanguageList\n    EncryptionKey = EncryptionKey\n    DBHost = DBHost\n    DBName = DBName\n    DBUser = DBUser\n    DBPassword = DBPassword\n\n    print(\"Configuration loaded successfully.\")\n\nif __name__ == '__main__':\n    # Example usage setup: Create a dummy config file\n    dummy_config = {\n        \"host\": \"localhost\",\n        \"port\": 8080,\n        \"language_list\": [\"en\", \"es\", \"fr\"],\n        \"encryption_key\": \"a_secret_key_or_hash\",\n        \"database_host\": \"db.example.com\",\n        \"database_name\": \"app_db\",\n        \"database_username\": \"app_user\",\n        \"database_password\": \"secure_password123\"\n    }\n    config_file = \"config.json\"\n    with open(config_file, 'w') as f:\n        json.dump(dummy_config, f)\n\n    # Run the loading function\n    load_config(config_file)\n\n    # Verification (accessing the \"class variables\" set globally)\n    print(f\"Host: {HOST}\")\n    print(f\"Port: {PORT}\")\n    print(f\"DB Host: {DBHost}\")\n    # Note: hashlib is imported but not strictly used for setting, only for potential future validation.\n    # Example of using hashlib:\n    if EncryptionKey:\n        hash_check = hashlib.sha256(EncryptionKey.encode()).hexdigest()\n        print(f\"SHA256 of EncryptionKey: {hash_check}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11759835500,
+  "load_duration": 16815583,
+  "prompt_eval_count": 104,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 197658083,
+  "eval_count": 792,
+  "eval_duration": 11531153042
+}

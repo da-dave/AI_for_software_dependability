@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:52:26.619408Z",
+  "message": {
+    "role": "assistant",
+    "content": "import gzip\nimport shutil\nimport os\n\ndef gff3_to_gtf(gff3_filepath: str, gtf_filepath: str, dialect: str = \"standard\") -> None:\n    \"\"\"\n    Converts a GFF3 file to a GTF file, handling gzipped input.\n\n    Args:\n        gff3_filepath: Path to the input GFF3 file (can be gzipped).\n        gtf_filepath: Path where the output GTF file will be written.\n        dialect: The desired GTF dialect (e.g., \"standard\").\n    \"\"\"\n    def read_gff3_lines(filepath):\n        if filepath.endswith('.gz'):\n            try:\n                with gzip.open(filepath, 'rt') as f:\n                    return f.readlines()\n            except OSError as e:\n                raise IOError(f\"Error reading gzipped file {filepath}: {e}\")\n        else:\n            try:\n                with open(filepath, 'r') as f:\n                    return f.readlines()\n            except OSError as e:\n                raise IOError(f\"Error reading file {filepath}: {e}\")\n\n    gff_lines = read_gff3_lines(gff3_filepath)\n\n    def convert_line(line):\n        # Basic GFF3 to GTF conversion logic (focusing on structure, not complex attribute parsing)\n        parts = line.strip().split('\\t')\n        if len(parts) < 9:\n            return None\n\n        seqid, source, feature, type_, start, end, score, strand, frame = parts[:9]\n        attributes = parts[9]\n\n        # GTF format: seqname, source, feature, type, start, end, score, strand, frame, attributes\n        # We keep the structure similar, but the 'type' field in GTF is often more specific\n        # and the 'attributes' field is usually a key-value list.\n        # For this simplified conversion, we just map the fields.\n        gtf_line = f\"{seqid}\\t{source}\\t{feature}\\t{type_\\t}{start}\\t{end}\\t{score}\\t{strand}\\t.\\t{attributes}\"\n        return gtf_line\n\n    gtf_lines = []\n    for line in gff_lines:\n        if line.startswith('#'):\n            # Handle header lines if necessary, though GTF often has its own header structure\n            gtf_lines.append(line.strip())\n        else:\n            converted = convert_line(line)\n            if converted:\n                gtf_lines.append(converted)\n\n    # Write to GTF file\n    try:\n        with open(gtf_filepath, 'w') as f:\n            f.write('\\n'.join(gtf_lines) + '\\n')\n    except OSError as e:\n        raise IOError(f\"Error writing to GTF file {gtf_filepath}: {e}\")\n\nif __name__ == '__main__':\n    # Example usage (requires creating dummy files to test)\n    pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11100289042,
+  "load_duration": 17261334,
+  "prompt_eval_count": 92,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 143265875,
+  "eval_count": 689,
+  "eval_duration": 10928635292
+}

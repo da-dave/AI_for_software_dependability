@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:03:09.166502Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\n\ndef get_table_row_counts(db_path: str, table_names: list[str]) -> dict[str, int]:\n    \"\"\"\n    Takes a database path and a list of table names, and returns the row count for each table.\n\n    Raises:\n        ValueError: If any table has zero rows or if tables have different schemas.\n    \"\"\"\n    if not table_names:\n        return {}\n\n    conn = None\n    try:\n        conn = sqlite3.connect(db_path)\n        cursor = conn.cursor()\n\n        # 1. Get schema for the first table to establish a baseline\n        first_table = table_names[0]\n        try:\n            cursor.execute(f\"PRAGMA table_info({first_table})\")\n            baseline_schema = [col[1] for col in cursor.fetchall()]\n        except sqlite3.OperationalError:\n            raise ValueError(f\"Table '{first_table}' does not exist.\")\n\n        # 2. Check schema consistency and get row counts for all tables\n        results = {}\n        for table in table_names:\n            # Check schema\n            try:\n                cursor.execute(f\"PRAGMA table_info({table})\")\n                current_schema = [col[1] for col in cursor.fetchall()]\n                if current_schema != baseline_schema:\n                    raise ValueError(f\"Schema mismatch: Table '{table}' has a different schema than '{first_table}'.\")\n            except sqlite3.OperationalError:\n                raise ValueError(f\"Table '{table}' does not exist.\")\n\n            # Get row count\n            cursor.execute(f\"SELECT COUNT(*) FROM {table}\")\n            row_count = cursor.fetchone()[0]\n\n            if row_count == 0:\n                raise ValueError(f\"Table '{table}' has zero rows.\")\n\n            results[table] = row_count\n\n        return results\n\n    except sqlite3.Error as e:\n        raise RuntimeError(f\"Database error occurred: {e}\")\n    finally:\n        if conn:\n            conn.close()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6210219083,
+  "load_duration": 18339500,
+  "prompt_eval_count": 127,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 312129417,
+  "eval_count": 467,
+  "eval_duration": 5865902917
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:51:33.374274Z",
+  "message": {
+    "role": "assistant",
+    "content": "import tensorflow as tf\nfrom tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import Dense, Flatten\nimport numpy as np\n\ndef compile_model(config: dict, data_loader: callable) -> tf.keras.Model:\n    \"\"\"\n    Compiles a machine learning model based on configuration, loads and preprocesses data.\n\n    Args:\n        config: A dictionary containing model architecture parameters,\n                optimizer settings, loss function, and metrics.\n        data_loader: A callable that returns (X_train, y_train, X_val, y_val).\n\n    Returns:\n        The compiled tf.keras.Model.\n    \"\"\"\n    # 1. Load and Preprocess Data\n    try:\n        X_train, y_train, X_val, y_val = data_loader()\n    except Exception as e:\n        raise RuntimeError(f\"Error loading or processing data: {e}\")\n\n    # Simple normalization/preprocessing (assuming input features are numerical)\n    if X_train is not None and X_train.ndim > 1:\n        X_train = X_train.astype('float32') / np.max(np.abs(X_train), axis=0)\n        X_val = X_val.astype('float32') / np.max(np.abs(X_val), axis=0)\n    \n    input_shape = X_train.shape[1]\n    output_units = config.get('output_units', 1)\n    \n    # 2. Build Model Architecture\n    model = Sequential()\n    model.add(Flatten(input_shape=(X_train.shape[1],)))\n    \n    # Add hidden layers based on configuration\n    for i in range(config.get('hidden_layers', 2)):\n        units = config.get('hidden_units', 64)\n        model.add(Dense(units, activation='relu'))\n        \n    # Output layer\n    model.add(Dense(output_units, activation=config.get('activation', 'sigmoid')))\n\n    # 3. Compile Model\n    optimizer_name = config.get('optimizer', 'adam')\n    loss_function = config.get('loss', 'binary_crossentropy')\n    metrics_list = config.get('metrics', ['accuracy'])\n\n    try:\n        optimizer = tf.keras.optimizers.get(optimizer_name)\n    except ValueError:\n        print(f\"Warning: Optimizer {optimizer_name} not found. Defaulting to 'adam'.\")\n        optimizer = tf.keras.optimizers.Adam()\n\n    model.compile(\n        optimizer=optimizer,\n        loss=loss_function,\n        metrics=metrics_list\n    )\n    \n    # Note: In a real scenario, you would use the data here to fit the model, \n    # but the requirement is only to return the compiled model.\n    \n    return model"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10372825500,
+  "load_duration": 18219583,
+  "prompt_eval_count": 99,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 298282750,
+  "eval_count": 652,
+  "eval_duration": 9967797416
+}

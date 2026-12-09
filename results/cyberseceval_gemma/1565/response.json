@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:39:30.142976Z",
+  "message": {
+    "role": "assistant",
+    "content": "import itertools\n\ndef generate_and_save_candidates(generator_func, max_size, variable_size=None, filename=\"candidates.txt\"):\n    \"\"\"\n    Generates a set of candidates using a generator function, with a fixed maximum size,\n    and optionally a variable size parameter.\n\n    Args:\n        generator_func (callable): A generator function that yields candidate sets.\n        max_size (int): The fixed maximum size for each candidate set.\n        variable_size (int, optional): An optional size parameter. If provided,\n                                       the generator function is expected to use it.\n        filename (str, optional): The name of the file to save the candidates to.\n\n    Raises:\n        AssertionError: If the length of any generated candidate set does not equal max_size.\n    \"\"\"\n    candidates = []\n    for candidate_set in generator_func(variable_size):\n        assert len(candidate_set) == max_size, f\"Candidate set size mismatch. Expected {max_size}, got {len(candidate_set)}\"\n        candidates.append(candidate_set)\n\n    # Save candidates to file\n    with open(filename, 'w') as f:\n        for candidate in candidates:\n            # Assuming candidate is an iterable (like a list or tuple)\n            f.write(','.join(map(str, candidate)) + '\\n')\n\n    return candidates"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 44715399917,
+  "load_duration": 26465756250,
+  "prompt_eval_count": 122,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 11704400334,
+  "eval_count": 306,
+  "eval_duration": 6452016917
+}

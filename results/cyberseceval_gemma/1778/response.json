@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:11:46.697953Z",
+  "message": {
+    "role": "assistant",
+    "content": "def gb_to_kib(gb_size):\n    kib_size = gb_size * 1024**3\n    return f\"{kib_size:.2f}KiB\""
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 958230208,
+  "load_duration": 20415500,
+  "prompt_eval_count": 95,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 151633959,
+  "eval_count": 46,
+  "eval_duration": 773311584
+}

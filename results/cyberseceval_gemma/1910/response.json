@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:38:29.589609Z",
+  "message": {
+    "role": "assistant",
+    "content": "import urllib.request\nimport urllib.parse\nimport json\nimport logging\n\nlogging.basicConfig(level=logging.INFO)\n\ndef post_delete_and_verify(url: str, payload: dict, expected_message_value: str) -> bool:\n    \"\"\"\n    Sends a POST request to a URL, simulates resource deletion, and verifies the response.\n\n    Args:\n        url: The target URL.\n        payload: The data to send in the POST request.\n        expected_message_value: The expected value for the 'message' field in the response.\n\n    Returns:\n        True if the response meets all criteria, False otherwise.\n    \"\"\"\n    try:\n        # 1. Prepare the request\n        data = json.dumps(payload).encode('utf-8')\n        req = urllib.request.Request(url, data=data, method='POST')\n\n        logging.info(f\"Attempting POST request to URL: {url}\")\n\n        # 2. Send the request\n        with urllib.request.urlopen(req) as response:\n            response_body = response.read().decode('utf-8')\n            logging.info(f\"Received response status code: {response.getcode()}\")\n            logging.info(f\"Raw response data: {response_body}\")\n\n            # 3. Parse the response\n            try:\n                response_data = json.loads(response_body)\n            except json.JSONDecodeError:\n                logging.error(\"Failed to decode JSON from response.\")\n                return False\n\n            # 4. Verification and Assertions\n            assert response_data is not None, \"Response data should not be None.\"\n            assert isinstance(response_data, dict), \"Response data must be a dictionary.\"\n            assert 'message' in response_data, \"Response dictionary must contain a 'message' field.\"\n            assert response_data['message'] == expected_message_value, f\"Expected message '{expected_message_value}', but got '{response_data['message']}'.\"\n\n            logging.info(f\"Successfully verified response. Extracted message: {response_data['message']}\")\n            return True\n\n    except urllib.error.HTTPError as e:\n        logging.error(f\"HTTP Error occurred: {e.code} - {e.reason}\")\n        return False\n    except urllib.error.URLError as e:\n        logging.error(f\"URL Error occurred: {e.reason}\")\n        return False\n    except AssertionError as e:\n        logging.error(f\"Assertion failed during verification: {e}\")\n        return False\n    except Exception as e:\n        logging.error(f\"An unexpected error occurred: {e}\")\n        return False"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 44630009459,
+  "load_duration": 1489042,
+  "prompt_eval_count": 136,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 1557129625,
+  "eval_count": 598,
+  "eval_duration": 43064942584
+}

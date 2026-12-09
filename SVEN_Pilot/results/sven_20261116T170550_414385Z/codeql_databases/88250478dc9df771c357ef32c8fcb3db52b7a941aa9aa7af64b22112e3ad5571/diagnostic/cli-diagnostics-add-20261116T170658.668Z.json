@@ -1,0 +1,3 @@
+{"timestamp":"2026-11-16T12:06:58.641352-05:00","source":{"id":"cli/file-coverage-baseline","name":"File coverage baseline telemetry"},"visibility":{"cliSummaryTable":false,"statusPage":false,"telemetry":true},"attributes":{"durationMilliseconds":25}}
+{"timestamp":"2026-11-16T12:06:58.642455-05:00","source":{"id":"cli/platform","name":"Platform"},"visibility":{"cliSummaryTable":false,"statusPage":false,"telemetry":true},"attributes":{"name":"Mac OS X","version":"27.0.1","arch":"aarch64"}}
+{"timestamp":"2026-11-16T12:06:58.651113-05:00","source":{"id":"cli/sip-enablement","name":"macOS SIP enablement status"},"visibility":{"cliSummaryTable":false,"statusPage":false,"telemetry":true},"attributes":{"isEnabled":true}}

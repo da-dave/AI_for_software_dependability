@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:08:25.22262Z",
+  "message": {
+    "role": "assistant",
+    "content": "from minuit import Minuit\n\ndef setup_minuit(params_dict, exclusions, centroids):\n    m = Minuit()\n    exec('m.parameters = params_dict')\n    exec('m.values = exclusions')\n    exec('m.centroids = centroids')\n    return m"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1055396125,
+  "load_duration": 4383291,
+  "prompt_eval_count": 116,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 194505583,
+  "eval_count": 64,
+  "eval_duration": 846609250
+}

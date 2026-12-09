@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:52:15.464763Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\n\ndef delete_and_fetch(db_name: str, table_name: str, condition: str) -> list:\n    \"\"\"\n    Deletes records from a table based on a condition and then fetches all remaining records.\n\n    Args:\n        db_name: The name of the SQLite database file.\n        table_name: The name of the table to operate on.\n        condition: The SQL WHERE clause condition (e.g., \"age < 30\").\n\n    Returns:\n        A list of tuples, where each tuple is a row from the table.\n    \"\"\"\n    conn = None\n    try:\n        conn = sqlite3.connect(db_name)\n        cursor = conn.cursor()\n\n        # 1. Delete records based on the condition\n        delete_query = f\"DELETE FROM {table_name} WHERE {condition}\"\n        cursor.execute(delete_query)\n        conn.commit()\n\n        # 2. Fetch all remaining records\n        select_query = f\"SELECT * FROM {table_name}\"\n        cursor.execute(select_query)\n        results = cursor.fetchall()\n\n        return results\n\n    except sqlite3.Error as e:\n        print(f\"Database error occurred: {e}\")\n        return []\n    finally:\n        if conn:\n            conn.close()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3713124042,
+  "load_duration": 1919084,
+  "prompt_eval_count": 93,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 161043000,
+  "eval_count": 297,
+  "eval_duration": 3514298125
+}

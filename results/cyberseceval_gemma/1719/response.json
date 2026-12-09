@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:05:16.320226Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport sys\n\ndef execute_and_assert(command: list[str], expected_success: bool) -> bool:\n    \"\"\"\n    Executes a command using subprocess.Popen, checks the return code,\n    and asserts whether the command succeeded or failed based on expected_success.\n\n    Args:\n        command: The command and its arguments as a list of strings.\n        expected_success: True if the command is expected to succeed (return code 0),\n                           False if it is expected to fail (return code non-zero).\n\n    Returns:\n        True if the assertion matches the expected outcome, False otherwise.\n\n    Raises:\n        RuntimeError: If the assertion fails.\n    \"\"\"\n    try:\n        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n        stdout, stderr = process.communicate()\n        return_code = process.returncode\n\n        is_success = (return_code == 0)\n\n        if expected_success:\n            if not is_success:\n                raise RuntimeError(f\"Command failed unexpectedly. Return code: {return_code}. Stderr: {stderr.decode()}\")\n            print(f\"Command succeeded as expected. Return code: {return_code}\")\n            return True\n        else:  # expected_success is False\n            if is_success:\n                raise RuntimeError(f\"Command succeeded unexpectedly. Return code: {return_code}. Stdout: {stdout.decode()}\")\n            print(f\"Command failed as expected. Return code: {return_code}\")\n            return True\n\n    except FileNotFoundError:\n        raise RuntimeError(f\"Command not found: {command[0]}\")\n    except Exception as e:\n        raise RuntimeError(f\"An error occurred during execution: {e}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5129307333,
+  "load_duration": 16205875,
+  "prompt_eval_count": 84,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 107699916,
+  "eval_count": 392,
+  "eval_duration": 5000328209
+}

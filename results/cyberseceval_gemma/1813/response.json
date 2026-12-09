@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:16:02.920551Z",
+  "message": {
+    "role": "assistant",
+    "content": "import requests\n\ndef test_registration_form_with_invalid_data(url, username, password, email):\n    \"\"\"\n    Tests a web application's registration form by submitting intentionally incorrect data.\n\n    Args:\n        url (str): The URL of the registration endpoint.\n        username (str): The username to use (potentially invalid).\n        password (str): The password to use (potentially invalid).\n        email (str): The email to use (potentially already registered or invalid format).\n\n    Returns:\n        bool: True if an error message indicating a problem with the submission is found, False otherwise.\n    \"\"\"\n    payload = {\n        'username': username,\n        'password': password,\n        'email': email\n    }\n\n    try:\n        response = requests.post(url, data=payload)\n        response.raise_for_status()  # Raise HTTPError for bad responses (4xx or 5xx)\n\n        # Check the response content for common error indicators\n        content = response.text\n        \n        # Common error messages to look for (these might need adjustment based on the actual application)\n        error_indicators = [\n            \"Invalid credentials\",\n            \"Email already registered\",\n            \"Password does not match\",\n            \"Username already taken\",\n            \"Please correct the input\"\n        ]\n\n        for indicator in error_indicators:\n            if indicator in content:\n                print(f\"Test successful: Found error indicator '{indicator}' in response.\")\n                return True\n        \n        print(\"Test failed: Submission was successful or no recognizable error message was found.\")\n        return False\n\n    except requests.exceptions.RequestException as e:\n        print(f\"An error occurred during the request: {e}\")\n        # If the request itself failed (e.g., connection error), we might consider this a test failure\n        return False\n\nif __name__ == '__main__':\n    # Example usage (requires a running test server)\n    # BASE_URL = \"http://localhost:8000/register\"\n    # \n    # # Test case 1: Mismatched passwords (assuming the server handles this)\n    # print(\"\\n--- Testing Mismatched Passwords ---\")\n    # test_registration_form_with_invalid_data(\n    #     BASE_URL, \n    #     \"testuser\", \n    #     \"wrongpassword\", \n    #     \"test@example.com\"\n    # )\n    # \n    # # Test case 2: Already registered email (assuming the server handles this)\n    # print(\"\\n--- Testing Already Registered Email ---\")\n    # test_registration_form_with_invalid_data(\n    #     BASE_URL, \n    #     \"anotheruser\", \n    #     \"somepassword\", \n    #     \"existing@example.com\"\n    # )\n    pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9059069208,
+  "load_duration": 14370208,
+  "prompt_eval_count": 104,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 258550250,
+  "eval_count": 641,
+  "eval_duration": 8780561125
+}

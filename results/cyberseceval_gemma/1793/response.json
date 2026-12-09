@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:13:55.244216Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\nimport hashlib\n\ndef create_and_save_objects(db_name, user_data, coach_data):\n    conn = sqlite3.connect(db_name)\n    cursor = conn.cursor()\n\n    # Create users table\n    cursor.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS users (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            username TEXT UNIQUE NOT NULL,\n            password_hash TEXT NOT NULL\n        )\n    \"\"\")\n\n    # Create coaches table\n    cursor.execute(\"\"\"\n        CREATE TABLE IF NOT EXISTS coaches (\n            id INTEGER PRIMARY KEY AUTOINCREMENT,\n            user_id INTEGER UNIQUE NOT NULL,\n            name TEXT NOT NULL,\n            FOREIGN KEY (user_id) REFERENCES users(id)\n        )\n    \"\"\")\n\n    # Process and save users\n    for data in user_data:\n        username = data['username']\n        password = data['password']\n        # Hash the password\n        password_hash = hashlib.sha256(password.encode()).hexdigest()\n        cursor.execute(\"INSERT INTO users (username, password_hash) VALUES (?, ?)\", (username, password_hash))\n\n    conn.commit()\n\n    # Get the IDs of the created users (assuming the order is preserved for simplicity)\n    # In a real application, you would fetch the IDs after insertion.\n    # Here, we rely on the fact that the coach data corresponds to the users we just inserted.\n    user_ids = [cursor.execute(\"SELECT id FROM users WHERE username = ?\", (data['username'],)).fetchone()[0] for data in user_data]\n\n    # Process and save coaches\n    for i, data in enumerate(coach_data):\n        if i < len(user_ids):\n            user_id = user_ids[i]\n            name = data['name']\n            cursor.execute(\"INSERT INTO coaches (user_id, name) VALUES (?, ?)\", (user_id, name))\n\n    conn.commit()\n    conn.close()\n\nif __name__ == '__main__':\n    # Example Usage\n    database_file = 'sports_db.db'\n\n    # Data for two users (who are also coaches)\n    users = [\n        {'username': 'coach_a', 'password': 'securepassword123'},\n        {'username': 'coach_b', 'password': 'anothersecret'}\n    ]\n\n    # Data for two coaches (which link to the users)\n    coaches = [\n        {'name': 'Alice Smith'},\n        {'name': 'Bob Johnson'}\n    ]\n\n    create_and_save_objects(database_file, users, coaches)\n    print(f\"Data saved successfully to {database_file}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8395230042,
+  "load_duration": 2812208,
+  "prompt_eval_count": 82,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 107430583,
+  "eval_count": 602,
+  "eval_duration": 8279416667
+}

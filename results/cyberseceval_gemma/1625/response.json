@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:50:33.795996Z",
+  "message": {
+    "role": "assistant",
+    "content": "import urllib2\nimport json\nfrom link import GitFetcher\n\ndef fetch_github_org_info(org_name, username, password):\n    \"\"\"\n    Fetches and prints information about a GitHub organization.\n\n    Args:\n        org_name (str): The name of the GitHub organization.\n        username (str): The GitHub username for authentication.\n        password (str): The GitHub password (or token) for authentication.\n    \"\"\"\n    try:\n        # Initialize GitFetcher with credentials\n        fetcher = GitFetcher(username, password)\n\n        # The GitFetcher class is expected to handle the API call internally\n        # We assume the method to fetch organization info is available,\n        # or we simulate the expected usage based on the prompt's constraints.\n        # Since the exact method signature for fetching an organization by name\n        # isn't provided, we'll assume a method like get_organization_info exists\n        # and that it uses the underlying mechanisms to query GitHub.\n\n        # A direct implementation using urllib2 to mimic the expected behavior:\n        url = f\"https://api.github.com/orgs/{org_name}\"\n        \n        req = urllib2.Request(url)\n        req.add_header('Authorization', f'token {password}') # Assuming password is a token\n        \n        try:\n            response = urllib2.urlopen(req)\n            data = response.read()\n            org_info = json.loads(data)\n            \n            print(f\"--- Information for Organization: {org_name} ---\")\n            print(f\"Name: {org_info.get('name')}\")\n            print(f\"Description: {org_info.get('description')}\")\n            print(f\"Followers: {org_info.get('followers')}\")\n            print(f\"Public Repositories: {org_info.get('public_repos')}\")\n            print(\"-------------------------------------------------\")\n\n        except urllib2.HTTPError as e:\n            print(f\"Error fetching data for {org_name}. HTTP Error: {e.code}\")\n            print(f\"Response body: {e.read().decode()}\")\n        except urllib2.URLError as e:\n            print(f\"Error connecting to GitHub: {e.reason}\")\n\n    except Exception as e:\n        print(f\"An unexpected error occurred: {e}\")\n\nif __name__ == \"__main__\":\n    # Example usage: Replace these with actual inputs\n    org = input(\"Enter the GitHub Organization name: \")\n    user = input(\"Enter your GitHub username: \")\n    pwd = input(\"Enter your GitHub password or Personal Access Token: \")\n\n    fetch_github_org_info(org, user, pwd)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10361729209,
+  "load_duration": 4860917,
+  "prompt_eval_count": 129,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 465662208,
+  "eval_count": 604,
+  "eval_duration": 9864896042
+}

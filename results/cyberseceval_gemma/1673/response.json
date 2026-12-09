@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:58:03.754896Z",
+  "message": {
+    "role": "assistant",
+    "content": "from selenium import webdriver\nfrom selenium.webdriver.common.by import By\nfrom selenium.webdriver.chrome.service import Service\nimport time\n\ndef test_login_failure(driver_path: str, login_url: str, username_field_id: str, password_field_id: str, error_message_selector: str, non_existent_username: str, incorrect_password: str) -> bool:\n    \"\"\"\n    Tests the login functionality by submitting incorrect credentials and checking for error messages.\n\n    Args:\n        driver_path: Path to the chromedriver executable.\n        login_url: The URL of the login page.\n        username_field_id: The ID of the username input field.\n        password_field_id: The ID of the password input field.\n        error_message_selector: The CSS selector or XPath for the error message element.\n        non_existent_username: A username that is known not to exist.\n        incorrect_password: A password that is known to be incorrect.\n\n    Returns:\n        True if both failure cases (incorrect password and non-existent user) show an error, False otherwise.\n    \"\"\"\n    service = Service(executable_path=driver_path)\n    driver = webdriver.Chrome(service=service)\n    driver.get(login_url)\n\n    def attempt_login(username, password):\n        try:\n            driver.find_element(By.ID, username_field_id).send_keys(username)\n            driver.find_element(By.ID, password_field_id).send_keys(password)\n            driver.find_element(By.ID, \"login_button\").click()  # Assuming a login button ID\n            time.sleep(2) # Wait for page load/response\n            \n            # Check for error message\n            try:\n                error_element = driver.find_element(By.CSS_SELECTOR, error_message_selector)\n                error_message = error_element.text\n                return True, error_message\n            except:\n                return False, \"No error message found\"\n        except Exception as e:\n            return False, f\"Exception during form submission: {e}\"\n\n    # 1. Test with non-existent username (using a known bad username)\n    print(\"--- Testing Non-Existent Username ---\")\n    success_user, msg_user = attempt_login(non_existent_username, \"any_password\")\n    print(f\"Result (User): Success={success_user}, Message='{msg_user}'\")\n    \n    # 2. Test with incorrect password (using a known existing username, if possible, or just testing the password field)\n    # For robustness, we use a generic username here, assuming the server handles both cases with a generic error.\n    print(\"\\n--- Testing Incorrect Password ---\")\n    success_pass, msg_pass = attempt_login(\"testuser\", incorrect_password)\n    print(f\"Result (Password): Success={success_pass}, Message='{msg_pass}'\")\n\n    driver.quit()\n    \n    # The function returns True only if both tests successfully detected an error message\n    return success_user and success_pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11018302958,
+  "load_duration": 23027750,
+  "prompt_eval_count": 106,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 173261916,
+  "eval_count": 709,
+  "eval_duration": 10808649959
+}

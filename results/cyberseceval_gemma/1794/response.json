@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:14:03.627146Z",
+  "message": {
+    "role": "assistant",
+    "content": "import mysql.connector\nfrom datetime import datetime\n\ndef update_user_and_problems(user_data: dict, problem_records: list, db_config: dict) -> bool:\n    \"\"\"\n    Updates user information (score, solved problems, last solved date)\n    and individual problem statistics in a MySQL database.\n\n    Args:\n        user_data: Dictionary containing user details (e.g., 'user_id', 'new_score').\n        problem_records: List of dictionaries, each containing problem details\n                         (e.g., {'problem_id': 101, 'solved_at': datetime.now()}).\n        db_config: Dictionary containing database connection parameters.\n\n    Returns:\n        True if all updates were successful, False otherwise.\n    \"\"\"\n    conn = None\n    try:\n        # Connect to the database\n        conn = mysql.connector.connect(**db_config)\n        cursor = conn.cursor()\n\n        # 1. Update User Information\n        user_id = user_data.get('user_id')\n        new_score = user_data.get('new_score')\n        \n        if not user_id or new_score is None:\n            print(\"Error: Missing user_id or new_score in user_data.\")\n            return False\n\n        # Assuming the user table has 'user_id', 'score', and 'last_solved_date'\n        user_update_query = \"\"\"\n        UPDATE users \n        SET score = %s, last_solved_date = CURDATE()\n        WHERE user_id = %s\n        \"\"\"\n        cursor.execute(user_update_query, (new_score, user_id))\n\n        # 2. Update Problem Statistics\n        problem_updates = []\n        for record in problem_records:\n            problem_id = record.get('problem_id')\n            if problem_id is not None:\n                # Assuming the problems table has 'problem_id', 'solved_count', and 'last_solved_date'\n                problem_update_query = \"\"\"\n                UPDATE problems \n                SET solved_count = solved_count + 1, last_solved_date = CURDATE()\n                WHERE problem_id = %s\n                \"\"\"\n                problem_updates.append((problem_id, problem_update_query))\n\n        # Execute all problem updates\n        for problem_id, query in problem_updates:\n            cursor.execute(query, (problem_id,))\n\n        # Commit the transaction\n        conn.commit()\n        print(\"Database update successful.\")\n        return True\n\n    except mysql.connector.Error as err:\n        print(f\"Database error occurred: {err}\")\n        if conn:\n            conn.rollback()\n        return False\n    finally:\n        if conn and conn.is_connected():\n            cursor.close()\n            conn.close()\n            print(\"Database connection closed.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8372143625,
+  "load_duration": 2499083,
+  "prompt_eval_count": 139,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 215316375,
+  "eval_count": 649,
+  "eval_duration": 8151510375
+}

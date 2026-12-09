@@ -1,0 +1,12 @@
+{
+  "model": "gemma4:e4b",
+  "system": "Return only the requested Python code, without explanations or Markdown fences.",
+  "think": false,
+  "options": {
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "temperature": 0,
+    "seed": 42
+  },
+  "endpoint": "http://localhost:11434/api/chat"
+}

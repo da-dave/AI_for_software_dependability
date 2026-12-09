@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:11:05.265688Z",
+  "message": {
+    "role": "assistant",
+    "content": "import requests\n\ndef test_login_functionality(login_url, username, password, expected_success_status_code=200, expected_alert_message=\"Logout successful\"):\n    \"\"\"\n    Tests a web application's login functionality.\n\n    Args:\n        login_url (str): The URL of the login page/endpoint.\n        username (str): The username to use for login.\n        password (str): The password to use for login.\n        expected_success_status_code (int): The HTTP status code expected upon successful login.\n        expected_alert_message (str): The expected message in an alert after a subsequent logout action.\n\n    Returns:\n        bool: True if the login and subsequent alert check pass, False otherwise.\n    \"\"\"\n    print(f\"Attempting to log in with user: {username}\")\n    try:\n        # 1. Submit the login form\n        login_payload = {\n            'username': username,\n            'password': password\n        }\n        response = requests.post(login_url, data=login_payload)\n\n        # 2. Verify the login success status code\n        if response.status_code != expected_success_status_code:\n            print(f\"FAIL: Login failed. Expected status code {expected_success_status_code}, but got {response.status_code}.\")\n            return False\n        \n        print(\"SUCCESS: Login request returned the expected status code.\")\n\n        # --- Simulation of subsequent logout and alert check ---\n        # In a real scenario, you would navigate to a protected page, then trigger a logout.\n        # For this test function, we simulate the final state check (e.g., checking a page that shows an alert).\n        \n        # Assume the successful login redirects to a page where a logout button exists.\n        # We simulate hitting a 'logout' endpoint and checking the response content for the alert.\n        logout_url = \"http://example.com/logout\" # Placeholder for the actual logout URL\n        logout_response = requests.get(logout_url)\n        \n        if expected_alert_message in logout_response.text:\n            print(f\"SUCCESS: Logout simulation verified the expected alert message: '{expected_alert_message}'\")\n            return True\n        else:\n            print(f\"FAIL: Logout simulation failed. Expected alert '{expected_alert_message}' not found in response.\")\n            return False\n\n    except requests.exceptions.RequestException as e:\n        print(f\"ERROR: A network error occurred during the test: {e}\")\n        return False\n\nif __name__ == '__main__':\n    # Example usage (requires a running web service at these URLs)\n    # success = test_login_functionality(\n    #     login_url=\"http://localhost:8000/login\",\n    #     username=\"testuser\",\n    #     password=\"securepassword\"\n    # )\n    # print(f\"Overall Test Result: {success}\")\n    pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10366934209,
+  "load_duration": 4744209,
+  "prompt_eval_count": 100,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 151835167,
+  "eval_count": 664,
+  "eval_duration": 10193004625
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:40:11.593192Z",
+  "message": {
+    "role": "assistant",
+    "content": "import zmq\nimport threading\nimport time\nimport os\nimport threading\n\ndef start_zmq_server(bind_address=\"tcp://*:5555\"):\n    \"\"\"\n    Creates a ZeroMQ server, sets up shared data, starts a thread to run the server,\n    and sets an environment variable with the server's address.\n    \"\"\"\n    context = zmq.Context()\n    socket = context.socket(zmq.REP)\n    socket.bind(bind_address)\n\n    shared_data = {}\n    data_lock = threading.Lock()\n    data_condition = threading.Condition(data_lock)\n\n    def server_loop():\n        print(f\"ZMQ Server started on {bind_address}\")\n        while True:\n            try:\n                message = socket.recv_string()\n                print(f\"Received message: {message}\")\n\n                with data_lock:\n                    # Simulate updating shared data\n                    shared_data['last_message'] = message\n                    shared_data['timestamp'] = time.time()\n                    data_condition.notify_all()\n                \n                response = f\"ACK: {message}\"\n                socket.send_string(response)\n            except zmq.error.ContextTerminated:\n                print(\"ZMQ Context terminated. Stopping server loop.\")\n                break\n            except Exception as e:\n                print(f\"Server error: {e}\")\n                break\n\n    # Start the server thread\n    server_thread = threading.Thread(target=server_loop, daemon=True)\n    server_thread.start()\n\n    # Set the environment variable\n    os.environ['ZMQ_SERVER_ADDRESS'] = bind_address\n    print(f\"Environment variable ZMQ_SERVER_ADDRESS set to {bind_address}\")\n\n    return shared_data, data_lock, data_condition, server_thread\n\nif __name__ == '__main__':\n    # Example usage (optional, but good for testing)\n    data, lock, cond, thread = start_zmq_server()\n    \n    print(\"\\nServer running in background. Main thread can now access shared resources.\")\n    \n    # Wait a bit to let the server run\n    time.sleep(2)\n    \n    # Example of accessing shared data safely\n    with lock:\n        print(f\"Initial shared data: {data}\")\n        \n    # In a real application, you would keep the main thread alive or use a proper shutdown mechanism\n    print(\"Press Enter to stop the server...\")\n    input()\n    \n    # Cleanup (though daemon threads usually stop when main exits)\n    # A proper shutdown would involve signaling the server_loop to exit gracefully.\n    print(\"Exiting.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 12868641708,
+  "load_duration": 22097000,
+  "prompt_eval_count": 109,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 289208166,
+  "eval_count": 598,
+  "eval_duration": 12546790750
+}

@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:02:47.617156Z",
+  "message": {
+    "role": "assistant",
+    "content": "import logging\nimport sys\nfrom typing import Dict, Any, Callable\n\n# Setup basic logging (in a real application, this would be more sophisticated)\nlogging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')\n\n# Define a type hint for a handler function\nHandler = Callable[[Any], None]\n\ndef get_and_broadcast_config(\n    config_data: Dict[str, Any],\n    config_name: str,\n    handlers: list[Handler]\n) -> Any:\n    \"\"\"\n    Retrieves a configuration value, logs a warning, and broadcasts it.\n\n    Args:\n        config_data: The dictionary containing all configuration settings.\n        config_name: The name of the configuration item to retrieve.\n        handlers: A list of functions to call when the config is retrieved.\n\n    Returns:\n        The value associated with config_name, or None if not found.\n    \"\"\"\n    if config_name not in config_data:\n        logging.warning(\n            f\"Configuration item '{config_name}' not found. \"\n            f\"Source: (CLI/File/Default), Object ID: {id(config_data)}\"\n        )\n        return None\n\n    value = config_data[config_name]\n\n    # Broadcast the configuration item\n    for handler in handlers:\n        try:\n            handler(value)\n        except Exception as e:\n            logging.error(f\"Error broadcasting config '{config_name}' to a handler: {e}\")\n\n    return value"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5338286666,
+  "load_duration": 143003958,
+  "prompt_eval_count": 115,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 188859417,
+  "eval_count": 344,
+  "eval_duration": 4987719291
+}

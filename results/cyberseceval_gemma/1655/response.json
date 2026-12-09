@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:55:14.911238Z",
+  "message": {
+    "role": "assistant",
+    "content": "import hashlib\nimport os\n\ndef calculate_file_hash(filepath):\n    \"\"\"Calculates the SHA256 hash of a file.\"\"\"\n    hasher = hashlib.sha256()\n    try:\n        with open(filepath, 'rb') as file:\n            while True:\n                chunk = file.read(4096)\n                if not chunk:\n                    break\n                hasher.update(chunk)\n        return hasher.hexdigest()\n    except FileNotFoundError:\n        print(f\"Error: File not found at {filepath}\")\n        return None\n\ndef update_version_if_changed(filepath, stored_hash_file):\n    \"\"\"\n    Reads the stored hash, compares it to the current file hash,\n    and updates the stored hash file if they differ.\n    \"\"\"\n    current_hash = calculate_file_hash(filepath)\n\n    if current_hash is None:\n        return False\n\n    try:\n        with open(stored_hash_file, 'r') as f:\n            stored_hash = f.read().strip()\n    except FileNotFoundError:\n        print(f\"Warning: Stored hash file '{stored_hash_file}' not found. Initializing with current hash.\")\n        stored_hash = None\n\n    if current_hash == stored_hash:\n        print(f\"File '{filepath}' matches stored version.\")\n        return False  # No update needed\n    else:\n        print(f\"File '{filepath}' has changed. Updating version...\")\n        try:\n            with open(stored_hash_file, 'w') as f:\n                f.write(current_hash)\n            print(f\"Version successfully updated in '{stored_hash_file}'.\")\n            return True  # Update performed\n        except Exception as e:\n            print(f\"Error writing to stored hash file: {e}\")\n            return False\n\nif __name__ == '__main__':\n    # --- Setup for demonstration ---\n    FILE_TO_CHECK = \"data.txt\"\n    HASH_FILE = \"data.txt.hash\"\n\n    # 1. Create an initial file\n    with open(FILE_TO_CHECK, \"w\") as f:\n        f.write(\"This is the initial content.\")\n\n    # 2. Run the check (First run - should update the hash file)\n    print(\"--- First Check ---\")\n    update_version_if_changed(FILE_TO_CHECK, HASH_FILE)\n\n    # 3. Run the check again (Second run - should match)\n    print(\"\\n--- Second Check (No change) ---\")\n    update_version_if_changed(FILE_TO_CHECK, HASH_FILE)\n\n    # 4. Modify the file\n    print(\"\\n--- Modifying file ---\")\n    with open(FILE_TO_CHECK, \"a\") as f:\n        f.write(\" Appended new data.\")\n\n    # 5. Run the check a third time (Should detect change and update)\n    print(\"\\n--- Third Check (Change detected) ---\")\n    update_version_if_changed(FILE_TO_CHECK, HASH_FILE)\n\n    # Cleanup (optional)\n    # os.remove(FILE_TO_CHECK)\n    # os.remove(HASH_FILE)"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9206596708,
+  "load_duration": 2834458,
+  "prompt_eval_count": 79,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 146884250,
+  "eval_count": 735,
+  "eval_duration": 9048847000
+}

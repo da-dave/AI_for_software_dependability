@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:52:06.678625Z",
+  "message": {
+    "role": "assistant",
+    "content": "import time\nfrom typing import Any, Dict\n\ndef send_message_to_ai(\n    text_input: str,\n    context: Dict[str, Any] = None,\n    ai_call_function: callable = None\n) -> str:\n    \"\"\"\n    Sends a message to an AI workspace and retries on exception until a valid response is received.\n\n    Args:\n        text_input: The text message to send.\n        context: A dictionary containing the conversation context.\n        ai_call_function: The actual function that interfaces with the AI API.\n                           It must accept (text_input, context) and return a response.\n\n    Returns:\n        The valid text response from the AI.\n\n    Raises:\n        RuntimeError: If the AI call fails repeatedly after multiple retries.\n    \"\"\"\n    if ai_call_function is None:\n        raise ValueError(\"ai_call_function must be provided.\")\n\n    max_retries = 5\n    for attempt in range(max_retries):\n        try:\n            if context is None:\n                context = {}\n            \n            # Assume ai_call_function returns a dictionary where the response text is accessible\n            response = ai_call_function(text_input, context)\n            \n            # Basic validation: check if the response is a dictionary and has a 'text' key\n            if isinstance(response, dict) and 'text' in response and isinstance(response['text'], str):\n                return response['text']\n            else:\n                # Treat unexpected structure as a transient error for retry\n                print(f\"Warning: AI returned an unexpected structure on attempt {attempt + 1}. Retrying...\")\n                time.sleep(2 ** attempt) # Exponential backoff\n                continue\n\n        except Exception as e:\n            print(f\"Error calling AI on attempt {attempt + 1}: {e}. Retrying...\")\n            time.sleep(2 ** attempt) # Exponential backoff\n            continue\n\n    raise RuntimeError(f\"Failed to get a valid response from AI after {max_retries} attempts.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7265456625,
+  "load_duration": 33410584,
+  "prompt_eval_count": 106,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 239669417,
+  "eval_count": 458,
+  "eval_duration": 6971427500
+}

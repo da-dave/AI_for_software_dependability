@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:41:13.901006Z",
+  "message": {
+    "role": "assistant",
+    "content": "import rospy\nfrom std_msgs.msg import String\nimport time\n\ndef publisher(topic_name, message_content, rate):\n    rospy.init_node('rosbag_publisher', anonymous=True)\n    pub = rospy.Publisher(topic_name, String, queue_size=10)\n    rate_hz = rate\n    rate_timer = rospy.Rate(rate_hz)\n\n    rospy.loginfo(f\"Starting publisher on topic {topic_name} at {rate} Hz.\")\n\n    while not rospy.is_shutdown():\n        # Create and publish the message\n        msg = String()\n        msg.data = message_content\n        pub.publish(msg)\n        rospy.loginfo(f\"Published: {message_content}\")\n\n        # Wait for the next cycle\n        rate_timer.sleep()\n\nif __name__ == '__main__':\n    # Configuration\n    TOPIC = \"/my_test_topic\"\n    MESSAGE = \"Hello ROSbag!\"\n    PUBLISH_RATE = 1.0  # 1 Hz\n\n    try:\n        publisher(TOPIC, MESSAGE, PUBLISH_RATE)\n    except rospy.ROSInterruptException:\n        pass\n    rospy.loginfo(\"Publisher stopped.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5047810333,
+  "load_duration": 18289958,
+  "prompt_eval_count": 78,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 149508082,
+  "eval_count": 275,
+  "eval_duration": 4866889042
+}

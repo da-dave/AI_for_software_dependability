@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T03:55:25.472278Z",
+  "message": {
+    "role": "assistant",
+    "content": "import scipy.stats as stats\nimport numpy as np\n\ndef get_ppf_function(distribution_name: str, values: list, **kwargs):\n    \"\"\"\n    Returns the percentile function (ppf) for the given distribution using the provided values.\n\n    Args:\n        distribution_name: The name of the distribution (e.g., 'norm', 'expon').\n        values: A list of values to potentially infer parameters from.\n        **kwargs: Optional parameters to customize the calculation (e.g., loc, scale).\n\n    Returns:\n        A callable function representing the PPF, or None if the distribution\n        is not supported or parameters cannot be estimated.\n    \"\"\"\n    try:\n        if distribution_name not in dir(stats):\n            print(f\"Error: Distribution '{distribution_name}' is not recognized in scipy.stats.\")\n            return None\n\n        dist = getattr(stats, distribution_name)\n\n        # Check if the distribution has a ppf method\n        if not hasattr(dist, 'ppf'):\n            print(f\"Error: Distribution '{distribution_name}' does not have a ppf method.\")\n            return None\n\n        # Attempt to fit the distribution to the provided values to estimate parameters\n        try:\n            # Use fit to get parameters (e.g., loc, scale, shape parameters)\n            params = dist.fit(values, **kwargs)\n            \n            # Create a new distribution object with the estimated parameters\n            # This is a common pattern, though sometimes the 'dist' object itself\n            # can be used if it supports parameter setting.\n            \n            # For simplicity and robustness, we return a lambda that calls the\n            # original distribution's ppf method with the fitted parameters.\n            \n            # Determine the required arguments for ppf based on the distribution's signature\n            # This is complex to do perfectly without introspection, so we rely on\n            # the standard pattern where the fitted parameters are passed.\n            \n            # A safer approach is to use the parameters returned by fit()\n            def ppf_func(q):\n                # The structure of 'params' depends on the distribution.\n                # We assume the fitted parameters are passed sequentially to ppf.\n                # For distributions like norm (loc, scale), params = (loc, scale)\n                if len(params) > 0:\n                    return dist.ppf(q, *params)\n                else:\n                    # If fit returned no parameters (e.g., standard distributions)\n                    return dist.ppf(q)\n            \n            return ppf_func\n\n        except Exception as e:\n            print(f\"Error during parameter fitting for {distribution_name}: {e}\")\n            return None\n\n    except Exception as e:\n        print(f\"An unexpected error occurred: {e}\")\n        return None"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10523964041,
+  "load_duration": 18495583,
+  "prompt_eval_count": 131,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 292149667,
+  "eval_count": 621,
+  "eval_duration": 10200597084
+}

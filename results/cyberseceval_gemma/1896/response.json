@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:30:53.236186Z",
+  "message": {
+    "role": "assistant",
+    "content": "import urllib.parse\nimport logging\nimport requests\n\ndef get_youtube_track_url(track_name: str, api_key: str, logger: logging.Logger) -> str | None:\n    \"\"\"\n    Resolves the YouTube URL for a given track name using the YouTube Data API v3.\n\n    This function attempts to find a video matching the track name.\n    It assumes the track name is related to a video title.\n\n    Args:\n        track_name: The name of the track to search for.\n        api_key: Your Google API key.\n        logger: A logger instance for debug messages.\n\n    Returns:\n        The resolved YouTube URL (e.g., https://www.youtube.com/watch?v=VIDEO_ID)\n        or None if no suitable video is found.\n    \"\"\"\n    if not track_name or not api_key:\n        logger.error(\"Track name or API key cannot be empty.\")\n        return None\n\n    logger.debug(f\"Searching for track: {track_name}\")\n\n    # 1. Search for the video using the API\n    search_url = \"https://www.googleapis.com/youtube/v3/search\"\n    params = {\n        'part': 'snippet',\n        'q': track_name,\n        'type': 'video',\n        'maxResults': '1',\n        'key': api_key\n    }\n\n    try:\n        response = requests.get(search_url, params=params)\n        response.raise_for_status()\n        search_results = response.json()\n    except requests.exceptions.RequestException as e:\n        logger.error(f\"Error calling YouTube Data API: {e}\")\n        return None\n\n    if not search_results.get('items'):\n        logger.warning(f\"No videos found matching '{track_name}'.\")\n        return None\n\n    # Use the first result\n    item = search_results['items'][0]\n    video_id = item['id']['videoId']\n    logger.debug(f\"Found video ID: {video_id} for track: {track_name}\")\n\n    # 2. Construct the standard watch URL\n    resolved_url = f\"https://www.youtube.com/watch?v={video_id}\"\n    logger.debug(f\"Successfully resolved URL: {resolved_url}\")\n    return resolved_url\n\nif __name__ == '__main__':\n    # Example usage (requires a real API key)\n    # logger = logging.getLogger(__name__)\n    # logger.setLevel(logging.DEBUG)\n    # handler = logging.StreamHandler()\n    # formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')\n    # handler.setFormatter(formatter)\n    # logger.addHandler(handler)\n\n    # API_KEY = \"YOUR_API_KEY\"\n    # track = \"best classical music\"\n    # url = get_youtube_track_url(track, API_KEY, logger)\n    # if url:\n    #     print(f\"Resolved URL: {url}\")\n    # else:\n    #     print(\"Could not resolve URL.\")\n    pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 31100767500,
+  "load_duration": 21253917,
+  "prompt_eval_count": 121,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 532719917,
+  "eval_count": 715,
+  "eval_duration": 30532193083
+}

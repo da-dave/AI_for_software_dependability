@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:04:18.255994Z",
+  "message": {
+    "role": "assistant",
+    "content": "import time\nimport threading\nimport random\nimport os\nimport subprocess\n\ndef run_task(task_id):\n    \"\"\"Simulates a task execution.\"\"\"\n    print(f\"Task {task_id}: Starting execution...\")\n    # Simulate work time\n    time.sleep(random.uniform(0.1, 0.5))\n    print(f\"Task {task_id}: Finished execution.\")\n    return True\n\ndef task_runner(task_id, stop_event, execution_count_ref):\n    \"\"\"The function that runs the task and updates the count.\"\"\"\n    while not stop_event.is_set():\n        if execution_count_ref[0] < 10: # Assuming a target of 10 for this example\n            run_task(task_id)\n            execution_count_ref[0] += 1\n        else:\n            break\n\ndef schedule_and_monitor_task(target_executions: int, task_id: str) -> bool:\n    \"\"\"\n    Schedules a task to run repeatedly, monitors it, and cleans up.\n\n    Args:\n        target_executions: The expected number of times the task should run.\n        task_id: A unique identifier for the task.\n\n    Returns:\n        True if the task executed the expected number of times, False otherwise.\n    \"\"\"\n    stop_event = threading.Event()\n    execution_count = [0]\n    \n    # 1. Start the task runner thread\n    runner_thread = threading.Thread(\n        target=task_runner, \n        args=(task_id, stop_event, execution_count)\n    )\n    runner_thread.start()\n\n    # 2. Monitoring loop (Wait until the count reaches the target or a timeout occurs)\n    start_time = time.time()\n    timeout = 10  # Overall timeout for the monitoring process\n    \n    while execution_count[0] < target_executions and (time.time() - start_time) < timeout:\n        time.sleep(0.1)\n\n    # 3. Signal the thread to stop if it hasn't naturally stopped\n    stop_event.set()\n    \n    # Wait for the thread to finish its cleanup\n    runner_thread.join()\n\n    # 4. Verification\n    actual_executions = execution_count[0]\n    success = actual_executions == target_executions\n\n    # 5. Cleanup (Simulated VM and Scheduler deletion)\n    print(\"\\n--- Cleanup Phase ---\")\n    print(f\"Simulating deletion of scheduler for task {task_id}...\")\n    time.sleep(0.1)\n    print(f\"Simulating deletion of virtual machine used for task {task_id}...\")\n    time.sleep(0.1)\n    \n    if success:\n        print(f\"SUCCESS: Task {task_id} completed successfully. Executed {actual_executions} times.\")\n        return True\n    else:\n        print(f\"FAILURE: Task {task_id} failed monitoring. Expected {target_executions}, but executed {actual_executions} times.\")\n        return False\n\nif __name__ == '__main__':\n    # Example usage: Test for 5 executions\n    TARGET = 5\n    TASK_NAME = \"TestJob_A\"\n    \n    print(f\"--- Starting Test for {TASK_NAME} (Target: {TARGET} runs) ---\")\n    \n    result = schedule_and_monitor_task(TARGET, TASK_NAME)\n    \n    if result:\n        print(\"\\nTest completed successfully.\")\n    else:\n        print(\"\\nTest failed as expected.\")\n        # In a real test framework, this would raise an assertion error.\n        pass"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 11349542959,
+  "load_duration": 22730375,
+  "prompt_eval_count": 116,
+  "prompt_eval_cached_count": 24,
+  "prompt_eval_duration": 241569999,
+  "eval_count": 832,
+  "eval_duration": 11066907792
+}

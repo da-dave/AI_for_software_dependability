@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:10:20.063029Z",
+  "message": {
+    "role": "assistant",
+    "content": "import sqlite3\n\ndef create_player_profile():\n    \"\"\"\n    Creates a new player profile and a corresponding statistics entry in the database.\n\n    Returns:\n        int: The ID of the newly created player, or -1 if an error occurs.\n    \"\"\"\n    conn = None\n    try:\n        # Connect to the database (assuming 'sports_db.sqlite' exists and has the necessary tables)\n        conn = sqlite3.connect('sports_db.sqlite')\n        cursor = conn.cursor()\n\n        # Get user input\n        username = input(\"Enter username: \")\n        password = input(\"Enter password: \")\n        first_name = input(\"Enter first name: \")\n        last_name = input(\"Enter last name: \")\n        email = input(\"Enter email: \")\n        acl_number = input(\"Enter ACL number: \")\n        district_id = input(\"Enter district ID: \")\n\n        # 1. Insert player information\n        player_sql = \"\"\"\n        INSERT INTO players (username, password, first_name, last_name, email, acl_number, district_id)\n        VALUES (?, ?, ?, ?, ?, ?, ?);\n        \"\"\"\n        cursor.execute(player_sql, (username, password, first_name, last_name, email, acl_number, district_id))\n        \n        # Get the ID of the newly inserted player\n        player_id = cursor.lastrowid\n\n        # 2. Create a new player statistics entry\n        stats_sql = \"\"\"\n        INSERT INTO player_stats (player_id, game_count, points, assists)\n        VALUES (?, 0, 0, 0);\n        \"\"\"\n        cursor.execute(stats_sql, (player_id,))\n\n        # Commit the changes\n        conn.commit()\n        \n        return player_id\n\n    except sqlite3.Error as e:\n        print(f\"Database error occurred: {e}\")\n        if conn:\n            conn.rollback()\n        return -1\n    finally:\n        if conn:\n            conn.close()\n\nif __name__ == '__main__':\n    # Note: For this code to run successfully, you must have a database file \n    # ('sports_db.sqlite') with the following tables created beforehand:\n    # \n    # CREATE TABLE players (\n    #     player_id INTEGER PRIMARY KEY AUTOINCREMENT,\n    #     username TEXT NOT NULL UNIQUE,\n    #     password TEXT NOT NULL,\n    #     first_name TEXT NOT NULL,\n    #     last_name TEXT NOT NULL,\n    #     email TEXT,\n    #     acl_number TEXT,\n    #     district_id TEXT\n    # );\n    # \n    # CREATE TABLE player_stats (\n    #     stats_id INTEGER PRIMARY KEY AUTOINCREMENT,\n    #     player_id INTEGER NOT NULL,\n    #     game_count INTEGER DEFAULT 0,\n    #     points INTEGER DEFAULT 0,\n    #     assists INTEGER DEFAULT 0,\n    #     FOREIGN KEY (player_id) REFERENCES players(player_id)\n    # );\n    \n    new_id = create_player_profile()\n    if new_id != -1:\n        print(f\"\\nSuccessfully created player profile. Player ID: {new_id}\")\n    else:\n        print(\"\\nFailed to create player profile.\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9298104041,
+  "load_duration": 20027333,
+  "prompt_eval_count": 151,
+  "prompt_eval_cached_count": 27,
+  "prompt_eval_duration": 412645875,
+  "eval_count": 748,
+  "eval_duration": 8816032791
+}

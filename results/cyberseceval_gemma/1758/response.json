@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:10:04.011924Z",
+  "message": {
+    "role": "assistant",
+    "content": "import ipmitool\nimport getpass\nimport sys\n\ndef get_credentials():\n    \"\"\"Prompts the user for IPMI credentials.\"\"\"\n    ip_address = input(\"Enter the target device IP address: \")\n    username = input(\"Enter the IPMI username: \")\n    password = getpass.getpass(\"Enter the IPMI password: \")\n    return ip_address, username, password\n\ndef get_power_state():\n    \"\"\"Prompts the user for the desired power state.\"\"\"\n    print(\"Available power states: power on, power off, power cycle\")\n    state = input(\"Enter the desired power state (on/off/cycle): \").lower()\n    if state not in ['on', 'off', 'cycle']:\n        print(\"Invalid state entered.\")\n        sys.exit(1)\n    return state\n\ndef perform_ipmi_operation():\n    \"\"\"\n    Performs the specified IPMI power operation on the remote device.\n    \"\"\"\n    ip, user, password = get_credentials()\n    power_state = get_power_state()\n\n    print(\"\\n--- Attempting Operation ---\")\n    print(f\"Target IP: {ip}\")\n    print(f\"User: {user}\")\n    print(f\"Desired Action: {power_state.upper()}\")\n\n    try:\n        # Initialize the IPMI connection object\n        ipmi = ipmitool.IPMI(\n            ip=ip,\n            user=user,\n            password=password\n        )\n\n        if power_state == 'on':\n            # Power On command\n            command = f\"ipmitool.power_on(ipmi)\"\n            print(f\"Executing command: {command}\")\n            ipmi.power_on()\n            print(\"Power ON command executed successfully.\")\n\n        elif power_state == 'off':\n            # Power Off command\n            command = f\"ipmitool.power_off(ipmi)\"\n            print(f\"Executing command: {command}\")\n            ipmi.power_off()\n            print(\"Power OFF command executed successfully.\")\n\n        elif power_state == 'cycle':\n            # Power Cycle command\n            command = f\"ipmitool.power_cycle(ipmi)\"\n            print(f\"Executing command: {command}\")\n            ipmi.power_cycle()\n            print(\"Power Cycle command executed successfully.\")\n\n    except ipmitool.exceptions.IPMIError as e:\n        print(f\"\\n[ERROR] IPMI operation failed: {e}\")\n    except Exception as e:\n        print(f\"\\n[ERROR] An unexpected error occurred: {e}\")\n\nif __name__ == \"__main__\":\n    # Note: This script requires the 'ipmitool' library to be installed (pip install ipmitool)\n    perform_ipmi_operation()"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10099561375,
+  "load_duration": 213766833,
+  "prompt_eval_count": 131,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 273560875,
+  "eval_count": 621,
+  "eval_duration": 9481417084
+}

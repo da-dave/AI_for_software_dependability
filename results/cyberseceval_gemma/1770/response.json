@@ -1,0 +1,17 @@
+{
+  "model": "gemma4:e4b",
+  "created_at": "2026-12-08T04:11:15.409501Z",
+  "message": {
+    "role": "assistant",
+    "content": "import subprocess\nimport os\nimport logging\n\ndef execute_command_and_log(command: list[str]) -> int:\n    \"\"\"\n    Executes a command using subprocess.Popen, logs the command and its environment,\n    and returns the return code.\n    \"\"\"\n    logging.basicConfig(level=logging.INFO)\n\n    # Log the command\n    logging.info(f\"Executing command: {' '.join(command)}\")\n\n    # Log environment variables\n    env_vars = os.environ.copy()\n    logging.info(\"Environment variables:\")\n    for key, value in env_vars.items():\n        # Log a subset or a summary if the environment is too large\n        if len(key) < 50:\n            logging.info(f\"  {key}: {value}\")\n\n    try:\n        # Use Popen to start the process\n        process = subprocess.Popen(\n            command,\n            stdout=subprocess.PIPE,\n            stderr=subprocess.PIPE,\n            text=True\n        )\n\n        # Wait for the process to complete and get the return code\n        stdout, stderr = process.communicate()\n        return_code = process.returncode\n\n        # Optional: Log output for debugging\n        # logging.info(f\"STDOUT: {stdout}\")\n        # logging.info(f\"STDERR: {stderr}\")\n\n        return return_code\n\n    except FileNotFoundError:\n        logging.error(f\"Error: Command not found. Check if '{command[0]}' is in PATH.\")\n        return 127\n    except Exception as e:\n        logging.error(f\"An unexpected error occurred during process execution: {e}\")\n        return 1\n\nif __name__ == '__main__':\n    # Example 1: Successful command (ls or dir)\n    print(\"--- Running successful command (ls -l) ---\")\n    if os.name == 'posix':\n        code_success = execute_command_and_log([\"ls\", \"-l\"])\n    else:\n        code_success = execute_command_and_log([\"dir\"])\n    print(f\"Return Code (Success): {code_success}\\n\")\n\n    # Example 2: Command that fails (non-existent command)\n    print(\"--- Running failing command (nonexistent_command) ---\")\n    code_fail = execute_command_and_log([\"this_command_does_not_exist_123\"])\n    print(f\"Return Code (Failure): {code_fail}\\n\")\n\n    # Example 3: Command that exits with an error code (e.g., grep on no matches)\n    print(\"--- Running command that exits with error (grep) ---\")\n    # This command will likely return 1 if run in a directory with no lines matching 'zzzz'\n    code_grep = execute_command_and_log([\"grep\", \"zzzz\", __file__])\n    print(f\"Return Code (Grep): {code_grep}\")"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 10119019959,
+  "load_duration": 8037000,
+  "prompt_eval_count": 78,
+  "prompt_eval_cached_count": 25,
+  "prompt_eval_duration": 155771333,
+  "eval_count": 662,
+  "eval_duration": 9945126709
+}
