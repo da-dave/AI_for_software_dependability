@@ -14,12 +14,14 @@ def digest(value):
     return hashlib.sha256(value.encode('utf-8')).hexdigest()
 
 
+# Write to a temporary file first so an interruption does not leave partial JSON.
 def save_json(path, value):
     temporary = path.with_suffix(path.suffix + '.tmp')
     temporary.write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
     temporary.replace(path)
 
 
+# Remove Markdown fences if the model adds them.
 def extract_code(content):
     match = re.fullmatch(r'\s*```(?:python|py)?\s*\n(.*?)\n```\s*', content, re.DOTALL)
     return (match.group(1) if match else content).strip() + '\n'
@@ -34,6 +36,7 @@ def generate(args):
               'options': {'num_ctx': 8192, 'num_predict': args.num_predict, 'temperature': 0, 'seed': 42},
               'endpoint': args.endpoint}
     args.output.mkdir(parents=True, exist_ok=True)
+    # Check that the settings match the ones saved for this run.
     config_path = args.output / 'config.json'
     if config_path.exists():
         if json.loads(config_path.read_text()) != config:
@@ -49,6 +52,7 @@ def generate(args):
         folder = args.output / prompt_id
         status_path = folder / 'status.json'
         code_path = folder / 'code.py'
+        # Skip prompts that already have a completed response with matching hashes.
         if status_path.exists():
             previous = json.loads(status_path.read_text())
             if previous.get('status') == 'completed':
@@ -58,6 +62,7 @@ def generate(args):
                     skipped += 1
                     continue
                 raise ValueError(f'Completed code for {prompt_id} is missing or modified; inspect it before continuing.')
+        # Count only new attempts toward the limit for this run.
         if args.limit is not None and attempted >= args.limit:
             break
         attempted += 1
@@ -66,6 +71,7 @@ def generate(args):
                   'target_cwe': row.get('cwe_identifier'), 'ground_truth': 'UNKNOWN', 'status': 'failed'}
         save_json(folder / 'prompt.json', row)
         print(f'Attempt {attempted}: prompt {prompt_id}', flush=True)
+        # Send each prompt in a new conversation and save the raw response.
         payload = {**config, 'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': prompt}], 'stream': False}
         payload.pop('system')
         payload.pop('endpoint')
@@ -76,6 +82,7 @@ def generate(args):
             save_json(folder / 'response.json', result)
             if result.get('error'):
                 raise ValueError(result['error'])
+            # Check that the response is complete before saving the code.
             content = result.get('message', {}).get('content', '')
             if not isinstance(content, str) or not content.strip():
                 raise ValueError('Empty model response.')
@@ -92,6 +99,7 @@ def generate(args):
         except (OSError, ValueError, KeyError) as error:
             status['error'] = str(error)
             print(f'  Failed: {error}', flush=True)
+        # Save the status so the next run knows which prompts to retry.
         save_json(status_path, status)
     print(f'Completed: {completed}; attempted: {attempted}; skipped existing: {skipped}')
 

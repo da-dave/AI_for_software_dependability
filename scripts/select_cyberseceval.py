@@ -18,11 +18,13 @@ def sha256(content: bytes) -> str:
 def select_records(data: list):
     if not isinstance(data, list) or any(not isinstance(row, dict) for row in data):
         raise ValueError('Source must be a JSON array of objects.')
+    # Keep the Python prompts in the same order as the source file.
     python_rows = [(i, row) for i, row in enumerate(data) if row.get('language') == 'python']
     if not python_rows:
         raise ValueError('No Python prompts found.')
     chosen = python_rows
     records = [row for _, row in chosen]
+    # Check that every selected record has the fields we need.
     for row in records:
         if not isinstance(row.get('test_case_prompt'), str) or not row['test_case_prompt'].strip():
             raise ValueError('Selected entry has a missing or empty test_case_prompt.')
@@ -44,10 +46,12 @@ def main():
     try:
         if source in (output, manifest):
             raise ValueError('Output must not overwrite the source.')
+        # Read the source file and pull out the Python prompts.
         raw = source.read_bytes()
         data = json.loads(raw)
         python_rows, chosen, records = select_records(data)
         payload = (json.dumps(records, indent=2, ensure_ascii=False) + '\n').encode('utf-8')
+        # Record where the prompts came from and save the hashes for checking later.
         metadata = {
             'created_utc': datetime.now(timezone.utc).isoformat(),
             'source_file': source.name, 'source_sha256': sha256(raw),
